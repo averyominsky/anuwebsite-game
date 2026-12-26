@@ -37,7 +37,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;}
 body{background:var(--blue);color:var(--white);font-family:'Poppins',sans-serif;overflow-x:hidden;font-size:15px;line-height:1.5;}
-body.lang-he{font-family:'Rubik',sans-serif;}
+body.alt-font{font-family:'Rubik','Poppins',system-ui,sans-serif;}
 body.light{background:var(--paper);color:var(--ink);}
 button{font-family:inherit;cursor:pointer;}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
@@ -48,13 +48,17 @@ button{font-family:inherit;cursor:pointer;}
 .screen.active{display:flex;flex-direction:column;}
 
 /* ── LANG TOGGLE ─────────────────────────────────── */
-.lang-toggle{position:fixed;top:13px;right:16px;z-index:200;display:flex;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.25);border-radius:999px;padding:3px;}
+.lang-toggle{position:fixed;top:11px;right:16px;z-index:200;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.25);border-radius:999px;color:var(--white);font-size:12px;font-weight:600;}
 html[dir=rtl] .lang-toggle{right:auto;left:16px;}
-.lang-toggle button{border:none;background:transparent;color:var(--white);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;}
-.lang-toggle button.active{background:var(--gold);color:var(--ink);}
-body.light .lang-toggle{background:rgba(40,20,255,0.1);border-color:rgba(40,20,255,0.2);}
-body.light .lang-toggle button{color:var(--ink);}
-body.light .lang-toggle button.active{background:var(--blue);color:var(--white);}
+body.light .lang-toggle,body.header-image .lang-toggle{background:var(--blue-light);border-color:rgba(40,20,255,0.2);color:var(--blue);}
+
+/* language list (slides up like the mission sheet) */
+.modal-backdrop.lang-backdrop{z-index:1100;}
+.lang-heading{font-size:20px;font-weight:700;padding:0 20px 14px;}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 20px;}
+.lang-option{min-height:46px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line-light);background:var(--white);color:var(--ink);font-family:'Rubik','Poppins',system-ui,sans-serif;font-size:15px;font-weight:500;text-align:start;}
+.lang-option:hover{border-color:var(--blue);}
+.lang-option[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--white);font-weight:600;}
 
 /* ── IMAGE PLACEHOLDER ─────────────────────────── */
 /* 
@@ -99,7 +103,7 @@ body.light .lang-toggle button.active{background:var(--blue);color:var(--white);
 
 .pill-btn{background:var(--gold);color:var(--ink);border:none;padding:16px 52px;border-radius:999px;font-size:17px;font-weight:700;letter-spacing:0.01em;transition:transform .15s,filter .15s;min-width:200px;}
 .pill-btn:hover{transform:translateY(-2px);filter:brightness(1.06);}
-body.lang-he .pill-btn{font-family:'Rubik',sans-serif;}
+body.alt-font .pill-btn{font-family:'Rubik','Poppins',system-ui,sans-serif;}
 
 .pill-btn {
   animation: buttonGlow 2s ease-in-out infinite;
@@ -123,7 +127,7 @@ body.lang-he .pill-btn{font-family:'Rubik',sans-serif;}
 
 .exp-body{flex:1;padding:0 20px 40px;display:flex;flex-direction:column;gap:16px;}
 .exp-section-label{font-size:10px;font-weight:700;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:2px;}
-body.lang-he .exp-section-label{letter-spacing:0;text-transform:none;}
+body.alt-font .exp-section-label{letter-spacing:0;text-transform:none;}
 .exp-headline{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:4px;}
 .exp-sub{font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:8px;}
 
@@ -157,7 +161,7 @@ body.light .screen-topbar-light{border-bottom:1px solid var(--line-light);}
 }
 .lt-logo-ph{width:90px;height:34px;}
 .lt-score{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;color:var(--blue);}
-body.lang-he .lt-score{font-family:'Rubik',sans-serif;}
+body.alt-font .lt-score{font-family:'Rubik','Poppins',system-ui,sans-serif;}
 
 /* ── PROGRESS ────────────────────────────────── */
 .progress-wrap{padding:12px 20px 8px;flex-shrink:0;}
@@ -188,7 +192,7 @@ html[dir=rtl] .mission-card:hover{transform:translateX(-3px);}
 .mission-card.done .mission-icon{background:rgba(29,170,96,0.12);}
 .mission-body{flex:1;}
 .mission-label{font-size:10px;font-weight:700;letter-spacing:0.1em;color:var(--blue);text-transform:uppercase;margin-bottom:2px;}
-body.lang-he .mission-label{letter-spacing:0;text-transform:none;}
+body.alt-font .mission-label{letter-spacing:0;text-transform:none;}
 .mission-card.done .mission-label{color:var(--done);}
 .mission-title{font-size:14px;font-weight:600;line-height:1.35;color:var(--ink);}
 .mission-pts{font-size:12px;color:var(--muted-dark);margin-top:2px;}
@@ -200,7 +204,7 @@ body.lang-he .mission-label{letter-spacing:0;text-transform:none;}
 .back-btn{width:36px;height:36px;border-radius:50%;background:var(--blue-light);border:none;color:var(--blue);font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .back-btn:hover{background:rgba(40,20,255,0.15);}
 .screen-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--ink);}
-body.lang-he .screen-title{font-family:'Rubik',sans-serif;font-weight:700;}
+body.alt-font .screen-title{font-family:'Rubik','Poppins',system-ui,sans-serif;font-weight:700;}
 
 /* ── SCROLL BODY ─────────────────────────────── */
 .scroll-body{flex:1;overflow-y:auto;padding:16px 20px 40px;}
@@ -223,7 +227,7 @@ body.lang-he .screen-title{font-family:'Rubik',sans-serif;font-weight:700;}
 /* ── IDENTITY ────────────────────────────────── */
 .identity-band{background:var(--blue);color:var(--white);padding:28px 20px 24px;flex-shrink:0;}
 .identity-eyebrow{font-size:10px;font-weight:700;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
-body.lang-he .identity-eyebrow{letter-spacing:0;text-transform:none;}
+body.alt-font .identity-eyebrow{letter-spacing:0;text-transform:none;}
 .identity-headline{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:28px;font-weight:700;line-height:1.15;margin-bottom:4px;}
 .identity-sub{font-size:13px;color:rgba(255,255,255,0.7);}
 
@@ -254,7 +258,7 @@ body.lang-he .identity-eyebrow{letter-spacing:0;text-transform:none;}
 .modal-pill{width:40px;height:4px;border-radius:2px;background:rgba(0,0,0,0.12);margin:12px auto 16px;}
 .modal-header{padding:0 20px 14px;}
 .modal-tag{font-size:10px;font-weight:700;letter-spacing:0.12em;color:var(--blue);text-transform:uppercase;margin-bottom:5px;}
-body.lang-he .modal-tag{letter-spacing:0;text-transform:none;}
+body.alt-font .modal-tag{letter-spacing:0;text-transform:none;}
 .modal-title{font-size:20px;font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:8px;}
 .modal-desc{font-size:14px;color:var(--muted-dark);line-height:1.6;}
 
@@ -276,7 +280,7 @@ body.lang-he .modal-tag{letter-spacing:0;text-transform:none;}
 .scan-ring::after{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.12);opacity:.6;}}
 .scan-label{font-size:12px;font-weight:600;letter-spacing:0.08em;color:var(--gold);text-align:center;}
-body.lang-he .scan-label{letter-spacing:0;}
+body.alt-font .scan-label{letter-spacing:0;}
 .scan-btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
 .scan-btn{background:var(--gold);color:var(--ink);border:none;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:700;}
 .scan-btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,0.5);color:var(--white);}
@@ -287,7 +291,7 @@ body.lang-he .scan-label{letter-spacing:0;}
 .q-area{display:none;padding:0 20px;}
 .q-area.active{display:block;}
 .q-label{font-size:15px;font-weight:600;line-height:1.45;color:var(--ink);margin-bottom:12px;}
-body.lang-he .q-label{letter-spacing:0;text-transform:none;}
+body.alt-font .q-label{letter-spacing:0;text-transform:none;}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
 .chip{border:1.5px solid rgba(40,20,255,0.2);background:var(--blue-light);color:var(--blue);padding:9px 16px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:500;transition:all .12s;}
 .chip[aria-pressed=true]{background:var(--blue);color:var(--white);border-color:var(--blue);font-weight:700;}
@@ -301,7 +305,7 @@ textarea.q-text:focus{outline:none;border-color:var(--blue);}
 
 /* ── UTILS ───────────────────────────────────── */
 .footer-credit{text-align:center;font-size:10px;letter-spacing:0.08em;color:var(--muted-dark);padding:24px 0 0;opacity:.5;}
-body.lang-he .footer-credit{letter-spacing:0;}
+body.alt-font .footer-credit{letter-spacing:0;}
 
 /* ── GLOBAL HEADER ───────────────────────────────── */
 .global-header{
@@ -320,7 +324,7 @@ body.header-image .global-header{
   backdrop-filter:none;
 }
 .global-header-logo{
-  height:36px;width:auto;max-width:calc(100vw - 36px);object-fit:contain;display:block;
+  height:36px;width:auto;max-width:100%;object-fit:contain;display:block;
 }
 body.header-image .global-header-logo{
   height:40px;
@@ -340,7 +344,7 @@ body.no-global-header .screen{padding-top:0;}
 /* ── SHARED BLUE PAGE BAND (gallery, reflection, photo booth) ── */
 .page-band{background:var(--blue);color:var(--white);padding:24px 22px 26px;flex-shrink:0;}
 .page-band h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:46px;line-height:.95;}
-body.lang-he .page-band h1{font-family:'Rubik',sans-serif;font-weight:700;font-size:34px;line-height:1.15;}
+body.alt-font .page-band h1{font-family:'Rubik','Poppins',system-ui,sans-serif;font-weight:700;font-size:34px;line-height:1.15;}
 .page-band p{margin-top:8px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.78);max-width:380px;}
 /* simpler reflection */
 .identity-body{padding:26px 22px 40px;max-width:520px;width:100%;margin:0 auto;}
@@ -348,19 +352,14 @@ body.lang-he .page-band h1{font-family:'Rubik',sans-serif;font-weight:700;font-s
 .loading-card{background:transparent;border:none;padding:40px 0;}
 .keyword-row{margin-bottom:18px;}
 .disclaimer{font-size:12px;}
-/* ── LANG TOGGLE ON WHITE HEADER ───────────────── */
-body.header-image .lang-toggle{background:rgba(40,20,255,0.08);border-color:rgba(40,20,255,0.2);}
-body.header-image .lang-toggle button{color:var(--ink);}
-body.header-image .lang-toggle button.active{background:var(--blue);color:var(--white);}
-
 /* ── QUEST HUB (blue, continues the welcome screen) ── */
 .hub-wrap{flex:1;width:100%;max-width:520px;margin:0 auto;padding:20px 22px 64px;display:flex;flex-direction:column;gap:22px;}
 .hub-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:54px;line-height:.92;letter-spacing:.005em;}
-body.lang-he .hub-title{font-family:'Rubik',sans-serif;font-weight:700;font-size:40px;line-height:1.1;}
+body.alt-font .hub-title{font-family:'Rubik','Poppins',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1.1;}
 .hub-sub{margin-top:10px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.78);max-width:380px;}
 
 .hub-section-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;line-height:1;margin-bottom:-10px;}
-body.lang-he .hub-section-title{font-family:'Rubik',sans-serif;font-weight:700;font-size:24px;}
+body.alt-font .hub-section-title{font-family:'Rubik','Poppins',system-ui,sans-serif;font-weight:700;font-size:24px;}
 .floor-stack{display:flex;flex-direction:column;gap:12px;}
 .floor-card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 16px 16px 14px;background:var(--white);color:var(--ink);border:2px solid transparent;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,40,.22);transition:transform .15s,border-color .15s;}
 html[dir=rtl] .floor-card{text-align:right;padding:16px 14px 16px 16px;}
@@ -381,7 +380,6 @@ html[dir=rtl] .floor-card{text-align:right;padding:16px 14px 16px 16px;}
 .pip.on{background:var(--blue);}
 .floor-card.complete .pip.on{background:var(--done);}
 .floor-card-arrow{font-size:26px;color:var(--blue);flex-shrink:0;}
-html[dir=rtl] .floor-card-arrow{transform:scaleX(-1);}
 
 .finale-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px;border-radius:20px;border:2px dashed rgba(255,255,255,.4);background:transparent;color:rgba(255,255,255,.75);}
 html[dir=rtl] .finale-card{text-align:right;}
@@ -413,7 +411,7 @@ html[dir=rtl] .finale-card{text-align:right;}
 .elev-btn.complete .dot{display:block;}
 .floor-head{animation:floorIn .35s ease both;}
 .floor-head-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:46px;line-height:.95;}
-body.lang-he .floor-head-title{font-family:'Rubik',sans-serif;font-weight:700;font-size:34px;line-height:1.15;}
+body.alt-font .floor-head-title{font-family:'Rubik','Poppins',system-ui,sans-serif;font-weight:700;font-size:34px;line-height:1.15;}
 .floor-head-sub{margin-top:8px;font-size:14px;color:rgba(255,255,255,.78);line-height:1.5;}
 .floor-missions{display:flex;flex-direction:column;gap:12px;animation:floorIn .35s .05s ease both;}
 @keyframes floorIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
@@ -438,10 +436,33 @@ body.lang-he .floor-head-title{font-family:'Rubik',sans-serif;font-weight:700;fo
 }
 .global-back:hover{background:#fff;transform:translateY(-1px);}
 html[dir=rtl] .global-back{left:auto !important;right:16px !important;}
+
+/* ── LONGER WORDS / TALLER SCRIPTS ─────────────── */
+.hub-top{flex-wrap:wrap;}
+.hub-top>div{flex:1 1 180px;}
+.hub-title,.page-band h1,.floor-head-title{overflow-wrap:break-word;}
+body.tall-script .hub-title,body.tall-script .page-band h1,body.tall-script .floor-head-title,body.tall-script .hub-section-title{line-height:1.35;}
+
+/* ── BIG SCREENS: show the site as a phone in the middle ──
+   Change --phone-width to make the phone wider or narrower. */
+:root{--phone-width:430px;}
+@media (min-width:600px){
+  body,body.light{background:var(--blue-deeper);height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  /* transform keeps the fixed header, buttons and pop-ups inside the phone */
+  #app{position:relative;transform:translateZ(0);width:var(--phone-width);height:min(932px,calc(100dvh - 48px));border-radius:36px;overflow:hidden;background:var(--blue);box-shadow:0 0 0 8px #05032e,0 30px 80px rgba(0,0,0,.45);}
+  body.light #app{background:var(--paper);}
+  #scroller{height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(120,120,160,.5) transparent;}
+  .screen{min-height:100%;}
+  .modal{max-height:92%;}
+}
+@media (min-width:600px) and (max-height:600px){
+  #app{height:100dvh;border-radius:0;}
+}
 </style>
 </head>
 <body class="lang-en">
 
+<div id="app">
 <!-- ═══════════════════════════════════
   GLOBAL HEADER — logo right corner, all pages
   ★ TO ADD YOUR LOGO: set src="your-logo.png" on the img below
@@ -459,11 +480,12 @@ html[dir=rtl] .global-back{left:auto !important;right:16px !important;}
 
 <button class="global-back" id="globalBack" style="display:none;" onclick="goBack()" aria-label="Back">←</button>
 
-<div class="lang-toggle"  role="group" aria-label="Language / שפה">
-  <button id="btnEn" onclick="setLang('en')" class="active" aria-pressed="true">EN</button>
-  <button id="btnHe" onclick="setLang('he')" aria-pressed="false">עב</button>
-</div>
+<button class="lang-toggle" id="langBtn" onclick="openLangSheet()" aria-haspopup="dialog">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+  <span id="langCode">EN</span>
+</button>
 
+<main id="scroller">
 <!-- ═══════════════════════════════════
   1. ENTRY  (blue)
 ════════════════════════════════════ -->
@@ -497,7 +519,7 @@ html[dir=rtl] .global-back{left:auto !important;right:16px !important;}
     </div>
 
     <!-- Quest card -->
-   <button class="exp-card" onclick="goTo('hub')" aria-label="Start the Virtual Quest">
+   <button class="exp-card" onclick="goTo('hub')">
   <div class="exp-card-inner">
 
     <!-- Card image -->
@@ -632,6 +654,8 @@ html[dir=rtl] .global-back{left:auto !important;right:16px !important;}
   </div>
 </section>
 
+</main>
+
 <!-- ═══════════════════════════════════
   MISSION MODAL (bottom sheet)
 ════════════════════════════════════ -->
@@ -661,6 +685,18 @@ html[dir=rtl] .global-back{left:auto !important;right:16px !important;}
     </div>
   </div>
 </div>
+
+<!-- ═══════════════════════════════════
+  LANGUAGE LIST
+════════════════════════════════════ -->
+<div class="modal-backdrop lang-backdrop" id="langBackdrop" role="dialog" aria-modal="true" aria-labelledby="langHeading">
+  <div class="modal">
+    <div class="modal-pill" aria-hidden="true"></div>
+    <h2 class="lang-heading" id="langHeading" data-i18n="langTitle">Choose a language</h2>
+    <div class="lang-grid" id="langGrid"></div>
+  </div>
+</div>
+</div><!-- /#app -->
 
 <script>
 /* ═══════════ STRINGS ═══════════ */
@@ -727,6 +763,11 @@ const S = {
     galleryReadyTitle:"Your gallery is ready",
     galleryReadySub:"See your photos and make your ANU selfie.",
     backToQuest:"← Back to the quest",
+    back:"Back",
+    photoCaptured:"✓ Photo captured!",
+    langTitle:"Choose a language",
+    quoteLine:'At one stop, you wrote: "{q}" — a small line that says a lot.',
+    quietWonder:"quiet wondering",
   },
   he:{
     getStarted:"התחילו",
@@ -791,9 +832,14 @@ const S = {
     galleryReadyTitle:"הגלריה שלכם מוכנה",
     galleryReadySub:"צפו בתמונות וצלמו את סלפי אנו.",
     backToQuest:"חזרה למסע",
+    back:"חזרה",
+    photoCaptured:"✓ התמונה צולמה!",
+    langTitle:"בחרו שפה",
+    quoteLine:'בתחנה אחת כתבתם: "{q}" — משפט קטן שמספר הרבה.',
+    quietWonder:"תהייה שקטה",
   }
 };
-function t(k){ return (S[lang]||S.en)[k]||k; }
+function t(k){ return (S[lang]||S.en)[k]||S.en[k]||k; }
 
 /* ═══════════ MISSIONS ═══════════ */
 const FLOORS=[
@@ -872,22 +918,40 @@ let mediaStream=null,boothStream=null,boothState='idle';
 let completed=new Set(),photos=[],reflections={},score=0,identityReady=false;
 
 /* ═══════════ LANG ═══════════ */
+/* code: name shown in the list */
+const LANGS={en:"English",he:"עברית",es:"Español",fr:"Français",de:"Deutsch",it:"Italiano",pt:"Português",nl:"Nederlands",pl:"Polski",ro:"Română",hu:"Magyar",tr:"Türkçe",ru:"Русский",uk:"Українська",ar:"العربية",fa:"فارسی",hi:"हिन्दी",zh:"简体中文",ja:"日本語",ko:"한국어"};
+const RTL_LANGS=['he','ar','fa'];
+const ALT_FONT_LANGS=['he','ar','fa','ru','uk','hi','zh','ja','ko']; // scripts the headline font doesn't have
+const TALL_LANGS=['ar','fa','hi','zh','ja','ko'];
+const htmlLang=l=>l==='zh'?'zh-Hans':l;
+if(!LANGS[lang])lang='en';
+document.getElementById('langGrid').innerHTML=Object.entries(LANGS).map(([c,n])=>`<button type="button" class="lang-option" data-lang="${c}" lang="${htmlLang(c)}" dir="${RTL_LANGS.includes(c)?'rtl':'ltr'}" onclick="chooseLang('${c}')">${n}</button>`).join('');
+function openLangSheet(){
+  document.getElementById('langBackdrop').classList.add('active');
+  document.querySelector(`.lang-option[data-lang="${lang}"]`).focus();
+}
+function closeLangSheet(){
+  document.getElementById('langBackdrop').classList.remove('active');
+  document.getElementById('langBtn').focus();
+}
+function chooseLang(l){setLang(l);closeLangSheet();}
+document.getElementById('langBackdrop').addEventListener('click',e=>{if(e.target.id==='langBackdrop')closeLangSheet();});
 function setLang(l){
   lang=l;localStorage.setItem('aq_lang',lang);
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==='he'?'rtl':'ltr';
-  document.body.classList.toggle('lang-he',lang==='he');
-  ['btnEn','btnHe'].forEach(id=>{
-    const btn=document.getElementById(id);
-    const active=(id==='btnEn'&&lang==='en')||(id==='btnHe'&&lang==='he');
-    btn.classList.toggle('active',active);
-    btn.setAttribute('aria-pressed',active);
-  });
+  document.documentElement.lang=htmlLang(lang);
+  document.documentElement.dir=RTL_LANGS.includes(lang)?'rtl':'ltr';
+  document.body.classList.toggle('alt-font',ALT_FONT_LANGS.includes(lang));
+  document.body.classList.toggle('tall-script',TALL_LANGS.includes(lang));
+  document.getElementById('langCode').textContent=lang.toUpperCase();
+  document.getElementById('langBtn').setAttribute('aria-label',t('langTitle')+' – '+LANGS[lang]);
+  document.getElementById('globalBack').setAttribute('aria-label',t('back'));
+  document.querySelectorAll('.lang-option').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   applyStrings();
   if(currentScreen==='hub')renderHub();
   if(currentScreen.startsWith('floor'))renderFloor(Number(currentScreen.replace('floor','')));
   if(currentScreen==='gallery')renderGallery();
   if(currentScreen==='identity'&&identityReady)renderIdentityResult();
+  if(currentScreen==='booth')renderBoothControls();
   if(document.getElementById('modalBackdrop').classList.contains('active'))renderModal();
 }
 function applyStrings(){
@@ -904,6 +968,7 @@ function goTo(screen,addHistory=true){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   const target=document.getElementById('s-'+screen);
   if(target) target.classList.add('active');
+  document.getElementById('scroller').scrollTop=0;window.scrollTo(0,0);
   document.body.classList.toggle('light',LIGHT_SCREENS.includes(screen));
   document.body.classList.toggle('header-image', screen==='hub' || screen==='gallery' || screen.startsWith('floor'));
   document.body.classList.remove('no-global-header');
@@ -1028,7 +1093,7 @@ function renderHub(){
 /* ═══════════ MODAL ═══════════ */
 function openMission(id){
   activeMission=id;scanned=completed.has(id);
-  pendingAnswer=completed.has(id)?true:null;lastCapture=null;
+  pendingAnswer=completed.has(id)?reflections[id].answer:null;lastCapture=null;
   scanState=scanned?'captured':'idle';
   stopCamera();renderModal();
   document.getElementById('modalBackdrop').classList.add('active');
@@ -1054,18 +1119,19 @@ function renderModal(){
     const inner=document.getElementById('qInner');
     if(m.type==='chip'){
       lbl.textContent=m.q?m.q[lang]:t('reactionQ');
-      inner.innerHTML=`<div class="chip-row">${m.chips[lang].map(c=>`<button type="button" class="chip"${pendingAnswer===c?' aria-pressed="true"':''} onclick="pickChip(this,'${c.replace(/'/g,"&#39;")}')">${c}</button>`).join('')}</div>`;
+      inner.innerHTML=`<div class="chip-row">${m.chips[lang].map((c,i)=>`<button type="button" class="chip"${pendingAnswer&&pendingAnswer.chip===i?' aria-pressed="true"':''} onclick="pickChip(this,${i})">${c}</button>`).join('')}</div>`;
     } else {
       lbl.textContent=m.q?m.q[lang]:t('reflectionQ');
       inner.innerHTML=`<textarea class="q-text" id="qTextarea" placeholder="${m.placeholder[lang]}"></textarea>`;
+      if(typeof pendingAnswer==='string')document.getElementById('qTextarea').value=pendingAnswer;
       document.getElementById('qTextarea').oninput=function(){pendingAnswer=this.value.trim().length>2?this.value.trim():null;updateClaim();};
     }
     updateClaim();
   }
 }
-function pickChip(el,val){
+function pickChip(el,i){
   document.querySelectorAll('#qInner .chip').forEach(c=>c.removeAttribute('aria-pressed'));
-  el.setAttribute('aria-pressed','true');pendingAnswer=val;updateClaim();
+  el.setAttribute('aria-pressed','true');pendingAnswer={chip:i};updateClaim();
 }
 function updateClaim(){
   const btn=document.getElementById('claimBtn');
@@ -1078,7 +1144,7 @@ function completeMission(){
   const m=ALL_MISSIONS.find(x=>x.id===activeMission);
   completed.add(activeMission);score+=m.pts;
   reflections[activeMission]={theme:m.theme,answer:pendingAnswer};
-  if(lastCapture){photos.push({id:activeMission,title:m.title[lang],dataUrl:lastCapture});lastCapture=null;}
+  if(lastCapture){photos.push({id:activeMission,dataUrl:lastCapture});lastCapture=null;}
   closeModal();refreshView();
   if(completed.size===ALL_MISSIONS.length)setTimeout(()=>goTo('hub'),350);
 }
@@ -1088,7 +1154,7 @@ function closeModal(){stopCamera();document.getElementById('modalBackdrop').clas
   ri.onerror=()=>{const c=JSON.parse(ri.dataset.c||'[]');const i=+ri.dataset.i+1;
     if(i<c.length){ri.dataset.i=i;ri.src=c[i];}else rw.style.display='none';};})();
 document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.getElementById('langBackdrop').classList.contains('active'))closeLangSheet();else closeModal();});
 
 /* ═══════════ CAMERA – SCAN ═══════════ */
 function camOk(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);}
@@ -1148,7 +1214,7 @@ function stopCamera(){if(mediaStream){mediaStream.getTracks().forEach(t=>t.stop(
 function renderGallery(){
   const grid=document.getElementById('photoGrid');
   if(photos.length===0){grid.innerHTML=`<div class="photo-empty">${t('photoEmpty')}</div>`;}
-  else{grid.innerHTML=photos.map(p=>`<div class="photo-card"><img src="${p.dataUrl}" alt="${p.title}"><div class="photo-caption">${p.title}</div></div>`).join('');}
+  else{grid.innerHTML=photos.map(p=>{const title=ALL_MISSIONS.find(m=>m.id===p.id).title[lang];return `<div class="photo-card"><img src="${p.dataUrl}" alt="${title}"><div class="photo-caption">${title}</div></div>`;}).join('');}
   const allDone=completed.size===ALL_MISSIONS.length;
   document.getElementById('galleryActions').innerHTML=`
     <button class="full-btn" ${!allDone?'disabled':''} onclick="goTo('identity')">${t('generateReflection')}</button>
@@ -1177,11 +1243,19 @@ function renderIdentityResult(){
   Object.values(reflections).forEach(r=>{counts[r.theme]=(counts[r.theme]||0)+1;});
   const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
   const top=sorted.slice(0,3).map(([th])=>THEME_LABELS[th][lang]);
-  const sep=lang==='he'?' ו':' and ';
-  const topPhrase=top.length>1?top.slice(0,-1).join(', ')+sep+top.slice(-1):top[0]||(lang==='he'?'תהייה שקטה':'quiet wondering');
+  let topPhrase;
+  if(!top.length)topPhrase=t('quietWonder');
+  else if(lang==='en'||lang==='he')topPhrase=top.length>1?top.slice(0,-1).join(', ')+(lang==='he'?' ו':' and ')+top.slice(-1):top[0];
+  else topPhrase=new Intl.ListFormat(htmlLang(lang),{type:'conjunction'}).format(top);
   let text=pick(OPENERS[lang]).replace('{top}',topPhrase)+' ';
-  const textAns=Object.values(reflections).filter(r=>typeof r.answer==='string'&&r.answer.split(' ').length>3);
-  if(textAns.length){const q=textAns[0].answer;text+=lang==='he'?`בתחנה אחת כתבתם: "${q}" — משפט קטן שמספר הרבה. `:`At one stop, you wrote: "${q}" — a small line that says a lot. `;}
+  // quote the first answer that is more than a few words long
+  const longEnough=s=>s.split(' ').length>3||(/[\u3040-\u30ff\u3400-\u9fff]/.test(s)&&s.length>7);
+  const quotes=Object.entries(reflections).map(([id,r])=>{
+    if(typeof r.answer==='string')return longEnough(r.answer)?r.answer:null;
+    const chips=ALL_MISSIONS.find(m=>m.id===Number(id)).chips;
+    return longEnough(chips.en[r.answer.chip])?chips[lang][r.answer.chip]:null;
+  }).filter(Boolean);
+  if(quotes.length)text+=t('quoteLine').replace('{q}',()=>quotes[0])+' ';
   text+=pick(CLOSERS[lang]);
   document.getElementById('identityPara').textContent=text;
   document.getElementById('identityKeywords').innerHTML=sorted.map(([th,n])=>`<span class="keyword-pill">${THEME_LABELS[th][lang]} ×${n}</span>`).join('');
@@ -1216,7 +1290,7 @@ function renderBoothControls(){
     row.innerHTML=`<button class="full-btn ghost" onclick="retakeBooth()">${t('retakeBtn')}</button>
       <button class="full-btn" onclick="downloadBooth()">${t('downloadBtn')}</button>
       <button class="full-btn ghost" onclick="shareBooth()">${t('shareBtn')}</button>`;
-    st.textContent='✓ Photo captured!';st.classList.add('ok');
+    st.textContent=t('photoCaptured');st.classList.add('ok');
   }
 }
 async function openBoothCam(){
@@ -1253,6 +1327,1332 @@ function retakeBooth(){boothState='idle';renderBoothControls();}
 function stopBoothCamera(){if(boothStream){boothStream.getTracks().forEach(t=>t.stop());boothStream=null;}}
 function downloadBooth(){const c=document.getElementById('boothCanvas');const a=document.createElement('a');a.download='anu-quest.png';a.href=c.toDataURL('image/png');a.click();}
 function shareBooth(){const c=document.getElementById('boothCanvas');c.toBlob(async blob=>{if(!blob)return;const f=new File([blob],'anu-quest.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'ANU Quest'});}catch{}}else{downloadBooth();}},'image/png');}
+
+/* ═══════════ 18 MORE LANGUAGES ═══════════
+   English and Hebrew are edited above. Every other language is edited here.
+   missions are in the same order as FLOORS (mission 1 to 9). */
+const EXTRA={
+  es:{
+    ui:{
+      getStarted:"Comenzar",
+      chooseAdventure:"Encuentra tu experiencia",
+      tapToBegin:"Toca una tarjeta para empezar.",
+      expTitle:"Misión virtual",
+      expDesc:"Una aventura familiar interactiva para niños de 8 a 12 años que descubre las historias de ANU con desafíos y objetos por encontrar.",
+      dateRange:"Desde el 26 de julio, sin fecha de cierre",
+      galleryLink:"Galería de fotos",
+      galleryTitle:"Tu galería",
+      footerCredit:"ANU Quest — Museo del Pueblo Judío",
+      score:"pts",
+      completedTag:"Hecho",
+      missionPrefix:"Misión",
+      floorLabel:"Piso",
+      claimPoints:"Reclamar puntos",
+      alreadyDone:"Ya completada",
+      openCam:"Abrir cámara",
+      capture:"Capturar",
+      retake:"Escanear de nuevo",
+      simulate:"¿Sin cámara? Simular",
+      permDenied:"Acceso a la cámara denegado: usa la simulación.",
+      notSupported:"Cámara no disponible: usa la simulación.",
+      scanned:"✓ Capturado",
+      requesting:"Abriendo la cámara…",
+      photoEmpty:"Todavía no hay fotos.\nEscanea objetos durante tu misión para crear tu galería.",
+      generateReflection:"Generar mi reflexión →",
+      backToGallery:"← Volver a la galería",
+      identityHeadline:"Tu reflexión sobre la identidad",
+      identitySub:"Lo que el museo reveló sobre ti.",
+      generatingText:"Leyendo tu recorrido…",
+      disclaimer:"Esta reflexión se creó a partir de lo que elegiste y escribiste durante tu visita: un punto de partida para conversar, no una definición.",
+      toBoothBtn:"Hacer mi foto ANU →",
+      boothTitle:"Fotomatón ANU",
+      boothDesc:"Hazte una selfi para recordar tu visita, con la marca de ANU y lista para compartir.",
+      boothHint:"Toca para abrir la cámara",
+      captureBtn:"Tomar foto",
+      retakeBtn:"Repetir",
+      downloadBtn:"Descargar",
+      shareBtn:"Compartir",
+      floorsHeading:"Pisos",
+      refLabel:"Qué buscar",
+      boothLockedSub:"Completa todos los pisos para desbloquearlo.",
+      boothReadyTitle:"Tu fotomatón está listo",
+      boothReadySub:"Hazte tu selfi con la marca de ANU.",
+      hubSub:"Elige un piso, encuentra los objetos y comparte lo que observas.",
+      doneCount:"completadas",
+      allFloors:"Todos los pisos",
+      backToQuest:"← Volver a la misión",
+      back:"Atrás",
+      photoCaptured:"✓ ¡Foto tomada!",
+      langTitle:"Elige un idioma",
+      quoteLine:"En una parada dejaste estas palabras: «{q}». Una frase pequeña que dice mucho.",
+      quietWonder:"un asombro silencioso",
+      hubTitle:"Misión virtual",
+      openBoothCam:"Abrir cámara"
+    },
+    floors:[["Los cimientos", "Una base común, un mensaje universal"], ["El viaje", "La historia judía a través del tiempo"], ["El mosaico", "Identidad y cultura judías modernas"]],
+    themes:{"memory": "Memoria", "interpretation": "Interpretación", "heritage": "Patrimonio", "community": "Comunidad", "curiosity": "Curiosidad", "belonging": "Pertenencia"},
+    openers:["En todo el museo, tus elecciones volvían una y otra vez a esto: {top}.", "Al recorrer las galerías, un hilo aparecía sin cesar: {top}.", "Tu visita trazó una línea clara: {top}."],
+    closers:["Esto no es una definición, es un comienzo. Sigue preguntando.", "Nada de esto te encasilla. Es un paseo, un día, y vale la pena llevarlo a una conversación.", "La identidad rara vez cabe en unas pocas paradas. Lo que encontraste hoy es una puerta, no una respuesta."],
+    missions:[
+      {"title": "Encuentra Rut y Noemí, de Adi Nes", "desc": "Está en La Biblia en la cultura mundial (Pieza 1.2.05.10.02). Hazle una foto.", "q": "En esta foto, dos mujeres recogen restos de comida. ¿Qué notas en la forma en que están juntas?", "chips": ["Como si fueran capaces de todo la una por la otra", "Tranquilas y un poco tristes", "Fuertes, como una promesa", "Como alguien de mi propia familia"]},
+      {"title": "Encuentra Cuidado, frágil, de Ken Goldman", "desc": "Es una copa de vino grabada, en Fundamentos de la identidad judía (Pieza 1.3.18). Hazle una foto.", "q": "El título dice Cuidado, frágil. ¿Qué crees que hay que tratar con cuidado?", "placeholder": "¿Qué te parece frágil y por qué importa?"},
+      {"title": "Encuentra Solo en el tejado, de Itamar Sagi", "desc": "Es un cubre-jalá bordado, en Fundamentos de la identidad judía (Pieza 1.3.10). Hazle una foto.", "q": "¿Te recuerda a una tradición o a un momento tranquilo en casa?", "chips": ["Una tradición que mantiene mi familia", "Una fiesta en la mesa de otra familia", "Un momento tranquilo a solas", "Nada que conozca aún, pero tengo curiosidad"]},
+      {"title": "Encuentra la pared de retratos frente al horizonte de Nueva York", "desc": "Son retratos enmarcados de judíos estadounidenses conocidos, de Frédéric Brenner, en La gran migración (Pieza 2.6.4.25). Hazles una foto.", "q": "Muchas familias judías se mudaron a Estados Unidos y construyeron una vida nueva. ¿A quién pondrías en una pared de personas que inspiran a tu familia?", "placeholder": "¿A quién elegirías y por qué?"},
+      {"title": "Encuentra el mapa del mundo desde una perspectiva musulmana", "desc": "Es un mapa con el sur arriba, en Sefardíes y asquenazíes (Pieza 2.3.05.01). Hazle una foto.", "q": "Cada mapa muestra el mundo desde el punto de vista de alguien. ¿Qué notas aquí?", "chips": ["El mundo se ve distinto de lo que esperaba", "Es difícil encontrar lugares que conozco", "Quien lo dibujó eligió qué mostrar", "Quiero preguntarle a alguien sobre esto"]},
+      {"title": "Encuentra Y hazme un templo", "desc": "Busca en Fe y creación (Pieza 2.5.03). Hazle una foto.", "q": "Si tu familia construyera junta un lugar sagrado, ¿qué tendría que haber dentro?", "placeholder": "¿Qué habría dentro y quién ayudaría a construirlo?"},
+      {"title": "Encuentra Arenque y botella de Chianti, de Chaim Soutine", "desc": "Está en Arte judío (Pieza 3.5.4.14). Hazle una foto.", "q": "Soutine pintó una comida cotidiana. ¿Qué objetos cotidianos pintarías para mostrar a tu familia?", "placeholder": "¿Qué habría en tu cuadro?"},
+      {"title": "Encuentra Pareja judía bailando, Nueva York, de Diane Arbus", "desc": "Está en Arte judío (Pieza 3.5.4.20). Hazle una foto.", "q": "Imagina el momento en que se tomó esta foto. ¿Qué está pasando?", "chips": ["Una celebración con familia y amigos", "Un momento tranquilo entre dos personas", "Una tradición que se transmite", "No lo sé, y eso es interesante"]},
+      {"title": "Encuentra Proun 5 A, de El Lissitzky", "desc": "Está en Arte judío (Pieza 3.5.4.09). Hazle una foto.", "q": "En esta obra no hay personas. ¿En qué te hace pensar?", "chips": ["Una ciudad o una máquina", "Un rompecabezas por resolver", "El espacio exterior", "Solo formas y colores"]}
+    ]
+  },
+  fr:{
+    ui:{
+      getStarted:"Commencer",
+      chooseAdventure:"Trouvez votre expérience",
+      tapToBegin:"Touchez une carte pour commencer.",
+      expTitle:"Quête virtuelle",
+      expDesc:"Une aventure familiale interactive pour les 8–12 ans, à la découverte des histoires d'ANU à travers des défis et des objets à trouver.",
+      dateRange:"Depuis le 26 juillet, sans date de fin",
+      galleryLink:"Galerie photo",
+      galleryTitle:"Votre galerie",
+      footerCredit:"ANU Quest — Musée du peuple juif",
+      score:"pts",
+      completedTag:"Terminé",
+      missionPrefix:"Mission",
+      floorLabel:"Étage",
+      claimPoints:"Obtenir les points",
+      alreadyDone:"Déjà terminée",
+      openCam:"Ouvrir l'appareil photo",
+      capture:"Capturer",
+      retake:"Scanner à nouveau",
+      simulate:"Pas d'appareil photo ? Simuler",
+      permDenied:"Accès à l'appareil photo refusé : utilisez la simulation.",
+      notSupported:"Appareil photo indisponible : utilisez la simulation.",
+      scanned:"✓ Capturé",
+      requesting:"Ouverture de l'appareil photo…",
+      photoEmpty:"Pas encore de photos.\nScannez des objets pendant votre quête pour créer votre galerie.",
+      generateReflection:"Générer ma réflexion →",
+      backToGallery:"← Retour à la galerie",
+      identityHeadline:"Votre réflexion sur l'identité",
+      identitySub:"Ce que le musée a révélé de vous.",
+      generatingText:"Lecture de votre parcours…",
+      disclaimer:"Cette réflexion a été composée à partir de vos choix et de vos mots pendant la visite : un point de départ pour discuter, pas une définition.",
+      toBoothBtn:"Prendre ma photo ANU →",
+      boothTitle:"Photomaton ANU",
+      boothDesc:"Prenez un selfie en souvenir de votre visite, aux couleurs d'ANU et prêt à partager.",
+      boothHint:"Touchez pour ouvrir l'appareil photo",
+      captureBtn:"Prendre la photo",
+      retakeBtn:"Reprendre",
+      downloadBtn:"Télécharger",
+      shareBtn:"Partager",
+      floorsHeading:"Étages",
+      refLabel:"Ce qu'il faut chercher",
+      boothLockedSub:"Terminez tous les étages pour le débloquer.",
+      boothReadyTitle:"Votre photomaton est prêt",
+      boothReadySub:"Prenez votre selfie aux couleurs d'ANU.",
+      hubSub:"Choisissez un étage, trouvez les objets et partagez ce que vous remarquez.",
+      doneCount:"terminées",
+      allFloors:"Tous les étages",
+      backToQuest:"← Retour à la quête",
+      back:"Retour",
+      photoCaptured:"✓ Photo prise !",
+      langTitle:"Choisissez une langue",
+      quoteLine:"À une étape, vous avez laissé ces mots : « {q} ». Une petite phrase qui en dit long.",
+      quietWonder:"un émerveillement silencieux",
+      hubTitle:"Quête virtuelle",
+      openBoothCam:"Ouvrir l'appareil photo"
+    },
+    floors:[["Les fondations", "Un socle commun, un message universel"], ["Le voyage", "L'histoire juive à travers le temps"], ["La mosaïque", "Identité et culture juives modernes"]],
+    themes:{"memory": "Mémoire", "interpretation": "Interprétation", "heritage": "Patrimoine", "community": "Communauté", "curiosity": "Curiosité", "belonging": "Appartenance"},
+    openers:["Dans tout le musée, vos choix revenaient sans cesse à ceci : {top}.", "Au fil des galeries, un même fil réapparaissait : {top}.", "Votre visite a tracé une ligne claire : {top}."],
+    closers:["Ce n'est pas une définition, c'est un début. Continuez à poser des questions.", "Rien de tout cela ne vous enferme. C'est une promenade, une journée, qui mérite une conversation.", "L'identité tient rarement en quelques étapes. Ce que vous avez trouvé aujourd'hui est une ouverture, pas une réponse."],
+    missions:[
+      {"title": "Trouvez Ruth et Naomi d'Adi Nes", "desc": "L'œuvre se trouve dans La Bible dans la culture mondiale (Pièce 1.2.05.10.02). Prenez-la en photo.", "q": "Sur cette photo, deux femmes ramassent des restes de nourriture. Que remarquez-vous dans leur façon d'être ensemble ?", "chips": ["Comme si elles étaient prêtes à tout l'une pour l'autre", "Calmes et un peu tristes", "Fortes, comme une promesse", "Comme quelqu'un de ma famille"]},
+      {"title": "Trouvez Attention, fragile de Ken Goldman", "desc": "C'est un verre à vin gravé, dans Les fondements de l'identité juive (Pièce 1.3.18). Prenez-le en photo.", "q": "Le titre dit Attention, fragile. Selon vous, qu'est-ce qui doit être traité avec soin ?", "placeholder": "Qu'est-ce qui vous semble fragile, et pourquoi est-ce important ?"},
+      {"title": "Trouvez Seul sur le toit d'Itamar Sagi", "desc": "C'est un couvre-hallah brodé, dans Les fondements de l'identité juive (Pièce 1.3.10). Prenez-le en photo.", "q": "Cela vous rappelle-t-il une tradition ou un moment calme à la maison ?", "chips": ["Une tradition que ma famille perpétue", "Une fête à la table de quelqu'un d'autre", "Un moment calme en solitaire", "Rien que je connaisse encore, mais cela m'intrigue"]},
+      {"title": "Trouvez le mur de portraits devant les gratte-ciel de New York", "desc": "Ce sont des portraits encadrés de Juifs américains célèbres, par Frédéric Brenner, dans La grande migration (Pièce 2.6.4.25). Prenez-les en photo.", "q": "Beaucoup de familles juives sont parties en Amérique et y ont construit une nouvelle vie. Qui mettriez-vous sur un mur de personnes qui inspirent votre famille ?", "placeholder": "Qui choisiriez-vous, et pourquoi ?"},
+      {"title": "Trouvez la carte du monde vue d'une perspective musulmane", "desc": "C'est une carte avec le sud en haut, dans Séfarades et Ashkénazes (Pièce 2.3.05.01). Prenez-la en photo.", "q": "Chaque carte montre le monde du point de vue de quelqu'un. Que remarquez-vous ici ?", "chips": ["Le monde est différent de ce que j'imaginais", "Il est difficile de trouver des lieux que je connais", "La personne qui l'a dessinée a choisi quoi montrer", "J'ai envie d'en parler avec quelqu'un"]},
+      {"title": "Trouvez Et fais-moi un temple", "desc": "Cherchez dans Foi et création (Pièce 2.5.03). Prenez l'œuvre en photo.", "q": "Si votre famille construisait ensemble un lieu sacré, que faudrait-il y mettre ?", "placeholder": "Que contiendrait-il, et qui aiderait à le construire ?"},
+      {"title": "Trouvez Hareng et bouteille de chianti de Chaïm Soutine", "desc": "L'œuvre se trouve dans Art juif (Pièce 3.5.4.14). Prenez-la en photo.", "q": "Soutine a peint un repas de tous les jours. Quels objets du quotidien peindriez-vous pour montrer votre famille ?", "placeholder": "Qu'y aurait-il dans votre tableau ?"},
+      {"title": "Trouvez Couple juif dansant, New York de Diane Arbus", "desc": "L'œuvre se trouve dans Art juif (Pièce 3.5.4.20). Prenez-la en photo.", "q": "Imaginez le moment où cette photo a été prise. Que se passe-t-il ?", "chips": ["Une fête en famille et entre amis", "Un moment calme entre deux personnes", "Une tradition qui se transmet", "Impossible à dire, et c'est intéressant"]},
+      {"title": "Trouvez Proun 5 A d'El Lissitzky", "desc": "L'œuvre se trouve dans Art juif (Pièce 3.5.4.09). Prenez-la en photo.", "q": "Il n'y a personne dans cette œuvre. À quoi vous fait-elle penser ?", "chips": ["Une ville ou une machine", "Une énigme à résoudre", "L'espace", "Juste des formes et des couleurs"]}
+    ]
+  },
+  de:{
+    ui:{
+      getStarted:"Los geht's",
+      chooseAdventure:"Findet euer Erlebnis",
+      tapToBegin:"Tippt auf eine Karte, um zu beginnen.",
+      expTitle:"Virtuelle Quest",
+      expDesc:"Ein interaktives Familienabenteuer für Kinder von 8 bis 12 Jahren, das mit Aufgaben und Entdeckungen die Geschichten von ANU erzählt.",
+      dateRange:"Ab 26. Juli – ohne Enddatum",
+      galleryLink:"Fotogalerie",
+      galleryTitle:"Eure Galerie",
+      footerCredit:"ANU Quest — Museum des jüdischen Volkes",
+      score:"Pkt.",
+      completedTag:"Fertig",
+      missionPrefix:"Mission",
+      floorLabel:"Etage",
+      claimPoints:"Punkte abholen",
+      alreadyDone:"Bereits erledigt",
+      openCam:"Kamera öffnen",
+      capture:"Aufnehmen",
+      retake:"Erneut scannen",
+      simulate:"Keine Kamera? Simulieren",
+      permDenied:"Kamerazugriff verweigert – nutzt die Simulation.",
+      notSupported:"Kamera nicht verfügbar – nutzt die Simulation.",
+      scanned:"✓ Aufgenommen",
+      requesting:"Kamera wird geöffnet…",
+      photoEmpty:"Noch keine Fotos.\nScannt unterwegs Objekte, um eure Galerie zu füllen.",
+      generateReflection:"Meine Reflexion erstellen →",
+      backToGallery:"← Zurück zur Galerie",
+      identityHeadline:"Eure Identitätsreflexion",
+      identitySub:"Was das Museum über euch verraten hat.",
+      generatingText:"Eure Reise wird gelesen…",
+      disclaimer:"Diese Reflexion entstand aus euren Entscheidungen und Worten während des Besuchs – ein Anfang für ein Gespräch, keine Definition.",
+      toBoothBtn:"Mein ANU-Foto machen →",
+      boothTitle:"ANU-Fotobox",
+      boothDesc:"Macht ein Selfie zur Erinnerung an euren Besuch – im ANU-Design und bereit zum Teilen.",
+      boothHint:"Tippen, um die Kamera zu öffnen",
+      captureBtn:"Foto machen",
+      retakeBtn:"Wiederholen",
+      downloadBtn:"Herunterladen",
+      shareBtn:"Teilen",
+      floorsHeading:"Etagen",
+      refLabel:"Danach sucht ihr",
+      boothLockedSub:"Schließt alle Etagen ab, um sie freizuschalten.",
+      boothReadyTitle:"Eure Fotobox ist bereit",
+      boothReadySub:"Macht euer Selfie im ANU-Design.",
+      hubSub:"Wählt eine Etage, findet die Objekte und erzählt, was euch auffällt.",
+      doneCount:"erledigt",
+      allFloors:"Alle Etagen",
+      backToQuest:"← Zurück zur Quest",
+      back:"Zurück",
+      photoCaptured:"✓ Foto aufgenommen!",
+      langTitle:"Sprache wählen",
+      quoteLine:"An einer Station habt ihr diese Worte hinterlassen: „{q}“ – ein kleiner Satz, der viel sagt.",
+      quietWonder:"stilles Staunen",
+      hubTitle:"Virtuelle Quest",
+      openBoothCam:"Kamera öffnen"
+    },
+    floors:[["Die Grundlagen", "Ein gemeinsamer Kern, eine universelle Botschaft"], ["Die Reise", "Die jüdische Geschichte durch die Zeit"], ["Das Mosaik", "Moderne jüdische Identität und Kultur"]],
+    themes:{"memory": "Erinnerung", "interpretation": "Deutung", "heritage": "Erbe", "community": "Gemeinschaft", "curiosity": "Neugier", "belonging": "Zugehörigkeit"},
+    openers:["Im ganzen Museum kehrten eure Entscheidungen immer wieder hierher zurück: {top}.", "Beim Gang durch die Galerien tauchte ein roter Faden immer wieder auf: {top}.", "Euer Besuch zog eine klare Linie: {top}."],
+    closers:["Das ist keine Definition, sondern ein Anfang. Fragt weiter.", "Nichts davon legt euch fest. Es ist ein Rundgang, ein Tag – und ein guter Anlass für ein Gespräch.", "Identität passt selten in ein paar Stationen. Was ihr heute gefunden habt, ist eine Öffnung, keine Antwort."],
+    missions:[
+      {"title": "Findet Rut und Noomi von Adi Nes", "desc": "Das Werk ist in Die Bibel in der Weltkultur (Exponat 1.2.05.10.02). Macht ein Foto davon.", "q": "Auf diesem Foto sammeln zwei Frauen übrig gebliebenes Essen. Was fällt euch daran auf, wie sie miteinander sind?", "chips": ["Als würden sie alles füreinander tun", "Still und ein bisschen traurig", "Stark, wie ein Versprechen", "Wie jemand aus meiner eigenen Familie"]},
+      {"title": "Findet Vorsicht, zerbrechlich von Ken Goldman", "desc": "Es ist ein graviertes Weinglas in Grundlagen jüdischer Identität (Exponat 1.3.18). Macht ein Foto davon.", "q": "Der Titel lautet Vorsicht, zerbrechlich. Womit sollte man eurer Meinung nach behutsam umgehen?", "placeholder": "Was fühlt sich zerbrechlich an, und warum ist das wichtig?"},
+      {"title": "Findet Allein auf dem Dach von Itamar Sagi", "desc": "Es ist eine bestickte Challa-Decke in Grundlagen jüdischer Identität (Exponat 1.3.10). Macht ein Foto davon.", "q": "Erinnert euch das an eine Tradition oder einen stillen Moment zu Hause?", "chips": ["Eine Tradition, die meine Familie pflegt", "Ein Feiertag an einem anderen Tisch", "Ein stiller Moment allein", "Noch nichts, das ich kenne, aber ich bin neugierig"]},
+      {"title": "Findet die Porträtwand vor der Skyline von New York", "desc": "Es sind gerahmte Porträts bekannter jüdischer Amerikaner von Frédéric Brenner in Die große Migration (Exponat 2.6.4.25). Macht ein Foto davon.", "q": "Viele jüdische Familien zogen nach Amerika und bauten sich ein neues Leben auf. Wen würdet ihr an eine Wand mit Menschen hängen, die eure Familie inspirieren?", "placeholder": "Wen würdet ihr wählen, und warum?"},
+      {"title": "Findet die Weltkarte aus muslimischer Sicht", "desc": "Es ist eine Karte, auf der Süden oben ist, in Sefarden und Aschkenasen (Exponat 2.3.05.01). Macht ein Foto davon.", "q": "Jede Karte zeigt die Welt aus jemandes Blickwinkel. Was fällt euch hier auf?", "chips": ["Die Welt sieht anders aus als erwartet", "Orte, die ich kenne, sind schwer zu finden", "Wer sie zeichnete, entschied, was zu sehen ist", "Ich möchte jemanden danach fragen"]},
+      {"title": "Findet Und macht mir einen Tempel", "desc": "Sucht in Glaube und Schöpfung (Exponat 2.5.03). Macht ein Foto davon.", "q": "Wenn eure Familie gemeinsam einen heiligen Ort bauen würde, was müsste darin sein?", "placeholder": "Was wäre darin, und wer würde beim Bauen helfen?"},
+      {"title": "Findet Hering und Chiantiflasche von Chaim Soutine", "desc": "Das Werk ist in Jüdische Kunst (Exponat 3.5.4.14). Macht ein Foto davon.", "q": "Soutine malte eine alltägliche Mahlzeit. Welche Alltagsdinge würdet ihr malen, um eure Familie zu zeigen?", "placeholder": "Was wäre auf eurem Bild?"},
+      {"title": "Findet Tanzendes jüdisches Paar, New York von Diane Arbus", "desc": "Das Werk ist in Jüdische Kunst (Exponat 3.5.4.20). Macht ein Foto davon.", "q": "Stellt euch den Moment vor, in dem dieses Foto entstand. Was passiert gerade?", "chips": ["Ein Fest mit Familie und Freunden", "Ein stiller Moment zwischen zwei Menschen", "Eine Tradition, die weitergegeben wird", "Schwer zu sagen, und das ist spannend"]},
+      {"title": "Findet Proun 5 A von El Lissitzky", "desc": "Das Werk ist in Jüdische Kunst (Exponat 3.5.4.09). Macht ein Foto davon.", "q": "In diesem Werk sind keine Menschen. Woran erinnert es euch?", "chips": ["Eine Stadt oder eine Maschine", "Ein Rätsel zum Lösen", "Der Weltraum", "Einfach Formen und Farben"]}
+    ]
+  },
+  it:{
+    ui:{
+      getStarted:"Inizia",
+      chooseAdventure:"Trovate la vostra esperienza",
+      tapToBegin:"Toccate una scheda per iniziare.",
+      expTitle:"Missione virtuale",
+      expDesc:"Un'avventura interattiva per famiglie con bambini dagli 8 ai 12 anni, alla scoperta delle storie di ANU tra sfide e oggetti da trovare.",
+      dateRange:"Dal 26 luglio, senza data di fine",
+      galleryLink:"Galleria fotografica",
+      galleryTitle:"La vostra galleria",
+      footerCredit:"ANU Quest — Museo del popolo ebraico",
+      score:"pt",
+      completedTag:"Fatto",
+      missionPrefix:"Missione",
+      floorLabel:"Piano",
+      claimPoints:"Ottieni i punti",
+      alreadyDone:"Già completata",
+      openCam:"Apri fotocamera",
+      capture:"Scatta",
+      retake:"Scansiona di nuovo",
+      simulate:"Niente fotocamera? Simula",
+      permDenied:"Accesso alla fotocamera negato: usate la simulazione.",
+      notSupported:"Fotocamera non disponibile: usate la simulazione.",
+      scanned:"✓ Acquisita",
+      requesting:"Apertura della fotocamera…",
+      photoEmpty:"Ancora nessuna foto.\nScansionate gli oggetti durante la missione per creare la vostra galleria.",
+      generateReflection:"Genera la mia riflessione →",
+      backToGallery:"← Torna alla galleria",
+      identityHeadline:"La vostra riflessione sull'identità",
+      identitySub:"Che cosa il museo ha rivelato di voi.",
+      generatingText:"Lettura del vostro percorso…",
+      disclaimer:"Questa riflessione nasce dalle scelte e dalle parole della vostra visita: un punto di partenza per parlarne, non una definizione.",
+      toBoothBtn:"Scatta la mia foto ANU →",
+      boothTitle:"Cabina fotografica ANU",
+      boothDesc:"Fatevi un selfie per ricordare la visita, con il marchio ANU e pronto da condividere.",
+      boothHint:"Toccate per aprire la fotocamera",
+      captureBtn:"Scatta la foto",
+      retakeBtn:"Rifai",
+      downloadBtn:"Scarica",
+      shareBtn:"Condividi",
+      floorsHeading:"Piani",
+      refLabel:"Che cosa cercare",
+      boothLockedSub:"Completate tutti i piani per sbloccarla.",
+      boothReadyTitle:"La vostra cabina fotografica è pronta",
+      boothReadySub:"Fatevi il selfie con il marchio ANU.",
+      hubSub:"Scegliete un piano, trovate gli oggetti e raccontate che cosa notate.",
+      doneCount:"completate",
+      allFloors:"Tutti i piani",
+      backToQuest:"← Torna alla missione",
+      back:"Indietro",
+      photoCaptured:"✓ Foto scattata!",
+      langTitle:"Scegliete una lingua",
+      quoteLine:"In una tappa avete lasciato queste parole: «{q}». Una piccola frase che dice molto.",
+      quietWonder:"uno stupore silenzioso",
+      hubTitle:"Missione virtuale",
+      openBoothCam:"Apri fotocamera"
+    },
+    floors:[["Le fondamenta", "Un nucleo comune, un messaggio universale"], ["Il viaggio", "La storia ebraica attraverso il tempo"], ["Il mosaico", "Identità e cultura ebraica moderna"]],
+    themes:{"memory": "Memoria", "interpretation": "Interpretazione", "heritage": "Eredità", "community": "Comunità", "curiosity": "Curiosità", "belonging": "Appartenenza"},
+    openers:["In tutto il museo le vostre scelte tornavano sempre qui: {top}.", "Camminando tra le gallerie, un filo continuava a riemergere: {top}.", "La vostra visita ha tracciato una linea chiara: {top}."],
+    closers:["Non è una definizione, è un inizio. Continuate a fare domande.", "Niente di tutto questo vi incasella. È una passeggiata, un giorno, da portare in una conversazione.", "L'identità raramente sta in poche tappe. Quello che avete trovato oggi è un'apertura, non una risposta."],
+    missions:[
+      {"title": "Trovate Rut e Noemi di Adi Nes", "desc": "È in La Bibbia nella cultura mondiale (Opera 1.2.05.10.02). Scattate una foto.", "q": "In questa foto due donne raccolgono avanzi di cibo. Che cosa notate nel loro modo di stare insieme?", "chips": ["Come se fossero pronte a tutto l'una per l'altra", "Silenziose e un po' tristi", "Forti, come una promessa", "Come qualcuno della mia famiglia"]},
+      {"title": "Trovate Attenzione, fragile di Ken Goldman", "desc": "È un calice da vino inciso, in Fondamenti dell'identità ebraica (Opera 1.3.18). Scattate una foto.", "q": "Il titolo dice Attenzione, fragile. Secondo voi, che cosa va trattato con cura?", "placeholder": "Che cosa vi sembra fragile, e perché è importante?"},
+      {"title": "Trovate Solo sul tetto di Itamar Sagi", "desc": "È un copri-challah ricamato, in Fondamenti dell'identità ebraica (Opera 1.3.10). Scattate una foto.", "q": "Vi ricorda una tradizione o un momento tranquillo a casa?", "chips": ["Una tradizione della mia famiglia", "Una festa alla tavola di qualcun altro", "Un momento tranquillo in solitudine", "Niente che conosca ancora, ma m'incuriosisce"]},
+      {"title": "Trovate la parete di ritratti davanti allo skyline di New York", "desc": "Sono ritratti incorniciati di celebri ebrei americani, di Frédéric Brenner, in La grande migrazione (Opera 2.6.4.25). Scattate una foto.", "q": "Molte famiglie ebree si trasferirono in America e costruirono una nuova vita. Chi mettereste su una parete di persone che ispirano la vostra famiglia?", "placeholder": "Chi scegliereste, e perché?"},
+      {"title": "Trovate la mappa del mondo da una prospettiva musulmana", "desc": "È una mappa con il sud in alto, in Sefarditi e ashkenaziti (Opera 2.3.05.01). Scattate una foto.", "q": "Ogni mappa mostra il mondo dal punto di vista di qualcuno. Che cosa notate qui?", "chips": ["Il mondo è diverso da come me lo aspettavo", "È difficile trovare i luoghi che conosco", "Chi l'ha disegnata ha scelto che cosa mostrare", "Voglio chiedere a qualcuno di questo"]},
+      {"title": "Trovate E fatemi un tempio", "desc": "Cercate in Fede e creazione (Opera 2.5.03). Scattate una foto.", "q": "Se la vostra famiglia costruisse insieme un luogo sacro, che cosa dovrebbe contenere?", "placeholder": "Che cosa ci sarebbe dentro, e chi aiuterebbe a costruirlo?"},
+      {"title": "Trovate Aringa e bottiglia di Chianti di Chaïm Soutine", "desc": "È in Arte ebraica (Opera 3.5.4.14). Scattate una foto.", "q": "Soutine dipinse un pasto di ogni giorno. Quali oggetti quotidiani dipingereste per mostrare la vostra famiglia?", "placeholder": "Che cosa ci sarebbe nel vostro quadro?"},
+      {"title": "Trovate Coppia ebrea che balla, New York di Diane Arbus", "desc": "È in Arte ebraica (Opera 3.5.4.20). Scattate una foto.", "q": "Immaginate il momento in cui è stata scattata questa foto. Che cosa succede?", "chips": ["Una festa con famiglia e amici", "Un momento tranquillo tra due persone", "Una tradizione che si tramanda", "Non saprei dirlo, ed è interessante"]},
+      {"title": "Trovate Proun 5 A di El Lissitzky", "desc": "È in Arte ebraica (Opera 3.5.4.09). Scattate una foto.", "q": "In quest'opera non ci sono persone. A che cosa vi fa pensare?", "chips": ["Una città o una macchina", "Un enigma da risolvere", "Lo spazio", "Solo forme e colori"]}
+    ]
+  },
+  pt:{
+    ui:{
+      getStarted:"Começar",
+      chooseAdventure:"Encontre a sua experiência",
+      tapToBegin:"Toque em um cartão para começar.",
+      expTitle:"Missão virtual",
+      expDesc:"Uma aventura interativa em família para crianças de 8 a 12 anos, que revela as histórias do ANU com desafios e descobertas de objetos.",
+      dateRange:"A partir de 26 de julho, sem data para terminar",
+      galleryLink:"Galeria de fotos",
+      galleryTitle:"Sua galeria",
+      footerCredit:"ANU Quest — Museu do Povo Judeu",
+      score:"pts",
+      completedTag:"Concluída",
+      missionPrefix:"Missão",
+      floorLabel:"Andar",
+      claimPoints:"Resgatar pontos",
+      alreadyDone:"Já concluída",
+      openCam:"Abrir câmera",
+      capture:"Capturar",
+      retake:"Escanear de novo",
+      simulate:"Sem câmera? Simular",
+      permDenied:"Acesso à câmera negado: use a simulação.",
+      notSupported:"Câmera indisponível: use a simulação.",
+      scanned:"✓ Capturado",
+      requesting:"Abrindo a câmera…",
+      photoEmpty:"Ainda não há fotos.\nEscaneie objetos durante a missão para montar sua galeria.",
+      generateReflection:"Gerar minha reflexão →",
+      backToGallery:"← Voltar à galeria",
+      identityHeadline:"Sua reflexão sobre identidade",
+      identitySub:"O que o museu revelou sobre você.",
+      generatingText:"Lendo a sua jornada…",
+      disclaimer:"Esta reflexão foi montada com as escolhas e palavras da sua visita: um ponto de partida para conversar, não uma definição.",
+      toBoothBtn:"Tirar minha foto ANU →",
+      boothTitle:"Cabine de fotos ANU",
+      boothDesc:"Tire uma selfie para lembrar da visita, com a marca do ANU e pronta para compartilhar.",
+      boothHint:"Toque para abrir a câmera",
+      captureBtn:"Tirar foto",
+      retakeBtn:"Repetir",
+      downloadBtn:"Baixar",
+      shareBtn:"Compartilhar",
+      floorsHeading:"Andares",
+      refLabel:"O que procurar",
+      boothLockedSub:"Conclua todos os andares para desbloquear.",
+      boothReadyTitle:"Sua cabine de fotos está pronta",
+      boothReadySub:"Tire sua selfie com a marca do ANU.",
+      hubSub:"Escolha um andar, encontre os objetos e compartilhe o que você percebe.",
+      doneCount:"concluídas",
+      allFloors:"Todos os andares",
+      backToQuest:"← Voltar à missão",
+      back:"Voltar",
+      photoCaptured:"✓ Foto tirada!",
+      langTitle:"Escolha um idioma",
+      quoteLine:"Em uma parada, você deixou estas palavras: “{q}”. Uma frase pequena que diz muito.",
+      quietWonder:"um encantamento silencioso",
+      hubTitle:"Missão virtual",
+      openBoothCam:"Abrir câmera"
+    },
+    floors:[["Os alicerces", "Uma base comum, uma mensagem universal"], ["A jornada", "A história judaica através do tempo"], ["O mosaico", "Identidade e cultura judaicas modernas"]],
+    themes:{"memory": "Memória", "interpretation": "Interpretação", "heritage": "Herança", "community": "Comunidade", "curiosity": "Curiosidade", "belonging": "Pertencimento"},
+    openers:["Por todo o museu, suas escolhas voltavam sempre a isto: {top}.", "Ao percorrer as galerias, um fio continuava aparecendo: {top}.", "Sua visita traçou uma linha clara: {top}."],
+    closers:["Isto não é uma definição, é um começo. Continue perguntando.", "Nada disso limita você. É um passeio, um dia, que vale levar para uma conversa.", "A identidade raramente cabe em poucas paradas. O que você encontrou hoje é uma abertura, não uma resposta."],
+    missions:[
+      {"title": "Encontre Rute e Noemi, de Adi Nes", "desc": "Está em A Bíblia na cultura mundial (Peça 1.2.05.10.02). Tire uma foto.", "q": "Nesta foto, duas mulheres recolhem restos de comida. O que você percebe no jeito como elas estão juntas?", "chips": ["Como se fizessem tudo uma pela outra", "Quietas e um pouco tristes", "Fortes, como uma promessa", "Como alguém da minha própria família"]},
+      {"title": "Encontre Cuidado, frágil, de Ken Goldman", "desc": "É uma taça de vinho gravada, em Fundamentos da identidade judaica (Peça 1.3.18). Tire uma foto.", "q": "O título diz Cuidado, frágil. O que você acha que precisa ser tratado com cuidado?", "placeholder": "O que parece frágil, e por que isso importa?"},
+      {"title": "Encontre Sozinho no telhado, de Itamar Sagi", "desc": "É uma capa de chalá bordada, em Fundamentos da identidade judaica (Peça 1.3.10). Tire uma foto.", "q": "Isso lembra uma tradição ou um momento tranquilo em casa?", "chips": ["Uma tradição que minha família mantém", "Uma festa à mesa de outra família", "Um momento tranquilo a sós", "Nada que eu conheça ainda, mas tenho curiosidade"]},
+      {"title": "Encontre a parede de retratos diante do horizonte de Nova York", "desc": "São retratos emoldurados de judeus americanos conhecidos, de Frédéric Brenner, em A grande migração (Peça 2.6.4.25). Tire uma foto.", "q": "Muitas famílias judias se mudaram para os Estados Unidos e construíram uma vida nova. Quem você colocaria em uma parede de pessoas que inspiram sua família?", "placeholder": "Quem você escolheria, e por quê?"},
+      {"title": "Encontre o mapa-múndi de uma perspectiva muçulmana", "desc": "É um mapa com o sul no alto, em Sefarditas e asquenazes (Peça 2.3.05.01). Tire uma foto.", "q": "Todo mapa mostra o mundo do ponto de vista de alguém. O que você percebe aqui?", "chips": ["O mundo parece diferente do que eu esperava", "É difícil achar lugares que conheço", "Quem desenhou escolheu o que mostrar", "Quero perguntar a alguém sobre isso"]},
+      {"title": "Encontre E façam-me um templo", "desc": "Procure em Fé e criação (Peça 2.5.03). Tire uma foto.", "q": "Se a sua família construísse junta um lugar sagrado, o que ele precisaria ter?", "placeholder": "O que haveria nele, e quem ajudaria a construir?"},
+      {"title": "Encontre Arenque e garrafa de Chianti, de Chaim Soutine", "desc": "Está em Arte judaica (Peça 3.5.4.14). Tire uma foto.", "q": "Soutine pintou uma refeição do dia a dia. Que objetos do cotidiano você pintaria para mostrar sua família?", "placeholder": "O que haveria na sua pintura?"},
+      {"title": "Encontre Casal judeu dançando, Nova York, de Diane Arbus", "desc": "Está em Arte judaica (Peça 3.5.4.20). Tire uma foto.", "q": "Imagine o momento em que esta foto foi tirada. O que está acontecendo?", "chips": ["Uma festa com família e amigos", "Um momento tranquilo entre duas pessoas", "Uma tradição sendo passada adiante", "Não dá para saber, e isso é interessante"]},
+      {"title": "Encontre Proun 5 A, de El Lissitzky", "desc": "Está em Arte judaica (Peça 3.5.4.09). Tire uma foto.", "q": "Não há pessoas nesta obra. Em que ela faz você pensar?", "chips": ["Uma cidade ou uma máquina", "Um quebra-cabeça para resolver", "O espaço sideral", "Só formas e cores"]}
+    ]
+  },
+  nl:{
+    ui:{
+      getStarted:"Aan de slag",
+      chooseAdventure:"Vind jullie avontuur",
+      tapToBegin:"Tik op een kaart om te beginnen.",
+      expTitle:"Virtuele speurtocht",
+      expDesc:"Een interactief familieavontuur voor kinderen van 8 tot 12 jaar, dat met opdrachten en ontdekkingen de verhalen van ANU onthult.",
+      dateRange:"Vanaf 26 juli – doorlopend",
+      galleryLink:"Fotogalerij",
+      galleryTitle:"Jullie galerij",
+      footerCredit:"ANU Quest — Museum van het Joodse Volk",
+      score:"ptn",
+      completedTag:"Klaar",
+      missionPrefix:"Missie",
+      floorLabel:"Verdieping",
+      claimPoints:"Punten ophalen",
+      alreadyDone:"Al voltooid",
+      openCam:"Camera openen",
+      capture:"Vastleggen",
+      retake:"Opnieuw scannen",
+      simulate:"Geen camera? Simuleer",
+      permDenied:"Geen toegang tot de camera – gebruik de simulatie.",
+      notSupported:"Camera niet beschikbaar – gebruik de simulatie.",
+      scanned:"✓ Vastgelegd",
+      requesting:"Camera wordt geopend…",
+      photoEmpty:"Nog geen foto's.\nScan voorwerpen tijdens de speurtocht om jullie galerij te vullen.",
+      generateReflection:"Maak mijn reflectie →",
+      backToGallery:"← Terug naar de galerij",
+      identityHeadline:"Jullie identiteitsreflectie",
+      identitySub:"Wat het museum over jullie onthulde.",
+      generatingText:"Jullie reis wordt gelezen…",
+      disclaimer:"Deze reflectie is gemaakt van jullie keuzes en woorden tijdens het bezoek – een begin van een gesprek, geen definitie.",
+      toBoothBtn:"Maak mijn ANU-foto →",
+      boothTitle:"ANU-fotohokje",
+      boothDesc:"Maak een selfie als herinnering aan jullie bezoek – in ANU-stijl en klaar om te delen.",
+      boothHint:"Tik om de camera te openen",
+      captureBtn:"Foto maken",
+      retakeBtn:"Opnieuw",
+      downloadBtn:"Downloaden",
+      shareBtn:"Delen",
+      floorsHeading:"Verdiepingen",
+      refLabel:"Waar jullie naar zoeken",
+      boothLockedSub:"Voltooi alle verdiepingen om het te ontgrendelen.",
+      boothReadyTitle:"Jullie fotohokje is klaar",
+      boothReadySub:"Maak jullie selfie in ANU-stijl.",
+      hubSub:"Kies een verdieping, vind de voorwerpen en vertel wat jullie opvalt.",
+      doneCount:"voltooid",
+      allFloors:"Alle verdiepingen",
+      backToQuest:"← Terug naar de speurtocht",
+      back:"Terug",
+      photoCaptured:"✓ Foto gemaakt!",
+      langTitle:"Kies een taal",
+      quoteLine:"Bij één stop lieten jullie deze woorden achter: ‘{q}’ – een klein zinnetje dat veel zegt.",
+      quietWonder:"stille verwondering",
+      hubTitle:"Virtuele speurtocht",
+      openBoothCam:"Camera openen"
+    },
+    floors:[["De fundamenten", "Een gemeenschappelijke kern, een universele boodschap"], ["De reis", "Het Joodse verhaal door de tijd heen"], ["Het mozaïek", "Moderne Joodse identiteit en cultuur"]],
+    themes:{"memory": "Herinnering", "interpretation": "Interpretatie", "heritage": "Erfgoed", "community": "Gemeenschap", "curiosity": "Nieuwsgierigheid", "belonging": "Verbondenheid"},
+    openers:["In het hele museum kwamen jullie keuzes steeds hierop terug: {top}.", "Tijdens de wandeling door de zalen dook één rode draad telkens op: {top}.", "Jullie bezoek trok een duidelijke lijn: {top}."],
+    closers:["Dit is geen definitie, maar een begin. Blijf vragen stellen.", "Niets hiervan legt jullie vast. Het is één wandeling, één dag – de moeite waard om over te praten.", "Identiteit past zelden in een paar stops. Wat jullie vandaag vonden is een opening, geen antwoord."],
+    missions:[
+      {"title": "Vind Ruth en Naomi van Adi Nes", "desc": "Het werk is te zien in De Bijbel in de wereldcultuur (Object 1.2.05.10.02). Maak er een foto van.", "q": "Op deze foto verzamelen twee vrouwen overgebleven eten. Wat valt jullie op aan hoe ze samen zijn?", "chips": ["Alsof ze alles voor elkaar zouden doen", "Stil en een beetje verdrietig", "Sterk, als een belofte", "Als iemand uit mijn eigen familie"]},
+      {"title": "Vind Voorzichtig, breekbaar van Ken Goldman", "desc": "Het is een gegraveerd wijnglas in Grondslagen van de Joodse identiteit (Object 1.3.18). Maak er een foto van.", "q": "De titel is Voorzichtig, breekbaar. Waar moet je volgens jullie voorzichtig mee omgaan?", "placeholder": "Wat voelt breekbaar, en waarom is dat belangrijk?"},
+      {"title": "Vind Alleen op het dak van Itamar Sagi", "desc": "Het is een geborduurd challekleed in Grondslagen van de Joodse identiteit (Object 1.3.10). Maak er een foto van.", "q": "Doet dit jullie denken aan een traditie of een stil moment thuis?", "chips": ["Een traditie die mijn familie bewaart", "Een feestdag aan andermans tafel", "Een stil moment alleen", "Nog niets wat ik ken, maar ik ben nieuwsgierig"]},
+      {"title": "Vind de portrettenmuur voor de skyline van New York", "desc": "Het zijn ingelijste portretten van bekende Joodse Amerikanen door Frédéric Brenner, in De grote migratie (Object 2.6.4.25). Maak er een foto van.", "q": "Veel Joodse families verhuisden naar Amerika en bouwden een nieuw leven op. Wie zouden jullie op een muur zetten met mensen die jullie familie inspireren?", "placeholder": "Wie zouden jullie kiezen, en waarom?"},
+      {"title": "Vind de wereldkaart vanuit een islamitisch perspectief", "desc": "Het is een kaart met het zuiden bovenaan, in Sefardisch en Asjkenazisch (Object 2.3.05.01). Maak er een foto van.", "q": "Elke kaart toont de wereld vanuit iemands standpunt. Wat valt jullie hier op?", "chips": ["De wereld ziet er anders uit dan ik dacht", "Plekken die ik ken zijn moeilijk te vinden", "Wie dit tekende, koos wat je te zien krijgt", "Ik wil hier iemand naar vragen"]},
+      {"title": "Vind En maak voor mij een tempel", "desc": "Zoek in Geloof en schepping (Object 2.5.03). Maak er een foto van.", "q": "Als jullie familie samen een heilige plek zou bouwen, wat moet er dan in staan?", "placeholder": "Wat zou erin staan, en wie zou helpen bouwen?"},
+      {"title": "Vind Haring en een fles Chianti van Chaim Soutine", "desc": "Het werk is te zien in Joodse kunst (Object 3.5.4.14). Maak er een foto van.", "q": "Soutine schilderde een alledaagse maaltijd. Welke alledaagse dingen zouden jullie schilderen om je familie te laten zien?", "placeholder": "Wat zou er op jullie schilderij staan?"},
+      {"title": "Vind Dansend Joods paar, New York van Diane Arbus", "desc": "Het werk is te zien in Joodse kunst (Object 3.5.4.20). Maak er een foto van.", "q": "Stel je het moment voor waarop deze foto werd gemaakt. Wat gebeurt er?", "chips": ["Een feest met familie en vrienden", "Een stil moment tussen twee mensen", "Een traditie die wordt doorgegeven", "Ik weet het niet, en dat is interessant"]},
+      {"title": "Vind Proun 5 A van El Lissitzky", "desc": "Het werk is te zien in Joodse kunst (Object 3.5.4.09). Maak er een foto van.", "q": "Er staan geen mensen op dit kunstwerk. Waar doet het jullie aan denken?", "chips": ["Een stad of een machine", "Een puzzel om op te lossen", "De ruimte", "Gewoon vormen en kleuren"]}
+    ]
+  },
+  pl:{
+    ui:{
+      getStarted:"Zaczynamy",
+      chooseAdventure:"Znajdźcie swoją przygodę",
+      tapToBegin:"Dotknijcie karty, aby zacząć.",
+      expTitle:"Wirtualna misja",
+      expDesc:"Interaktywna rodzinna przygoda dla dzieci w wieku 8–12 lat, która odkrywa historie ANU dzięki wyzwaniom i poszukiwaniu eksponatów.",
+      dateRange:"Od 26 lipca, bez daty końcowej",
+      galleryLink:"Galeria zdjęć",
+      galleryTitle:"Wasza galeria",
+      footerCredit:"ANU Quest — Muzeum Narodu Żydowskiego",
+      score:"pkt",
+      completedTag:"Gotowe",
+      missionPrefix:"Misja",
+      floorLabel:"Piętro",
+      claimPoints:"Odbierz punkty",
+      alreadyDone:"Już ukończona",
+      openCam:"Otwórz aparat",
+      capture:"Zrób zdjęcie",
+      retake:"Skanuj ponownie",
+      simulate:"Brak aparatu? Symuluj",
+      permDenied:"Brak dostępu do aparatu – użyjcie symulacji.",
+      notSupported:"Aparat niedostępny – użyjcie symulacji.",
+      scanned:"✓ Zapisano",
+      requesting:"Otwieranie aparatu…",
+      photoEmpty:"Nie ma jeszcze zdjęć.\nSkanujcie eksponaty podczas misji, aby stworzyć swoją galerię.",
+      generateReflection:"Stwórz moją refleksję →",
+      backToGallery:"← Wróć do galerii",
+      identityHeadline:"Wasza refleksja o tożsamości",
+      identitySub:"Co muzeum odkryło o was.",
+      generatingText:"Odczytujemy waszą podróż…",
+      disclaimer:"Ta refleksja powstała z waszych wyborów i słów podczas wizyty – to początek rozmowy, a nie definicja.",
+      toBoothBtn:"Zrób moje zdjęcie ANU →",
+      boothTitle:"Fotobudka ANU",
+      boothDesc:"Zróbcie selfie na pamiątkę wizyty – w stylu ANU i gotowe do udostępnienia.",
+      boothHint:"Dotknij, aby otworzyć aparat",
+      captureBtn:"Zrób zdjęcie",
+      retakeBtn:"Powtórz",
+      downloadBtn:"Pobierz",
+      shareBtn:"Udostępnij",
+      floorsHeading:"Piętra",
+      refLabel:"Czego szukać",
+      boothLockedSub:"Ukończcie wszystkie piętra, aby ją odblokować.",
+      boothReadyTitle:"Wasza fotobudka jest gotowa",
+      boothReadySub:"Zróbcie selfie w stylu ANU.",
+      hubSub:"Wybierzcie piętro, znajdźcie eksponaty i opowiedzcie, co zauważacie.",
+      doneCount:"ukończone",
+      allFloors:"Wszystkie piętra",
+      backToQuest:"← Wróć do misji",
+      back:"Wstecz",
+      photoCaptured:"✓ Zdjęcie zrobione!",
+      langTitle:"Wybierzcie język",
+      quoteLine:"Na jednym z przystanków zostawiliście te słowa: „{q}” – krótkie zdanie, które mówi wiele.",
+      quietWonder:"ciche zdumienie",
+      hubTitle:"Wirtualna misja",
+      openBoothCam:"Otwórz aparat"
+    },
+    floors:[["Fundamenty", "Wspólny rdzeń, uniwersalne przesłanie"], ["Podróż", "Żydowska historia na przestrzeni czasu"], ["Mozaika", "Współczesna żydowska tożsamość i kultura"]],
+    themes:{"memory": "Pamięć", "interpretation": "Interpretacja", "heritage": "Dziedzictwo", "community": "Wspólnota", "curiosity": "Ciekawość", "belonging": "Przynależność"},
+    openers:["W całym muzeum wasze wybory wciąż wracały do jednego: {top}.", "Podczas spaceru po galeriach stale powracał jeden wątek: {top}.", "Wasza wizyta wyznaczyła wyraźną linię: {top}."],
+    closers:["To nie definicja, to początek. Pytajcie dalej.", "Nic z tego was nie szufladkuje. To jeden spacer, jeden dzień – warto o nim porozmawiać.", "Tożsamość rzadko mieści się w kilku przystankach. To, co dziś znaleźliście, jest otwarciem, a nie odpowiedzią."],
+    missions:[
+      {"title": "Znajdźcie Rut i Noemi, autor: Adi Nes", "desc": "Praca jest na wystawie Biblia w kulturze światowej (Eksponat 1.2.05.10.02). Zróbcie jej zdjęcie.", "q": "Na tym zdjęciu dwie kobiety zbierają resztki jedzenia. Co zauważacie w tym, jak są razem?", "chips": ["Jakby zrobiły dla siebie wszystko", "Ciche i trochę smutne", "Silne jak obietnica", "Jak ktoś z mojej rodziny"]},
+      {"title": "Znajdźcie Ostrożnie, kruche, autor: Ken Goldman", "desc": "To grawerowany kieliszek do wina na wystawie Podstawy tożsamości żydowskiej (Eksponat 1.3.18). Zróbcie mu zdjęcie.", "q": "Tytuł brzmi Ostrożnie, kruche. Z czym waszym zdaniem trzeba obchodzić się ostrożnie?", "placeholder": "Co wydaje się kruche i dlaczego to ważne?"},
+      {"title": "Znajdźcie Sam na dachu, autor: Itamar Sagi", "desc": "To haftowane nakrycie na chałę na wystawie Podstawy tożsamości żydowskiej (Eksponat 1.3.10). Zróbcie mu zdjęcie.", "q": "Czy przypomina wam to tradycję albo cichą chwilę w domu?", "chips": ["Tradycję, którą pielęgnuje moja rodzina", "Święto przy cudzym stole", "Cichą chwilę w samotności", "Nic, co już znam, ale to mnie ciekawi"]},
+      {"title": "Znajdźcie ścianę portretów na tle panoramy Nowego Jorku", "desc": "To oprawione portrety znanych amerykańskich Żydów, autor: Frédéric Brenner, na wystawie Wielka migracja (Eksponat 2.6.4.25). Zróbcie im zdjęcie.", "q": "Wiele żydowskich rodzin wyjechało do Ameryki i zbudowało nowe życie. Kogo umieścilibyście na ścianie ludzi, którzy inspirują waszą rodzinę?", "placeholder": "Kogo byście wybrali i dlaczego?"},
+      {"title": "Znajdźcie mapę świata z perspektywy muzułmańskiej", "desc": "To mapa z południem u góry na wystawie Sefardyjczycy i Aszkenazyjczycy (Eksponat 2.3.05.01). Zróbcie jej zdjęcie.", "q": "Każda mapa pokazuje świat z czyjegoś punktu widzenia. Co tu zauważacie?", "chips": ["Świat wygląda inaczej, niż się spodziewałem/am", "Trudno znaleźć miejsca, które znam", "Autor mapy wybrał, co pokazać", "Chcę kogoś o to zapytać"]},
+      {"title": "Znajdźcie I uczyńcie mi świątynię", "desc": "Szukajcie na wystawie Wiara i tworzenie (Eksponat 2.5.03). Zróbcie zdjęcie.", "q": "Gdyby wasza rodzina wspólnie zbudowała święte miejsce, co musiałoby się w nim znaleźć?", "placeholder": "Co by w nim było i kto pomógłby je zbudować?"},
+      {"title": "Znajdźcie Śledź i butelka chianti, autor: Chaim Soutine", "desc": "Obraz jest na wystawie Sztuka żydowska (Eksponat 3.5.4.14). Zróbcie mu zdjęcie.", "q": "Soutine namalował zwykły posiłek. Jakie codzienne przedmioty namalowalibyście, aby pokazać swoją rodzinę?", "placeholder": "Co byłoby na waszym obrazie?"},
+      {"title": "Znajdźcie Tańcząca żydowska para, Nowy Jork, autorka: Diane Arbus", "desc": "Praca jest na wystawie Sztuka żydowska (Eksponat 3.5.4.20). Zróbcie jej zdjęcie.", "q": "Wyobraźcie sobie chwilę, w której zrobiono to zdjęcie. Co się dzieje?", "chips": ["Święto z rodziną i przyjaciółmi", "Cicha chwila między dwojgiem ludzi", "Przekazywana tradycja", "Trudno powiedzieć, i to jest ciekawe"]},
+      {"title": "Znajdźcie Proun 5 A, autor: El Lissitzky", "desc": "Praca jest na wystawie Sztuka żydowska (Eksponat 3.5.4.09). Zróbcie jej zdjęcie.", "q": "W tym dziele nie ma ludzi. Z czym się wam kojarzy?", "chips": ["Z miastem albo maszyną", "Z zagadką do rozwiązania", "Z kosmosem", "Po prostu z kształtami i kolorami"]}
+    ]
+  },
+  ro:{
+    ui:{
+      getStarted:"Începeți",
+      chooseAdventure:"Găsiți-vă experiența",
+      tapToBegin:"Atingeți un card pentru a începe.",
+      expTitle:"Misiune virtuală",
+      expDesc:"O aventură interactivă de familie pentru copii între 8 și 12 ani, care descoperă poveștile ANU prin provocări și obiecte de găsit.",
+      dateRange:"Din 26 iulie, fără dată de încheiere",
+      galleryLink:"Galerie foto",
+      galleryTitle:"Galeria voastră",
+      footerCredit:"ANU Quest — Muzeul Poporului Evreu",
+      score:"pct",
+      completedTag:"Gata",
+      missionPrefix:"Misiunea",
+      floorLabel:"Etajul",
+      claimPoints:"Revendică punctele",
+      alreadyDone:"Deja finalizată",
+      openCam:"Deschide camera",
+      capture:"Captează",
+      retake:"Scanează din nou",
+      simulate:"Fără cameră? Simulează",
+      permDenied:"Acces la cameră refuzat – folosiți simularea.",
+      notSupported:"Camera nu este disponibilă – folosiți simularea.",
+      scanned:"✓ Captat",
+      requesting:"Se deschide camera…",
+      photoEmpty:"Încă nu există fotografii.\nScanați obiecte în timpul misiunii pentru a vă crea galeria.",
+      generateReflection:"Generează reflecția mea →",
+      backToGallery:"← Înapoi la galerie",
+      identityHeadline:"Reflecția voastră despre identitate",
+      identitySub:"Ce a dezvăluit muzeul despre voi.",
+      generatingText:"Vă citim călătoria…",
+      disclaimer:"Această reflecție a fost alcătuită din alegerile și cuvintele voastre din timpul vizitei – un punct de plecare pentru o conversație, nu o definiție.",
+      toBoothBtn:"Fă-mi fotografia ANU →",
+      boothTitle:"Cabina foto ANU",
+      boothDesc:"Faceți un selfie ca amintire a vizitei – în stilul ANU și gata de distribuit.",
+      boothHint:"Atingeți pentru a deschide camera",
+      captureBtn:"Fă o fotografie",
+      retakeBtn:"Refă",
+      downloadBtn:"Descarcă",
+      shareBtn:"Distribuie",
+      floorsHeading:"Etaje",
+      refLabel:"Ce să căutați",
+      boothLockedSub:"Terminați toate etajele pentru a o debloca.",
+      boothReadyTitle:"Cabina voastră foto este gata",
+      boothReadySub:"Faceți-vă selfie-ul în stilul ANU.",
+      hubSub:"Alegeți un etaj, găsiți obiectele și povestiți ce observați.",
+      doneCount:"finalizate",
+      allFloors:"Toate etajele",
+      backToQuest:"← Înapoi la misiune",
+      back:"Înapoi",
+      photoCaptured:"✓ Fotografie făcută!",
+      langTitle:"Alegeți o limbă",
+      quoteLine:"La una dintre opriri ați lăsat aceste cuvinte: „{q}” – o frază mică ce spune multe.",
+      quietWonder:"o uimire tăcută",
+      hubTitle:"Misiune virtuală",
+      openBoothCam:"Deschide camera"
+    },
+    floors:[["Temeliile", "Un nucleu comun, un mesaj universal"], ["Călătoria", "Povestea evreiască de-a lungul timpului"], ["Mozaicul", "Identitate și cultură evreiască modernă"]],
+    themes:{"memory": "Memorie", "interpretation": "Interpretare", "heritage": "Moștenire", "community": "Comunitate", "curiosity": "Curiozitate", "belonging": "Apartenență"},
+    openers:["În tot muzeul, alegerile voastre s-au întors mereu aici: {top}.", "Plimbându-vă prin galerii, un fir a tot ieșit la suprafață: {top}.", "Vizita voastră a trasat o linie clară: {top}."],
+    closers:["Aceasta nu este o definiție, ci un început. Continuați să întrebați.", "Nimic din toate acestea nu vă limitează. E o plimbare, o zi, despre care merită să vorbiți.", "Identitatea încape rareori în câteva opriri. Ce ați găsit astăzi este o deschidere, nu un răspuns."],
+    missions:[
+      {"title": "Găsiți Rut și Naomi de Adi Nes", "desc": "Se află în Biblia în cultura lumii (Exponatul 1.2.05.10.02). Faceți-i o fotografie.", "q": "În această fotografie, două femei adună resturi de mâncare. Ce observați la felul în care sunt împreună?", "chips": ["Ca și cum ar face orice una pentru cealaltă", "Tăcute și puțin triste", "Puternice, ca o promisiune", "Ca cineva din familia mea"]},
+      {"title": "Găsiți Atenție, fragil de Ken Goldman", "desc": "Este un pahar de vin gravat, în Fundamentele identității evreiești (Exponatul 1.3.18). Faceți-i o fotografie.", "q": "Titlul spune Atenție, fragil. Ce credeți că trebuie tratat cu grijă?", "placeholder": "Ce vi se pare fragil și de ce contează?"},
+      {"title": "Găsiți Singur pe acoperiș de Itamar Sagi", "desc": "Este o husă brodată pentru challah, în Fundamentele identității evreiești (Exponatul 1.3.10). Faceți-i o fotografie.", "q": "Vă amintește de o tradiție sau de un moment liniștit acasă?", "chips": ["O tradiție păstrată de familia mea", "O sărbătoare la masa altcuiva", "Un moment liniștit de unul singur", "Nimic cunoscut încă, dar îmi stârnește curiozitatea"]},
+      {"title": "Găsiți peretele de portrete din fața siluetei New Yorkului", "desc": "Sunt portrete înrămate ale unor evrei americani cunoscuți, de Frédéric Brenner, în Marea migrație (Exponatul 2.6.4.25). Faceți-le o fotografie.", "q": "Multe familii evreiești s-au mutat în America și și-au construit o viață nouă. Pe cine ați pune pe un perete al oamenilor care vă inspiră familia?", "placeholder": "Pe cine ați alege și de ce?"},
+      {"title": "Găsiți harta lumii dintr-o perspectivă musulmană", "desc": "Este o hartă cu sudul în partea de sus, în Sefarzi și așkenazi (Exponatul 2.3.05.01). Faceți-i o fotografie.", "q": "Fiecare hartă arată lumea din punctul de vedere al cuiva. Ce observați aici?", "chips": ["Lumea arată altfel decât mă așteptam", "E greu să găsesc locuri pe care le știu", "Cine a desenat-o a ales ce să arate", "Vreau să întreb pe cineva despre asta"]},
+      {"title": "Găsiți Și să-mi faceți un templu", "desc": "Căutați în Credință și creație (Exponatul 2.5.03). Faceți o fotografie.", "q": "Dacă familia voastră ar construi împreună un loc sacru, ce ar trebui să aibă înăuntru?", "placeholder": "Ce ar conține și cine ar ajuta la construirea lui?"},
+      {"title": "Găsiți Hering și sticlă de Chianti de Chaim Soutine", "desc": "Se află în Arta evreiască (Exponatul 3.5.4.14). Faceți-i o fotografie.", "q": "Soutine a pictat o masă obișnuită. Ce obiecte de zi cu zi ați picta ca să vă arătați familia?", "placeholder": "Ce ar fi în pictura voastră?"},
+      {"title": "Găsiți Cuplu evreu dansând, New York de Diane Arbus", "desc": "Se află în Arta evreiască (Exponatul 3.5.4.20). Faceți-i o fotografie.", "q": "Imaginați-vă momentul în care a fost făcută fotografia. Ce se întâmplă?", "chips": ["O sărbătoare cu familia și prietenii", "Un moment liniștit între doi oameni", "O tradiție transmisă mai departe", "Nu îmi dau seama, și asta e interesant"]},
+      {"title": "Găsiți Proun 5 A de El Lissitzky", "desc": "Se află în Arta evreiască (Exponatul 3.5.4.09). Faceți-i o fotografie.", "q": "În această lucrare nu sunt oameni. La ce vă duce cu gândul?", "chips": ["Un oraș sau o mașinărie", "Un puzzle de rezolvat", "Spațiul cosmic", "Doar forme și culori"]}
+    ]
+  },
+  hu:{
+    ui:{
+      getStarted:"Kezdjük",
+      chooseAdventure:"Találjátok meg az élményeteket",
+      tapToBegin:"Koppintsatok egy kártyára a kezdéshez.",
+      expTitle:"Virtuális küldetés",
+      expDesc:"Interaktív családi kaland 8–12 éveseknek, amely kihívásokkal és felfedezésre váró tárgyakkal tárja fel az ANU történeteit.",
+      dateRange:"Július 26-tól folyamatosan",
+      galleryLink:"Fotógaléria",
+      galleryTitle:"A galériátok",
+      footerCredit:"ANU Quest — A Zsidó Nép Múzeuma",
+      score:"pont",
+      completedTag:"Kész",
+      missionPrefix:"Küldetés",
+      floorLabel:"Emelet",
+      claimPoints:"Pontok begyűjtése",
+      alreadyDone:"Már teljesítve",
+      openCam:"Kamera megnyitása",
+      capture:"Felvétel",
+      retake:"Új beolvasás",
+      simulate:"Nincs kamera? Szimuláció",
+      permDenied:"A kamera nem érhető el engedély nélkül – használjátok a szimulációt.",
+      notSupported:"A kamera nem elérhető – használjátok a szimulációt.",
+      scanned:"✓ Rögzítve",
+      requesting:"Kamera megnyitása…",
+      photoEmpty:"Még nincsenek fotók.\nOlvassatok be tárgyakat a küldetés során, hogy felépítsétek a galériátokat.",
+      generateReflection:"Gondolataim összegzése →",
+      backToGallery:"← Vissza a galériához",
+      identityHeadline:"Gondolatok az identitásotokról",
+      identitySub:"Amit a múzeum elárult rólatok.",
+      generatingText:"Olvassuk az utatokat…",
+      disclaimer:"Ez az összegzés a látogatás alatti választásaitokból és szavaitokból állt össze – beszélgetésindító, nem meghatározás.",
+      toBoothBtn:"Elkészítem az ANU-fotómat →",
+      boothTitle:"ANU fotófülke",
+      boothDesc:"Készítsetek szelfit a látogatás emlékére – ANU-stílusban, megosztásra készen.",
+      boothHint:"Koppintsatok a kamera megnyitásához",
+      captureBtn:"Fotó készítése",
+      retakeBtn:"Újra",
+      downloadBtn:"Letöltés",
+      shareBtn:"Megosztás",
+      floorsHeading:"Emeletek",
+      refLabel:"Mit keressetek",
+      boothLockedSub:"A feloldáshoz teljesítsétek az összes emeletet.",
+      boothReadyTitle:"A fotófülkétek készen áll",
+      boothReadySub:"Készítsétek el az ANU-szelfiteket.",
+      hubSub:"Válasszatok emeletet, találjátok meg a tárgyakat, és osszátok meg, mit vesztek észre.",
+      doneCount:"teljesítve",
+      allFloors:"Minden emelet",
+      backToQuest:"← Vissza a küldetéshez",
+      back:"Vissza",
+      photoCaptured:"✓ Elkészült a fotó!",
+      langTitle:"Válasszatok nyelvet",
+      quoteLine:"Az egyik állomáson ezeket a szavakat hagytátok: „{q}” – egy rövid mondat, amely sokat elárul.",
+      quietWonder:"csendes csodálkozás",
+      hubTitle:"Virtuális küldetés",
+      openBoothCam:"Kamera megnyitása"
+    },
+    floors:[["Az alapok", "Közös mag, egyetemes üzenet"], ["Az utazás", "A zsidó történet az időn át"], ["A mozaik", "Modern zsidó identitás és kultúra"]],
+    themes:{"memory": "Emlékezet", "interpretation": "Értelmezés", "heritage": "Örökség", "community": "Közösség", "curiosity": "Kíváncsiság", "belonging": "Összetartozás"},
+    openers:["A múzeumban a választásaitok újra és újra ide tértek vissza: {top}.", "A galériákat járva egy szál mindig felbukkant: {top}.", "A látogatásotok világos vonalat rajzolt ki: {top}."],
+    closers:["Ez nem meghatározás, hanem kezdet. Kérdezzetek tovább.", "Ez nem skatulyáz be titeket. Egy séta, egy nap – érdemes beszélgetni róla.", "Az identitás ritkán fér bele néhány állomásba. Amit ma találtatok, nyitás, nem válasz."],
+    missions:[
+      {"title": "Keressétek meg: Adi Nes – Ruth és Naómi", "desc": "A Biblia a világkultúrában részben van (Kiállítási tárgy: 1.2.05.10.02). Készítsetek róla fotót.", "q": "Ezen a képen két nő megmaradt ételt gyűjt. Mit vesztek észre abban, ahogyan együtt vannak?", "chips": ["Mintha bármit megtennének egymásért", "Csendesek és kicsit szomorúak", "Erősek, mint egy ígéret", "Mint valaki a saját családomból"]},
+      {"title": "Keressétek meg: Ken Goldman – Vigyázat, törékeny", "desc": "Egy gravírozott borospohár A zsidó identitás alapjai részben (Kiállítási tárgy: 1.3.18). Készítsetek róla fotót.", "q": "A cím: Vigyázat, törékeny. Szerintetek mivel kell óvatosan bánni?", "placeholder": "Mi tűnik törékenynek, és miért fontos ez?"},
+      {"title": "Keressétek meg: Itamar Sagi – Egyedül a tetőn", "desc": "Egy hímzett kalácstakaró A zsidó identitás alapjai részben (Kiállítási tárgy: 1.3.10). Készítsetek róla fotót.", "q": "Eszetekbe juttat egy hagyományt vagy egy csendes otthoni pillanatot?", "chips": ["Egy hagyomány, amelyet a családom őriz", "Egy ünnep valaki más asztalánál", "Egy csendes pillanat egyedül", "Még semmi ismerős, de kíváncsi vagyok"]},
+      {"title": "Keressétek meg a portréfalat New York látképe előtt", "desc": "Ismert amerikai zsidók bekeretezett portréi Frédéric Brennertől, A nagy vándorlás részben (Kiállítási tárgy: 2.6.4.25). Készítsetek róluk fotót.", "q": "Sok zsidó család költözött Amerikába, és új életet épített. Kiket tennétek egy falra, akik inspirálják a családotokat?", "placeholder": "Kit választanátok, és miért?"},
+      {"title": "Keressétek meg a muszlim szemszögből készült világtérképet", "desc": "Egy térkép, amelyen dél van felül, a Szefárdok és askenázok részben (Kiállítási tárgy: 2.3.05.01). Készítsetek róla fotót.", "q": "Minden térkép valakinek a nézőpontjából mutatja a világot. Mit vesztek észre itt?", "chips": ["A világ másképp néz ki, mint vártam", "Nehéz megtalálni az ismerős helyeket", "Aki rajzolta, eldöntötte, mit mutat meg", "Szeretnék erről kérdezni valakit"]},
+      {"title": "Keressétek meg: És építsetek nekem templomot", "desc": "Nézzetek szét a Hit és alkotás részben (Kiállítási tárgy: 2.5.03). Készítsetek róla fotót.", "q": "Ha a családotok együtt építene egy szent helyet, minek kellene benne lennie?", "placeholder": "Mi lenne benne, és ki segítene felépíteni?"},
+      {"title": "Keressétek meg: Chaim Soutine – Hering és egy üveg Chianti", "desc": "A Zsidó művészet részben van (Kiállítási tárgy: 3.5.4.14). Készítsetek róla fotót.", "q": "Soutine egy hétköznapi étkezést festett meg. Milyen hétköznapi tárgyakat festenétek, hogy bemutassátok a családotokat?", "placeholder": "Mi lenne a festményeteken?"},
+      {"title": "Keressétek meg: Diane Arbus – Táncoló zsidó pár, New York", "desc": "A Zsidó művészet részben van (Kiállítási tárgy: 3.5.4.20). Készítsetek róla fotót.", "q": "Képzeljétek el a pillanatot, amikor ez a kép készült. Mi történik?", "chips": ["Ünneplés családdal és barátokkal", "Csendes pillanat két ember között", "Egy továbbadott hagyomány", "Nem tudom megmondani, és ez érdekes"]},
+      {"title": "Keressétek meg: El Liszickij – Proun 5 A", "desc": "A Zsidó művészet részben van (Kiállítási tárgy: 3.5.4.09). Készítsetek róla fotót.", "q": "Ezen a művön nincsenek emberek. Mi jut róla eszetekbe?", "chips": ["Egy város vagy egy gép", "Egy megoldásra váró rejtvény", "A világűr", "Csak formák és színek"]}
+    ]
+  },
+  tr:{
+    ui:{
+      getStarted:"Başla",
+      chooseAdventure:"Deneyiminizi bulun",
+      tapToBegin:"Başlamak için bir karta dokunun.",
+      expTitle:"Sanal Macera",
+      expDesc:"8–12 yaş için, ANU'nun hikâyelerini görevler ve eser keşifleriyle ortaya çıkaran etkileşimli bir aile macerası.",
+      dateRange:"26 Temmuz'dan itibaren – devam ediyor",
+      galleryLink:"Fotoğraf galerisi",
+      galleryTitle:"Galeriniz",
+      footerCredit:"ANU Quest — Yahudi Halkı Müzesi",
+      score:"puan",
+      completedTag:"Bitti",
+      missionPrefix:"Görev",
+      floorLabel:"Kat",
+      claimPoints:"Puanları al",
+      alreadyDone:"Zaten tamamlandı",
+      openCam:"Kamerayı aç",
+      capture:"Çek",
+      retake:"Yeniden tara",
+      simulate:"Kamera yok mu? Simüle et",
+      permDenied:"Kamera erişimi reddedildi – simülasyonu kullanın.",
+      notSupported:"Kamera kullanılamıyor – simülasyonu kullanın.",
+      scanned:"✓ Çekildi",
+      requesting:"Kamera açılıyor…",
+      photoEmpty:"Henüz fotoğraf yok.\nGalerinizi oluşturmak için macera sırasında eserleri tarayın.",
+      generateReflection:"Yansımamı oluştur →",
+      backToGallery:"← Galeriye dön",
+      identityHeadline:"Kimlik yansımanız",
+      identitySub:"Müzenin sizin hakkınızda ortaya çıkardıkları.",
+      generatingText:"Yolculuğunuz okunuyor…",
+      disclaimer:"Bu yansıma, ziyaretiniz sırasındaki seçimlerinizden ve sözlerinizden oluşturuldu – bir tanım değil, sohbet için bir başlangıç noktası.",
+      toBoothBtn:"ANU fotoğrafımı çek →",
+      boothTitle:"ANU Fotoğraf Kabini",
+      boothDesc:"Ziyaretinizi hatırlamak için bir selfie çekin – ANU tasarımlı ve paylaşıma hazır.",
+      boothHint:"Kamerayı açmak için dokunun",
+      captureBtn:"Fotoğraf çek",
+      retakeBtn:"Yeniden çek",
+      downloadBtn:"İndir",
+      shareBtn:"Paylaş",
+      floorsHeading:"Katlar",
+      refLabel:"Ne aramalı",
+      boothLockedSub:"Kilidini açmak için tüm katları tamamlayın.",
+      boothReadyTitle:"Fotoğraf kabininiz hazır",
+      boothReadySub:"ANU tasarımlı selfie'nizi çekin.",
+      hubSub:"Bir kat seçin, eserleri bulun ve fark ettiklerinizi paylaşın.",
+      doneCount:"tamamlandı",
+      allFloors:"Tüm katlar",
+      backToQuest:"← Maceraya dön",
+      back:"Geri",
+      photoCaptured:"✓ Fotoğraf çekildi!",
+      langTitle:"Bir dil seçin",
+      quoteLine:"Bir durakta şu sözleri bıraktınız: “{q}” – çok şey anlatan küçük bir cümle.",
+      quietWonder:"sessiz bir merak",
+      hubTitle:"Sanal Macera",
+      openBoothCam:"Kamerayı aç"
+    },
+    floors:[["Temeller", "Ortak bir öz, evrensel bir mesaj"], ["Yolculuk", "Zaman içinde Yahudi hikâyesi"], ["Mozaik", "Modern Yahudi kimliği ve kültürü"]],
+    themes:{"memory": "Hafıza", "interpretation": "Yorum", "heritage": "Miras", "community": "Topluluk", "curiosity": "Merak", "belonging": "Aidiyet"},
+    openers:["Müze boyunca seçimleriniz hep buraya döndü: {top}.", "Galerileri gezerken bir konu sürekli öne çıktı: {top}.", "Ziyaretiniz net bir çizgi çizdi: {top}."],
+    closers:["Bu bir tanım değil, bir başlangıç. Sormaya devam edin.", "Bunların hiçbiri sizi bir kalıba sokmaz. Bir gezinti, bir gün – sohbete taşımaya değer.", "Kimlik nadiren birkaç durağa sığar. Bugün bulduğunuz şey bir cevap değil, bir açılış."],
+    missions:[
+      {"title": "Adi Nes'in Rut ve Naomi adlı eserini bulun", "desc": "Dünya Kültüründe Kutsal Kitap bölümünde (Eser 1.2.05.10.02). Fotoğrafını çekin.", "q": "Bu fotoğrafta iki kadın arta kalan yiyecekleri topluyor. Birlikte duruşlarında ne fark ediyorsunuz?", "chips": ["Birbirleri için her şeyi yapacak gibiler", "Sessiz ve biraz üzgün", "Bir söz gibi güçlü", "Kendi ailemden biri gibi"]},
+      {"title": "Ken Goldman'ın Dikkat, Kırılır adlı eserini bulun", "desc": "Yahudi Kimliğinin Temelleri bölümünde, üzeri işlenmiş bir şarap kadehi (Eser 1.3.18). Fotoğrafını çekin.", "q": "Başlık Dikkat, Kırılır diyor. Sizce neye özenle davranılmalı?", "placeholder": "Size ne kırılgan geliyor ve bu neden önemli?"},
+      {"title": "Itamar Sagi'nin Çatıda Yalnız adlı eserini bulun", "desc": "Yahudi Kimliğinin Temelleri bölümünde, işlemeli bir halla örtüsü (Eser 1.3.10). Fotoğrafını çekin.", "q": "Bu size bir geleneği ya da evdeki sessiz bir anı hatırlatıyor mu?", "chips": ["Ailemin sürdürdüğü bir gelenek", "Başkasının sofrasında bir bayram", "Tek başına sessiz bir an", "Henüz bildiğim bir şey değil ama merak ediyorum"]},
+      {"title": "New York silüetinin önündeki portre duvarını bulun", "desc": "Büyük Göç bölümünde, Frédéric Brenner'in tanınmış Yahudi Amerikalıları gösteren çerçeveli portreleri (Eser 2.6.4.25). Fotoğrafını çekin.", "q": "Birçok Yahudi aile Amerika'ya taşındı ve yeni bir hayat kurdu. Ailenize ilham veren insanların duvarına kimi koyardınız?", "placeholder": "Kimi seçerdiniz ve neden?"},
+      {"title": "Müslüman bakış açısından dünya haritasını bulun", "desc": "Sefarad ve Aşkenaz bölümünde, güneyi yukarıda gösteren bir harita (Eser 2.3.05.01). Fotoğrafını çekin.", "q": "Her harita dünyayı birinin bakış açısından gösterir. Burada ne fark ediyorsunuz?", "chips": ["Dünya beklediğimden farklı görünüyor", "Bildiğim yerleri bulmak zor", "Çizen kişi neyi göstereceğini seçmiş", "Bunu birine sormak istiyorum"]},
+      {"title": "Ve Bana Bir Tapınak Yapın adlı eseri bulun", "desc": "İnanç ve Yaratım bölümüne bakın (Eser 2.5.03). Fotoğrafını çekin.", "q": "Aileniz birlikte kutsal bir yer inşa etseydi, içinde ne olması gerekirdi?", "placeholder": "İçinde ne olurdu ve inşa etmeye kim yardım ederdi?"},
+      {"title": "Chaim Soutine'in Ringa ve Bir Şişe Chianti adlı eserini bulun", "desc": "Yahudi Sanatı bölümünde (Eser 3.5.4.14). Fotoğrafını çekin.", "q": "Soutine sıradan bir öğünü resmetti. Ailenizi göstermek için hangi gündelik eşyaları resmederdiniz?", "placeholder": "Resminizde neler olurdu?"},
+      {"title": "Diane Arbus'un Dans Eden Yahudi Çift, New York adlı eserini bulun", "desc": "Yahudi Sanatı bölümünde (Eser 3.5.4.20). Fotoğrafını çekin.", "q": "Bu fotoğrafın çekildiği anı hayal edin. Neler oluyor?", "chips": ["Aile ve arkadaşlarla bir kutlama", "İki insan arasında sessiz bir an", "Aktarılan bir gelenek", "Anlayamıyorum ve bu ilginç"]},
+      {"title": "El Lissitzky'nin Proun 5 A adlı eserini bulun", "desc": "Yahudi Sanatı bölümünde (Eser 3.5.4.09). Fotoğrafını çekin.", "q": "Bu eserde hiç insan yok. Size ne düşündürüyor?", "chips": ["Bir şehir ya da bir makine", "Çözülecek bir bulmaca", "Uzay", "Sadece şekiller ve renkler"]}
+    ]
+  },
+  ru:{
+    ui:{
+      getStarted:"Начать",
+      chooseAdventure:"Найдите своё приключение",
+      tapToBegin:"Нажмите на карточку, чтобы начать.",
+      expTitle:"Виртуальный квест",
+      expDesc:"Интерактивное семейное приключение для детей 8–12 лет: истории музея АНУ в заданиях и поисках экспонатов.",
+      dateRange:"С 26 июля, без даты окончания",
+      galleryLink:"Фотогалерея",
+      galleryTitle:"Ваша галерея",
+      footerCredit:"ANU Quest — Музей еврейского народа",
+      score:"баллов",
+      completedTag:"Готово",
+      missionPrefix:"Задание",
+      floorLabel:"Этаж",
+      claimPoints:"Получить баллы",
+      alreadyDone:"Уже выполнено",
+      openCam:"Открыть камеру",
+      capture:"Снять",
+      retake:"Сканировать снова",
+      simulate:"Нет камеры? Имитация",
+      permDenied:"Нет доступа к камере — используйте имитацию.",
+      notSupported:"Камера недоступна — используйте имитацию.",
+      scanned:"✓ Снято",
+      requesting:"Открываем камеру…",
+      photoEmpty:"Фотографий пока нет.\nСканируйте экспонаты во время квеста, чтобы собрать свою галерею.",
+      generateReflection:"Создать моё размышление →",
+      backToGallery:"← Назад в галерею",
+      identityHeadline:"Ваше размышление об идентичности",
+      identitySub:"Что музей рассказал о вас.",
+      generatingText:"Читаем ваш маршрут…",
+      disclaimer:"Это размышление составлено из вашего выбора и ваших слов во время визита. Это начало разговора, а не определение.",
+      toBoothBtn:"Сделать моё фото АНУ →",
+      boothTitle:"Фотобудка АНУ",
+      boothDesc:"Сделайте селфи на память о визите — в стиле АНУ, готовое к отправке друзьям.",
+      boothHint:"Нажмите, чтобы открыть камеру",
+      captureBtn:"Сделать фото",
+      retakeBtn:"Переснять",
+      downloadBtn:"Скачать",
+      shareBtn:"Поделиться",
+      floorsHeading:"Этажи",
+      refLabel:"Что искать",
+      boothLockedSub:"Пройдите все этажи, чтобы открыть её.",
+      boothReadyTitle:"Ваша фотобудка готова",
+      boothReadySub:"Сделайте селфи в стиле АНУ.",
+      hubSub:"Выберите этаж, найдите экспонаты и расскажите, что вы заметили.",
+      doneCount:"выполнено",
+      allFloors:"Все этажи",
+      backToQuest:"← Назад к квесту",
+      back:"Назад",
+      photoCaptured:"✓ Фото сделано!",
+      langTitle:"Выберите язык",
+      quoteLine:"На одной из остановок вы оставили такие слова: «{q}» — короткая фраза, которая говорит о многом.",
+      quietWonder:"тихое удивление",
+      hubTitle:"Виртуальный квест",
+      openBoothCam:"Открыть камеру"
+    },
+    floors:[["Основы", "Общая основа, универсальное послание"], ["Путешествие", "Еврейская история сквозь время"], ["Мозаика", "Современная еврейская идентичность и культура"]],
+    themes:{"memory": "Память", "interpretation": "Толкование", "heritage": "Наследие", "community": "Общность", "curiosity": "Любопытство", "belonging": "Принадлежность"},
+    openers:["По всему музею ваш выбор снова и снова возвращался к одному: {top}.", "Пока вы шли по галереям, всё время всплывала одна нить: {top}.", "Ваш визит прочертил ясную линию: {top}."],
+    closers:["Это не определение, а начало. Продолжайте задавать вопросы.", "Всё это не загоняет вас в рамки. Одна прогулка, один день — хороший повод для разговора.", "Идентичность редко умещается в несколько остановок. То, что вы нашли сегодня, — открытая дверь, а не ответ."],
+    missions:[
+      {"title": "Найдите работу Ади Неса «Руфь и Ноеминь»", "desc": "Она в разделе «Библия в мировой культуре» (экспонат 1.2.05.10.02). Сфотографируйте её.", "q": "На этом фото две женщины собирают остатки еды. Что вы замечаете в том, как они держатся вместе?", "chips": ["Будто готовы друг для друга на всё", "Тихие и немного грустные", "Сильные, как обещание", "Похожи на кого-то из моей семьи"]},
+      {"title": "Найдите работу Кена Голдмана «Осторожно, хрупкое»", "desc": "Это гравированный бокал для вина в разделе «Основы еврейской идентичности» (экспонат 1.3.18). Сфотографируйте его.", "q": "Название гласит: «Осторожно, хрупкое». Как вы думаете, с чем нужно обращаться бережно?", "placeholder": "Что кажется хрупким и почему это важно?"},
+      {"title": "Найдите работу Итамара Саги «Один на крыше»", "desc": "Это вышитая салфетка для халы в разделе «Основы еврейской идентичности» (экспонат 1.3.10). Сфотографируйте её.", "q": "Напоминает ли это вам традицию или тихий момент дома?", "chips": ["Традицию, которую хранит моя семья", "Праздник за чужим столом", "Тихий момент наедине с собой", "Пока ничего знакомого, но мне любопытно"]},
+      {"title": "Найдите стену портретов на фоне небоскрёбов Нью-Йорка", "desc": "Это портреты известных американских евреев в рамах, автор Фредерик Бреннер, в разделе «Великая миграция» (экспонат 2.6.4.25). Сфотографируйте их.", "q": "Многие еврейские семьи переехали в Америку и построили новую жизнь. Кого бы вы поместили на стену людей, которые вдохновляют вашу семью?", "placeholder": "Кого бы вы выбрали и почему?"},
+      {"title": "Найдите карту мира с мусульманской точки зрения", "desc": "Это карта, где юг наверху, в разделе «Сефарды и ашкеназы» (экспонат 2.3.05.01). Сфотографируйте её.", "q": "Каждая карта показывает мир с чьей-то точки зрения. Что вы замечаете здесь?", "chips": ["Мир выглядит не так, как я представлял(а)", "Трудно найти знакомые места", "Автор карты сам решил, что показать", "Хочу кого-нибудь об этом расспросить"]},
+      {"title": "Найдите работу «И сделайте Мне храм»", "desc": "Ищите в разделе «Вера и творчество» (экспонат 2.5.03). Сфотографируйте её.", "q": "Если бы ваша семья вместе построила священное место, что должно было бы быть внутри?", "placeholder": "Что бы в нём было и кто помог бы его строить?"},
+      {"title": "Найдите картину Хаима Сутина «Селёдка и бутылка кьянти»", "desc": "Она в разделе «Еврейское искусство» (экспонат 3.5.4.14). Сфотографируйте её.", "q": "Сутин написал обычную трапезу. Какие повседневные предметы вы бы нарисовали, чтобы показать свою семью?", "placeholder": "Что было бы на вашей картине?"},
+      {"title": "Найдите работу Дианы Арбус «Танцующая еврейская пара, Нью-Йорк»", "desc": "Она в разделе «Еврейское искусство» (экспонат 3.5.4.20). Сфотографируйте её.", "q": "Представьте момент, когда было сделано это фото. Что происходит?", "chips": ["Праздник с семьёй и друзьями", "Тихий момент между двумя людьми", "Традиция, которую передают дальше", "Не могу понять, и это интересно"]},
+      {"title": "Найдите работу Эль Лисицкого «Проун 5 А»", "desc": "Она в разделе «Еврейское искусство» (экспонат 3.5.4.09). Сфотографируйте её.", "q": "В этой работе нет людей. О чём она заставляет вас думать?", "chips": ["Город или машина", "Головоломка, которую нужно решить", "Космос", "Просто формы и цвета"]}
+    ]
+  },
+  uk:{
+    ui:{
+      getStarted:"Почати",
+      chooseAdventure:"Знайдіть свою пригоду",
+      tapToBegin:"Торкніться картки, щоб почати.",
+      expTitle:"Віртуальний квест",
+      expDesc:"Інтерактивна сімейна пригода для дітей 8–12 років: історії музею АНУ в завданнях і пошуках експонатів.",
+      dateRange:"Від 26 липня, без дати завершення",
+      galleryLink:"Фотогалерея",
+      galleryTitle:"Ваша галерея",
+      footerCredit:"ANU Quest — Музей єврейського народу",
+      score:"балів",
+      completedTag:"Готово",
+      missionPrefix:"Завдання",
+      floorLabel:"Поверх",
+      claimPoints:"Отримати бали",
+      alreadyDone:"Вже виконано",
+      openCam:"Відкрити камеру",
+      capture:"Зняти",
+      retake:"Сканувати знову",
+      simulate:"Немає камери? Імітація",
+      permDenied:"Немає доступу до камери — скористайтеся імітацією.",
+      notSupported:"Камера недоступна — скористайтеся імітацією.",
+      scanned:"✓ Знято",
+      requesting:"Відкриваємо камеру…",
+      photoEmpty:"Фотографій поки немає.\nСкануйте експонати під час квесту, щоб зібрати свою галерею.",
+      generateReflection:"Створити мій роздум →",
+      backToGallery:"← Назад до галереї",
+      identityHeadline:"Ваш роздум про ідентичність",
+      identitySub:"Що музей розповів про вас.",
+      generatingText:"Читаємо ваш маршрут…",
+      disclaimer:"Цей роздум складено з вашого вибору та ваших слів під час візиту. Це початок розмови, а не визначення.",
+      toBoothBtn:"Зробити моє фото АНУ →",
+      boothTitle:"Фотобудка АНУ",
+      boothDesc:"Зробіть селфі на згадку про візит — у стилі АНУ, готове до поширення.",
+      boothHint:"Торкніться, щоб відкрити камеру",
+      captureBtn:"Зробити фото",
+      retakeBtn:"Перезняти",
+      downloadBtn:"Завантажити",
+      shareBtn:"Поділитися",
+      floorsHeading:"Поверхи",
+      refLabel:"Що шукати",
+      boothLockedSub:"Пройдіть усі поверхи, щоб відкрити її.",
+      boothReadyTitle:"Ваша фотобудка готова",
+      boothReadySub:"Зробіть селфі у стилі АНУ.",
+      hubSub:"Виберіть поверх, знайдіть експонати й розкажіть, що ви помітили.",
+      doneCount:"виконано",
+      allFloors:"Усі поверхи",
+      backToQuest:"← Назад до квесту",
+      back:"Назад",
+      photoCaptured:"✓ Фото зроблено!",
+      langTitle:"Виберіть мову",
+      quoteLine:"На одній із зупинок ви залишили такі слова: «{q}» — коротка фраза, яка говорить багато.",
+      quietWonder:"тихий подив",
+      hubTitle:"Віртуальний квест",
+      openBoothCam:"Відкрити камеру"
+    },
+    floors:[["Основи", "Спільна основа, універсальне послання"], ["Подорож", "Єврейська історія крізь час"], ["Мозаїка", "Сучасна єврейська ідентичність і культура"]],
+    themes:{"memory": "Пам'ять", "interpretation": "Тлумачення", "heritage": "Спадщина", "community": "Спільнота", "curiosity": "Допитливість", "belonging": "Приналежність"},
+    openers:["По всьому музею ваш вибір знову й знову повертався до одного: {top}.", "Поки ви йшли галереями, весь час виринала одна нитка: {top}.", "Ваш візит прокреслив чітку лінію: {top}."],
+    closers:["Це не визначення, а початок. Продовжуйте запитувати.", "Усе це не заганяє вас у рамки. Одна прогулянка, один день — гарний привід для розмови.", "Ідентичність рідко вміщується в кілька зупинок. Те, що ви знайшли сьогодні, — відчинені двері, а не відповідь."],
+    missions:[
+      {"title": "Знайдіть роботу Аді Неса «Рут і Ноомі»", "desc": "Вона в розділі «Біблія у світовій культурі» (експонат 1.2.05.10.02). Сфотографуйте її.", "q": "На цьому фото дві жінки збирають залишки їжі. Що ви помічаєте в тому, як вони разом?", "chips": ["Ніби готові одна для одної на все", "Тихі й трохи сумні", "Сильні, як обіцянка", "Схожі на когось із моєї родини"]},
+      {"title": "Знайдіть роботу Кена Голдмана «Обережно, крихке»", "desc": "Це гравірований келих для вина в розділі «Основи єврейської ідентичності» (експонат 1.3.18). Сфотографуйте його.", "q": "Назва каже: «Обережно, крихке». Як ви гадаєте, з чим треба поводитися дбайливо?", "placeholder": "Що здається крихким і чому це важливо?"},
+      {"title": "Знайдіть роботу Ітамара Сагі «Сам на даху»", "desc": "Це вишита серветка для хали в розділі «Основи єврейської ідентичності» (експонат 1.3.10). Сфотографуйте її.", "q": "Чи нагадує це вам традицію або тиху мить удома?", "chips": ["Традицію, яку береже моя родина", "Свято за чужим столом", "Тиху мить на самоті", "Поки нічого знайомого, але мені цікаво"]},
+      {"title": "Знайдіть стіну портретів на тлі хмарочосів Нью-Йорка", "desc": "Це портрети відомих американських євреїв у рамах, автор Фредерік Бреннер, у розділі «Велика міграція» (експонат 2.6.4.25). Сфотографуйте їх.", "q": "Багато єврейських родин переїхали до Америки й побудували нове життя. Кого б ви помістили на стіну людей, які надихають вашу родину?", "placeholder": "Кого б ви вибрали і чому?"},
+      {"title": "Знайдіть карту світу з мусульманського погляду", "desc": "Це карта, де південь угорі, у розділі «Сефарди й ашкеназі» (експонат 2.3.05.01). Сфотографуйте її.", "q": "Кожна карта показує світ із чийогось погляду. Що ви помічаєте тут?", "chips": ["Світ виглядає інакше, ніж я очікував/ла", "Важко знайти знайомі місця", "Автор карти сам вирішив, що показати", "Хочу когось про це розпитати"]},
+      {"title": "Знайдіть роботу «І зробіть Мені храм»", "desc": "Шукайте в розділі «Віра і творчість» (експонат 2.5.03). Сфотографуйте її.", "q": "Якби ваша родина разом побудувала священне місце, що мало б бути всередині?", "placeholder": "Що б у ньому було і хто допоміг би його будувати?"},
+      {"title": "Знайдіть картину Хаїма Сутіна «Оселедець і пляшка к'янті»", "desc": "Вона в розділі «Єврейське мистецтво» (експонат 3.5.4.14). Сфотографуйте її.", "q": "Сутін намалював звичайну трапезу. Які повсякденні речі ви б намалювали, щоб показати свою родину?", "placeholder": "Що було б на вашій картині?"},
+      {"title": "Знайдіть роботу Діани Арбус «Єврейська пара в танці, Нью-Йорк»", "desc": "Вона в розділі «Єврейське мистецтво» (експонат 3.5.4.20). Сфотографуйте її.", "q": "Уявіть мить, коли зробили це фото. Що відбувається?", "chips": ["Свято з родиною та друзями", "Тиха мить між двома людьми", "Традиція, яку передають далі", "Не можу сказати, і це цікаво"]},
+      {"title": "Знайдіть роботу Ель Лисицького «Проун 5 А»", "desc": "Вона в розділі «Єврейське мистецтво» (експонат 3.5.4.09). Сфотографуйте її.", "q": "У цій роботі немає людей. Про що вона змушує вас думати?", "chips": ["Місто або машина", "Головоломка, яку треба розгадати", "Космос", "Просто форми й кольори"]}
+    ]
+  },
+  ar:{
+    ui:{
+      getStarted:"ابدأوا",
+      chooseAdventure:"اعثروا على تجربتكم",
+      tapToBegin:"اضغطوا على بطاقة للبدء.",
+      expTitle:"المغامرة الافتراضية",
+      expDesc:"مغامرة عائلية تفاعلية للأعمار 8–12، تكشف قصص متحف أنو من خلال التحديات واكتشاف المعروضات.",
+      dateRange:"ابتداءً من 26 يوليو – مستمرة",
+      galleryLink:"معرض الصور",
+      galleryTitle:"معرض صوركم",
+      footerCredit:"ANU Quest — متحف الشعب اليهودي",
+      score:"نقطة",
+      completedTag:"تمّت",
+      missionPrefix:"المهمة",
+      floorLabel:"الطابق",
+      claimPoints:"احصلوا على النقاط",
+      alreadyDone:"مكتملة بالفعل",
+      openCam:"افتحوا الكاميرا",
+      capture:"التقطوا",
+      retake:"امسحوا مجددًا",
+      simulate:"لا توجد كاميرا؟ محاكاة",
+      permDenied:"تم رفض الوصول إلى الكاميرا — استخدموا المحاكاة.",
+      notSupported:"الكاميرا غير متاحة — استخدموا المحاكاة.",
+      scanned:"✓ تم الالتقاط",
+      requesting:"جارٍ فتح الكاميرا…",
+      photoEmpty:"لا توجد صور بعد.\nامسحوا المعروضات خلال المغامرة لبناء معرض صوركم.",
+      generateReflection:"أنشئوا تأملي ←",
+      backToGallery:"العودة إلى معرض الصور",
+      identityHeadline:"تأمل في هويتكم",
+      identitySub:"ما كشفه المتحف عنكم.",
+      generatingText:"نقرأ رحلتكم…",
+      disclaimer:"جُمع هذا التأمل من الاختيارات والكلمات التي قدمتموها خلال زيارتكم — نقطة انطلاق للحديث، وليس تعريفًا.",
+      toBoothBtn:"التقطوا صورة أنو الخاصة بي ←",
+      boothTitle:"ركن التصوير في أنو",
+      boothDesc:"التقطوا سيلفي لتذكّر زيارتكم — بتصميم أنو وجاهزة للمشاركة.",
+      boothHint:"اضغطوا لفتح الكاميرا",
+      captureBtn:"التقطوا صورة",
+      retakeBtn:"أعيدوا التصوير",
+      downloadBtn:"تنزيل",
+      shareBtn:"مشاركة",
+      floorsHeading:"الطوابق",
+      refLabel:"عمّا تبحثون",
+      boothLockedSub:"أكملوا كل الطوابق لفتحه.",
+      boothReadyTitle:"ركن التصوير جاهز",
+      boothReadySub:"التقطوا سيلفي بتصميم أنو.",
+      hubSub:"اختاروا طابقًا، واعثروا على المعروضات، وشاركوا ما تلاحظونه.",
+      doneCount:"مكتملة",
+      allFloors:"كل الطوابق",
+      backToQuest:"العودة إلى المغامرة",
+      back:"رجوع",
+      photoCaptured:"✓ تم التقاط الصورة!",
+      langTitle:"اختاروا لغة",
+      quoteLine:"في إحدى المحطات تركتم هذه الكلمات: «{q}» — جملة صغيرة تقول الكثير.",
+      quietWonder:"تساؤل هادئ",
+      hubTitle:"المغامرة الافتراضية",
+      openBoothCam:"افتحوا الكاميرا"
+    },
+    floors:[["الأسس", "جوهر مشترك، رسالة عالمية"], ["الرحلة", "القصة اليهودية عبر الزمن"], ["الفسيفساء", "الهوية والثقافة اليهودية الحديثة"]],
+    themes:{"memory": "الذاكرة", "interpretation": "التفسير", "heritage": "التراث", "community": "المجتمع", "curiosity": "الفضول", "belonging": "الانتماء"},
+    openers:["في أنحاء المتحف، ظلت اختياراتكم تعود إلى هذا: {top}.", "أثناء التجول في القاعات، ظل خيط واحد يظهر: {top}.", "رسمت زيارتكم خطًا واضحًا: {top}."],
+    closers:["هذا ليس تعريفًا، بل بداية. واصلوا طرح الأسئلة.", "لا شيء من هذا يحصركم في قالب. إنها جولة واحدة، يوم واحد، يستحق أن يُحمل إلى حديث.", "نادرًا ما تتسع بضع محطات للهوية. ما وجدتموه اليوم هو باب مفتوح، وليس جوابًا."],
+    missions:[
+      {"title": "اعثروا على «راعوث ونعمي» لعدي نِس", "desc": "العمل موجود في «الكتاب المقدس في الثقافة العالمية» (المعروضة 1.2.05.10.02). التقطوا صورة له.", "q": "في هذه الصورة، تجمع امرأتان بقايا الطعام. ماذا تلاحظون في طريقة وجودهما معًا؟", "chips": ["كأن كلًا منهما مستعدة لفعل أي شيء للأخرى", "هادئتان وحزينتان قليلًا", "قويتان، مثل وعد", "مثل شخص من عائلتي"]},
+      {"title": "اعثروا على «احذر، قابل للكسر» لكين غولدمان", "desc": "إنها كأس نبيذ منقوشة في «أسس الهوية اليهودية» (المعروضة 1.3.18). التقطوا صورة لها.", "q": "يقول العنوان: احذر، قابل للكسر. برأيكم، ما الذي يحتاج إلى التعامل معه بعناية؟", "placeholder": "ما الذي يبدو هشًا، ولماذا يهمّ ذلك؟"},
+      {"title": "اعثروا على «وحيد على السطح» لإيتمار ساغي", "desc": "إنه غطاء مطرّز لخبز الحلا في «أسس الهوية اليهودية» (المعروضة 1.3.10). التقطوا صورة له.", "q": "هل يذكّركم هذا بتقليد أو بلحظة هادئة في البيت؟", "chips": ["تقليد تحافظ عليه عائلتي", "عيد على مائدة أشخاص آخرين", "لحظة هادئة وحدي", "لا شيء أعرفه بعد، لكن لديّ فضول"]},
+      {"title": "اعثروا على جدار الصور الشخصية أمام أفق نيويورك", "desc": "إنها صور مؤطرة ليهود أمريكيين معروفين، بعدسة فريدريك برينر، في «الهجرة الكبرى» (المعروضة 2.6.4.25). التقطوا صورة لها.", "q": "انتقلت عائلات يهودية كثيرة إلى أمريكا وبنت حياة جديدة. من تضعون على جدار للأشخاص الذين يلهمون عائلتكم؟", "placeholder": "من تختارون، ولماذا؟"},
+      {"title": "اعثروا على خريطة العالم من منظور إسلامي", "desc": "إنها خريطة يظهر فيها الجنوب في الأعلى، في «السفارديم والأشكناز» (المعروضة 2.3.05.01). التقطوا صورة لها.", "q": "كل خريطة تُظهر العالم من وجهة نظر شخص ما. ماذا تلاحظون هنا؟", "chips": ["يبدو العالم مختلفًا عمّا توقعت", "من الصعب إيجاد أماكن أعرفها", "من رسمها اختار ما يُظهره", "أريد أن أسأل أحدًا عن هذا"]},
+      {"title": "اعثروا على «واصنعوا لي هيكلًا»", "desc": "ابحثوا في «الإيمان والإبداع» (المعروضة 2.5.03). التقطوا صورة له.", "q": "لو بنت عائلتكم معًا مكانًا مقدسًا، ماذا يجب أن يكون بداخله؟", "placeholder": "ماذا سيكون بداخله، ومن سيساعد في بنائه؟"},
+      {"title": "اعثروا على «رنجة وزجاجة كيانتي» لحاييم سوتين", "desc": "اللوحة موجودة في «الفن اليهودي» (المعروضة 3.5.4.14). التقطوا صورة لها.", "q": "رسم سوتين وجبة يومية عادية. ما الأشياء اليومية التي سترسمونها لتُظهروا عائلتكم؟", "placeholder": "ماذا سيكون في لوحتكم؟"},
+      {"title": "اعثروا على «زوجان يهوديان يرقصان، نيويورك» لديان أربوس", "desc": "العمل موجود في «الفن اليهودي» (المعروضة 3.5.4.20). التقطوا صورة له.", "q": "تخيلوا اللحظة التي التُقطت فيها هذه الصورة. ماذا يحدث؟", "chips": ["احتفال مع العائلة والأصدقاء", "لحظة هادئة بين شخصين", "تقليد ينتقل إلى غيرنا", "لا أستطيع أن أعرف، وهذا مثير للاهتمام"]},
+      {"title": "اعثروا على «برون 5 A» لإل ليسيتسكي", "desc": "العمل موجود في «الفن اليهودي» (المعروضة 3.5.4.09). التقطوا صورة له.", "q": "لا يوجد أشخاص في هذا العمل. بماذا يجعلكم تفكرون؟", "chips": ["مدينة أو آلة", "لغز يحتاج إلى حل", "الفضاء الخارجي", "مجرد أشكال وألوان"]}
+    ]
+  },
+  fa:{
+    ui:{
+      getStarted:"شروع کنید",
+      chooseAdventure:"تجربه خود را پیدا کنید",
+      tapToBegin:"برای شروع روی یک کارت بزنید.",
+      expTitle:"ماجراجویی مجازی",
+      expDesc:"یک ماجراجویی تعاملی خانوادگی برای سنین ۸ تا ۱۲ سال که داستان‌های موزه آنو را با چالش‌ها و کشف آثار آشکار می‌کند.",
+      dateRange:"از ۲۶ ژوئیه – ادامه دارد",
+      galleryLink:"گالری عکس",
+      galleryTitle:"گالری شما",
+      footerCredit:"ANU Quest — موزه قوم یهود",
+      score:"امتیاز",
+      completedTag:"انجام شد",
+      missionPrefix:"مأموریت",
+      floorLabel:"طبقه",
+      claimPoints:"دریافت امتیاز",
+      alreadyDone:"قبلاً انجام شده",
+      openCam:"باز کردن دوربین",
+      capture:"ثبت",
+      retake:"اسکن دوباره",
+      simulate:"دوربین ندارید؟ شبیه‌سازی",
+      permDenied:"دسترسی به دوربین رد شد — از شبیه‌سازی استفاده کنید.",
+      notSupported:"دوربین در دسترس نیست — از شبیه‌سازی استفاده کنید.",
+      scanned:"✓ ثبت شد",
+      requesting:"در حال باز کردن دوربین…",
+      photoEmpty:"هنوز عکسی نیست.\nدر طول ماجراجویی آثار را اسکن کنید تا گالری خود را بسازید.",
+      generateReflection:"ساختن بازتاب من ←",
+      backToGallery:"بازگشت به گالری",
+      identityHeadline:"بازتاب هویت شما",
+      identitySub:"آنچه موزه درباره شما آشکار کرد.",
+      generatingText:"در حال خواندن سفر شما…",
+      disclaimer:"این بازتاب از انتخاب‌ها و واژه‌های شما در طول بازدید ساخته شده است — نقطه شروعی برای گفتگو، نه یک تعریف.",
+      toBoothBtn:"گرفتن عکس آنوی من ←",
+      boothTitle:"غرفه عکس آنو",
+      boothDesc:"برای یادگاری از بازدیدتان سلفی بگیرید — با طرح آنو و آماده اشتراک‌گذاری.",
+      boothHint:"برای باز کردن دوربین بزنید",
+      captureBtn:"عکس بگیرید",
+      retakeBtn:"دوباره بگیرید",
+      downloadBtn:"دانلود",
+      shareBtn:"اشتراک‌گذاری",
+      floorsHeading:"طبقه‌ها",
+      refLabel:"دنبال چه بگردید",
+      boothLockedSub:"برای باز شدن آن، همه طبقه‌ها را تمام کنید.",
+      boothReadyTitle:"غرفه عکس شما آماده است",
+      boothReadySub:"سلفی خود را با طرح آنو بگیرید.",
+      hubSub:"یک طبقه انتخاب کنید، آثار را پیدا کنید و آنچه می‌بینید را با دیگران در میان بگذارید.",
+      doneCount:"انجام‌شده",
+      allFloors:"همه طبقه‌ها",
+      backToQuest:"بازگشت به ماجراجویی",
+      back:"بازگشت",
+      photoCaptured:"✓ عکس گرفته شد!",
+      langTitle:"یک زبان انتخاب کنید",
+      quoteLine:"در یکی از ایستگاه‌ها این واژه‌ها را به جا گذاشتید: «{q}» — جمله‌ای کوتاه که حرف‌های زیادی دارد.",
+      quietWonder:"شگفتی آرام",
+      hubTitle:"ماجراجویی مجازی",
+      openBoothCam:"باز کردن دوربین"
+    },
+    floors:[["بنیان‌ها", "هسته‌ای مشترک، پیامی جهانی"], ["سفر", "داستان یهودیان در گذر زمان"], ["موزاییک", "هویت و فرهنگ مدرن یهودی"]],
+    themes:{"memory": "خاطره", "interpretation": "تفسیر", "heritage": "میراث", "community": "جامعه", "curiosity": "کنجکاوی", "belonging": "تعلق"},
+    openers:["در سراسر موزه، انتخاب‌های شما بارها به این بازگشت: {top}.", "هنگام گشتن در گالری‌ها، یک رشته پیوسته پدیدار می‌شد: {top}.", "بازدید شما خطی روشن ترسیم کرد: {top}."],
+    closers:["این یک تعریف نیست، یک آغاز است. به پرسیدن ادامه دهید.", "هیچ‌کدام از این‌ها شما را محدود نمی‌کند. یک گردش است، یک روز، که ارزش گفتگو دارد.", "هویت به‌ندرت در چند ایستگاه جا می‌شود. آنچه امروز یافتید یک دریچه است، نه یک پاسخ."],
+    missions:[
+      {"title": "«روت و نعومی» اثر عدی نس را پیدا کنید", "desc": "این اثر در «کتاب مقدس در فرهنگ جهان» است (اثر 1.2.05.10.02). از آن عکس بگیرید.", "q": "در این عکس، دو زن غذای باقی‌مانده جمع می‌کنند. در با هم بودن آن‌ها چه می‌بینید؟", "chips": ["انگار هر کاری برای هم می‌کنند", "آرام و کمی غمگین", "قوی، مثل یک قول", "مثل کسی از خانواده خودم"]},
+      {"title": "«احتیاط، شکستنی» اثر کن گلدمن را پیدا کنید", "desc": "این یک جام شراب حکاکی‌شده در «بنیان‌های هویت یهودی» است (اثر 1.3.18). از آن عکس بگیرید.", "q": "عنوان می‌گوید: احتیاط، شکستنی. به نظر شما با چه چیزی باید با مراقبت رفتار کرد؟", "placeholder": "چه چیزی شکننده به نظر می‌رسد و چرا مهم است؟"},
+      {"title": "«تنها روی بام» اثر ایتامار ساگی را پیدا کنید", "desc": "این یک روکش گلدوزی‌شده برای نان خلا در «بنیان‌های هویت یهودی» است (اثر 1.3.10). از آن عکس بگیرید.", "q": "آیا این شما را به یاد یک سنت یا لحظه‌ای آرام در خانه می‌اندازد؟", "chips": ["سنتی که خانواده‌ام نگه می‌دارد", "جشنی سر سفره دیگران", "لحظه‌ای آرام در تنهایی", "هنوز چیزی نمی‌شناسم، اما کنجکاوم"]},
+      {"title": "دیوار پرتره‌ها در برابر خط افق نیویورک را پیدا کنید", "desc": "این‌ها پرتره‌های قاب‌شده یهودیان سرشناس آمریکایی، اثر فردریک برنر، در «مهاجرت بزرگ» است (اثر 2.6.4.25). از آن‌ها عکس بگیرید.", "q": "خانواده‌های یهودی زیادی به آمریکا رفتند و زندگی تازه‌ای ساختند. چه کسی را روی دیوار افراد الهام‌بخش خانواده‌تان می‌گذاشتید؟", "placeholder": "چه کسی را انتخاب می‌کردید و چرا؟"},
+      {"title": "نقشه جهان از دیدگاه مسلمانان را پیدا کنید", "desc": "این نقشه‌ای است که جنوب در بالای آن قرار دارد، در «سفاردی و اشکنازی» (اثر 2.3.05.01). از آن عکس بگیرید.", "q": "هر نقشه جهان را از دیدگاه کسی نشان می‌دهد. اینجا چه می‌بینید؟", "chips": ["جهان با آنچه انتظار داشتم فرق دارد", "پیدا کردن جاهایی که می‌شناسم سخت است", "کسی که آن را کشیده انتخاب کرده چه نشان دهد", "می‌خواهم درباره این از کسی بپرسم"]},
+      {"title": "«و برای من معبدی بسازید» را پیدا کنید", "desc": "در «ایمان و آفرینش» بگردید (اثر 2.5.03). از آن عکس بگیرید.", "q": "اگر خانواده شما با هم مکانی مقدس می‌ساختند، چه چیزی باید در آن می‌بود؟", "placeholder": "در آن چه بود و چه کسی در ساختنش کمک می‌کرد؟"},
+      {"title": "«شاه‌ماهی و یک بطری کیانتی» اثر حییم سوتین را پیدا کنید", "desc": "این اثر در «هنر یهودی» است (اثر 3.5.4.14). از آن عکس بگیرید.", "q": "سوتین یک غذای روزمره را نقاشی کرد. برای نشان دادن خانواده‌تان چه چیزهای روزمره‌ای را نقاشی می‌کردید؟", "placeholder": "در نقاشی شما چه بود؟"},
+      {"title": "«زوج یهودی در حال رقص، نیویورک» اثر دایان آربس را پیدا کنید", "desc": "این اثر در «هنر یهودی» است (اثر 3.5.4.20). از آن عکس بگیرید.", "q": "لحظه‌ای را که این عکس گرفته شد تصور کنید. چه اتفاقی در حال رخ دادن است؟", "chips": ["جشنی با خانواده و دوستان", "لحظه‌ای آرام میان دو نفر", "سنتی که منتقل می‌شود", "نمی‌توانم بگویم، و این جالب است"]},
+      {"title": "«پرون 5 A» اثر ال لیسیتسکی را پیدا کنید", "desc": "این اثر در «هنر یهودی» است (اثر 3.5.4.09). از آن عکس بگیرید.", "q": "در این اثر هیچ انسانی نیست. شما را به یاد چه می‌اندازد؟", "chips": ["یک شهر یا یک ماشین", "معمایی برای حل کردن", "فضا", "فقط شکل‌ها و رنگ‌ها"]}
+    ]
+  },
+  hi:{
+    ui:{
+      getStarted:"शुरू करें",
+      chooseAdventure:"अपना अनुभव खोजें",
+      tapToBegin:"शुरू करने के लिए किसी कार्ड पर टैप करें।",
+      expTitle:"वर्चुअल खोज",
+      expDesc:"8–12 साल के बच्चों के लिए एक इंटरैक्टिव पारिवारिक रोमांच, जो चुनौतियों और कलाकृतियों की खोज से ANU की कहानियाँ सामने लाता है।",
+      dateRange:"26 जुलाई से – जारी",
+      galleryLink:"फ़ोटो गैलरी",
+      galleryTitle:"आपकी गैलरी",
+      footerCredit:"ANU Quest — यहूदी लोगों का संग्रहालय",
+      score:"अंक",
+      completedTag:"पूरा",
+      missionPrefix:"मिशन",
+      floorLabel:"मंज़िल",
+      claimPoints:"अंक पाएँ",
+      alreadyDone:"पहले ही पूरा हो चुका",
+      openCam:"कैमरा खोलें",
+      capture:"कैप्चर करें",
+      retake:"फिर से स्कैन करें",
+      simulate:"कैमरा नहीं है? सिमुलेट करें",
+      permDenied:"कैमरे की अनुमति नहीं मिली — सिमुलेशन का उपयोग करें।",
+      notSupported:"कैमरा उपलब्ध नहीं है — सिमुलेशन का उपयोग करें।",
+      scanned:"✓ कैप्चर हो गया",
+      requesting:"कैमरा खुल रहा है…",
+      photoEmpty:"अभी कोई फ़ोटो नहीं है।\nअपनी गैलरी बनाने के लिए खोज के दौरान कलाकृतियाँ स्कैन करें।",
+      generateReflection:"मेरा चिंतन बनाएँ →",
+      backToGallery:"← गैलरी पर वापस",
+      identityHeadline:"आपकी पहचान का चिंतन",
+      identitySub:"संग्रहालय ने आपके बारे में क्या बताया।",
+      generatingText:"आपकी यात्रा पढ़ी जा रही है…",
+      disclaimer:"यह चिंतन आपकी यात्रा के दौरान चुने गए विकल्पों और शब्दों से बना है — यह बातचीत की शुरुआत है, कोई परिभाषा नहीं।",
+      toBoothBtn:"मेरी ANU फ़ोटो लें →",
+      boothTitle:"ANU फ़ोटो बूथ",
+      boothDesc:"अपनी यात्रा की याद में सेल्फ़ी लें — ANU के डिज़ाइन में और साझा करने के लिए तैयार।",
+      boothHint:"कैमरा खोलने के लिए टैप करें",
+      captureBtn:"फ़ोटो लें",
+      retakeBtn:"दोबारा लें",
+      downloadBtn:"डाउनलोड करें",
+      shareBtn:"साझा करें",
+      floorsHeading:"मंज़िलें",
+      refLabel:"क्या खोजना है",
+      boothLockedSub:"इसे खोलने के लिए सभी मंज़िलें पूरी करें।",
+      boothReadyTitle:"आपका फ़ोटो बूथ तैयार है",
+      boothReadySub:"ANU डिज़ाइन वाली अपनी सेल्फ़ी लें।",
+      hubSub:"एक मंज़िल चुनें, वस्तुएँ खोजें और जो आपने देखा उसे साझा करें।",
+      doneCount:"पूरे",
+      allFloors:"सभी मंज़िलें",
+      backToQuest:"← खोज पर वापस",
+      back:"वापस",
+      photoCaptured:"✓ फ़ोटो ले ली गई!",
+      langTitle:"भाषा चुनें",
+      quoteLine:"एक पड़ाव पर आपने ये शब्द छोड़े: “{q}” — एक छोटी-सी पंक्ति जो बहुत कुछ कहती है।",
+      quietWonder:"शांत विस्मय",
+      hubTitle:"वर्चुअल खोज",
+      openBoothCam:"कैमरा खोलें"
+    },
+    floors:[["नींव", "एक साझा मूल, एक सार्वभौमिक संदेश"], ["यात्रा", "समय के साथ यहूदी कहानी"], ["मोज़ेक", "आधुनिक यहूदी पहचान और संस्कृति"]],
+    themes:{"memory": "स्मृति", "interpretation": "व्याख्या", "heritage": "विरासत", "community": "समुदाय", "curiosity": "जिज्ञासा", "belonging": "अपनापन"},
+    openers:["पूरे संग्रहालय में आपके चुनाव बार-बार यहीं लौटे: {top}।", "गैलरियों में घूमते हुए एक सूत्र बार-बार उभरा: {top}।", "आपकी यात्रा ने एक साफ़ रेखा खींची: {top}।"],
+    closers:["यह कोई परिभाषा नहीं, एक शुरुआत है। सवाल पूछते रहें।", "इनमें से कुछ भी आपको सीमित नहीं करता। यह एक सैर है, एक दिन है, जिस पर बातचीत होनी चाहिए।", "पहचान शायद ही कुछ पड़ावों में समाती है। आज आपको जो मिला वह एक शुरुआत है, जवाब नहीं।"],
+    missions:[
+      {"title": "आदि नेस की “रूथ और नाओमी” खोजें", "desc": "यह “विश्व संस्कृति में बाइबिल” में है (प्रदर्श 1.2.05.10.02)। इसकी फ़ोटो लें।", "q": "इस फ़ोटो में दो महिलाएँ बचा हुआ भोजन इकट्ठा कर रही हैं। उनके साथ होने के ढंग में आपको क्या दिखता है?", "chips": ["जैसे वे एक-दूसरे के लिए कुछ भी कर सकती हैं", "शांत और थोड़ी उदास", "मज़बूत, एक वादे की तरह", "मेरे अपने परिवार के किसी सदस्य जैसी"]},
+      {"title": "केन गोल्डमैन की “सावधान, नाज़ुक” खोजें", "desc": "यह “यहूदी पहचान के मूल तत्व” में नक्काशी किया हुआ वाइन ग्लास है (प्रदर्श 1.3.18)। इसकी फ़ोटो लें।", "q": "शीर्षक कहता है: सावधान, नाज़ुक। आपके विचार से किस चीज़ को सावधानी से संभालना चाहिए?", "placeholder": "क्या नाज़ुक लगता है, और यह क्यों मायने रखता है?"},
+      {"title": "इतामार सागी की “छत पर अकेला” खोजें", "desc": "यह “यहूदी पहचान के मूल तत्व” में कढ़ाई वाला हल्लाह ब्रेड का कवर है (प्रदर्श 1.3.10)। इसकी फ़ोटो लें।", "q": "क्या यह आपको किसी परंपरा या घर के किसी शांत पल की याद दिलाता है?", "chips": ["एक परंपरा जिसे मेरा परिवार निभाता है", "किसी और की मेज़ पर मनाया त्योहार", "अकेले में एक शांत पल", "अभी कुछ जाना-पहचाना नहीं, पर जानने की इच्छा है"]},
+      {"title": "न्यूयॉर्क की गगनरेखा के सामने पोर्ट्रेट वाली दीवार खोजें", "desc": "ये “महान प्रवासन” में फ़्रेडरिक ब्रेनर के बनाए प्रसिद्ध यहूदी अमेरिकियों के फ़्रेम किए पोर्ट्रेट हैं (प्रदर्श 2.6.4.25)। इनकी फ़ोटो लें।", "q": "कई यहूदी परिवार अमेरिका गए और नया जीवन बनाया। आपके परिवार को प्रेरित करने वाले लोगों की दीवार पर आप किसे रखेंगे?", "placeholder": "आप किसे चुनेंगे, और क्यों?"},
+      {"title": "मुस्लिम दृष्टिकोण से बना विश्व मानचित्र खोजें", "desc": "यह “सेफ़ार्दी और अश्केनाज़ी” में ऐसा मानचित्र है जिसमें दक्षिण ऊपर है (प्रदर्श 2.3.05.01)। इसकी फ़ोटो लें।", "q": "हर मानचित्र दुनिया को किसी के नज़रिए से दिखाता है। यहाँ आपको क्या दिखता है?", "chips": ["दुनिया मेरी उम्मीद से अलग दिखती है", "जानी-पहचानी जगहें खोजना मुश्किल है", "बनाने वाले ने चुना कि क्या दिखाना है", "मुझे इस बारे में किसी से पूछना है"]},
+      {"title": "“और मेरे लिए एक मंदिर बनाओ” खोजें", "desc": "“आस्था और सृजन” में देखें (प्रदर्श 2.5.03)। इसकी फ़ोटो लें।", "q": "अगर आपका परिवार मिलकर एक पवित्र स्थान बनाए, तो उसके अंदर क्या होना चाहिए?", "placeholder": "उसमें क्या होगा, और उसे बनाने में कौन मदद करेगा?"},
+      {"title": "हाइम सूटीन की “हेरिंग और कियांती की बोतल” खोजें", "desc": "यह “यहूदी कला” में है (प्रदर्श 3.5.4.14)। इसकी फ़ोटो लें।", "q": "सूटीन ने रोज़ का एक भोजन चित्रित किया। अपने परिवार को दिखाने के लिए आप रोज़मर्रा की कौन-सी चीज़ें चित्रित करेंगे?", "placeholder": "आपके चित्र में क्या होगा?"},
+      {"title": "डायने आर्बस की “नृत्य करता यहूदी जोड़ा, न्यूयॉर्क” खोजें", "desc": "यह “यहूदी कला” में है (प्रदर्श 3.5.4.20)। इसकी फ़ोटो लें।", "q": "उस पल की कल्पना करें जब यह फ़ोटो ली गई थी। क्या हो रहा है?", "chips": ["परिवार और दोस्तों के साथ उत्सव", "दो लोगों के बीच एक शांत पल", "आगे बढ़ाई जा रही परंपरा", "कहना मुश्किल है, और यही दिलचस्प है"]},
+      {"title": "एल लिसित्स्की की “प्राउन 5 A” खोजें", "desc": "यह “यहूदी कला” में है (प्रदर्श 3.5.4.09)। इसकी फ़ोटो लें।", "q": "इस कलाकृति में कोई इंसान नहीं है। यह आपको किस बारे में सोचने पर मजबूर करती है?", "chips": ["एक शहर या एक मशीन", "सुलझाने के लिए एक पहेली", "अंतरिक्ष", "बस आकार और रंग"]}
+    ]
+  },
+  zh:{
+    ui:{
+      getStarted:"开始",
+      chooseAdventure:"找到你的体验",
+      tapToBegin:"点击卡片开始。",
+      expTitle:"虚拟探索",
+      expDesc:"适合 8–12 岁孩子的互动家庭探险，通过挑战和寻找展品，发现 ANU 的故事。",
+      dateRange:"7月26日起，长期开放",
+      galleryLink:"照片库",
+      galleryTitle:"你的照片库",
+      footerCredit:"ANU Quest — 犹太民族博物馆",
+      score:"分",
+      completedTag:"已完成",
+      missionPrefix:"任务",
+      floorLabel:"楼层",
+      claimPoints:"领取积分",
+      alreadyDone:"已经完成",
+      openCam:"打开相机",
+      capture:"拍摄",
+      retake:"重新扫描",
+      simulate:"没有相机？模拟",
+      permDenied:"相机权限被拒绝，请使用模拟。",
+      notSupported:"相机不可用，请使用模拟。",
+      scanned:"✓ 已拍摄",
+      requesting:"正在打开相机…",
+      photoEmpty:"还没有照片。\n在探索途中扫描展品，建立你的照片库。",
+      generateReflection:"生成我的感想 →",
+      backToGallery:"← 返回照片库",
+      identityHeadline:"你的身份感想",
+      identitySub:"博物馆揭示了你的哪些方面。",
+      generatingText:"正在阅读你的旅程…",
+      disclaimer:"这份感想由你在参观中的选择和文字组成。它是对话的起点，而不是定义。",
+      toBoothBtn:"拍摄我的 ANU 照片 →",
+      boothTitle:"ANU 照相亭",
+      boothDesc:"拍张自拍纪念你的参观，带有 ANU 标识，随时可以分享。",
+      boothHint:"点击打开相机",
+      captureBtn:"拍照",
+      retakeBtn:"重拍",
+      downloadBtn:"下载",
+      shareBtn:"分享",
+      floorsHeading:"楼层",
+      refLabel:"要找什么",
+      boothLockedSub:"完成所有楼层即可解锁。",
+      boothReadyTitle:"你的照相亭准备好了",
+      boothReadySub:"拍一张带 ANU 标识的自拍。",
+      hubSub:"选择一个楼层，找到展品，分享你的发现。",
+      doneCount:"已完成",
+      allFloors:"所有楼层",
+      backToQuest:"← 返回探索",
+      back:"返回",
+      photoCaptured:"✓ 照片已拍摄！",
+      langTitle:"选择语言",
+      quoteLine:"在其中一站，你留下了这样的话：“{q}”。短短一句，意味深长。",
+      quietWonder:"静静的好奇",
+      hubTitle:"虚拟探索",
+      openBoothCam:"打开相机"
+    },
+    floors:[["根基", "共同的核心，普世的信息"], ["旅程", "穿越时间的犹太故事"], ["马赛克", "现代犹太身份与文化"]],
+    themes:{"memory": "记忆", "interpretation": "诠释", "heritage": "传承", "community": "社群", "curiosity": "好奇心", "belonging": "归属感"},
+    openers:["在整个博物馆里，你的选择一次次回到这里：{top}。", "走过一个个展厅，有一条线索不断浮现：{top}。", "你的参观画出了一条清晰的线：{top}。"],
+    closers:["这不是定义，而是开始。继续提问吧。", "这些都不会限制你。这是一次漫步、一天的时光，值得带进一场对话。", "身份很少能装进短短几站。你今天找到的是一扇打开的门，而不是答案。"],
+    missions:[
+      {"title": "找到阿迪·内斯的《路得与拿俄米》", "desc": "它在“世界文化中的《圣经》”展区（展品 1.2.05.10.02）。给它拍张照片。", "q": "照片里，两位女性在捡拾剩下的食物。她们在一起的样子，让你注意到什么？", "chips": ["好像愿意为对方做任何事", "安静，还有一点悲伤", "坚强，像一个承诺", "像我自己的家人"]},
+      {"title": "找到肯·戈德曼的《小心，易碎》", "desc": "它是“犹太身份的基础”展区里的一只刻字酒杯（展品 1.3.18）。给它拍张照片。", "q": "标题写着“小心，易碎”。你觉得什么需要小心对待？", "placeholder": "什么让你觉得脆弱？为什么它很重要？"},
+      {"title": "找到伊塔马尔·萨吉的《独自在屋顶》", "desc": "它是“犹太身份的基础”展区里的一块刺绣哈拉面包盖布（展品 1.3.10）。给它拍张照片。", "q": "它让你想起某个传统，或家中安静的时刻吗？", "chips": ["我家一直保持的传统", "在别人家餐桌上过的节日", "独处的安静时刻", "还没有熟悉的东西，但我很好奇"]},
+      {"title": "找到纽约天际线前的肖像墙", "desc": "这是弗雷德里克·布伦纳拍摄的知名美国犹太人的装框肖像，在“大迁徙”展区（展品 2.6.4.25）。给它们拍张照片。", "q": "许多犹太家庭移居美国，建立了新生活。你会把谁放在激励你家人的人物墙上？", "placeholder": "你会选谁？为什么？"},
+      {"title": "找到穆斯林视角的世界地图", "desc": "这是一张南方在上的地图，在“塞法迪与阿什肯纳兹”展区（展品 2.3.05.01）。给它拍张照片。", "q": "每张地图都从某个人的视角展示世界。你在这里注意到什么？", "chips": ["世界和我想象的不一样", "很难找到我知道的地方", "画地图的人选择了要展示什么", "我想找人问问这件事"]},
+      {"title": "找到《当为我造圣所》", "desc": "在“信仰与创造”展区寻找（展品 2.5.03）。给它拍张照片。", "q": "如果你们一家人一起建造一个神圣的地方，里面需要有什么？", "placeholder": "里面会有什么？谁会帮忙建造？"},
+      {"title": "找到柴姆·苏丁的《鲱鱼与基安蒂酒瓶》", "desc": "它在“犹太艺术”展区（展品 3.5.4.14）。给它拍张照片。", "q": "苏丁画了一顿平常的饭。你会画哪些日常物品来表现你的家庭？", "placeholder": "你的画里会有什么？"},
+      {"title": "找到黛安·阿勃丝的《跳舞的犹太夫妇，纽约》", "desc": "它在“犹太艺术”展区（展品 3.5.4.20）。给它拍张照片。", "q": "想象拍下这张照片的那一刻。发生了什么？", "chips": ["和家人朋友一起庆祝", "两个人之间的安静时刻", "正在传承的传统", "我看不出来，这很有意思"]},
+      {"title": "找到埃尔·利西茨基的《普朗 5 A》", "desc": "它在“犹太艺术”展区（展品 3.5.4.09）。给它拍张照片。", "q": "这件作品里没有人。它让你想到什么？", "chips": ["一座城市或一台机器", "一道待解的谜题", "外太空", "只是形状和颜色"]}
+    ]
+  },
+  ja:{
+    ui:{
+      getStarted:"はじめる",
+      chooseAdventure:"体験をえらぼう",
+      tapToBegin:"カードをタップしてスタート。",
+      expTitle:"バーチャルクエスト",
+      expDesc:"8〜12歳向けの家族で楽しむ参加型アドベンチャー。チャレンジと展示品さがしを通して、ANUの物語を発見します。",
+      dateRange:"7月26日から開催中（終了日未定）",
+      galleryLink:"フォトギャラリー",
+      galleryTitle:"あなたのギャラリー",
+      footerCredit:"ANU Quest — ユダヤ民族博物館",
+      score:"ポイント",
+      completedTag:"完了",
+      missionPrefix:"ミッション",
+      floorLabel:"フロア",
+      claimPoints:"ポイントを受け取る",
+      alreadyDone:"完了済み",
+      openCam:"カメラを開く",
+      capture:"撮影",
+      retake:"もう一度スキャン",
+      simulate:"カメラがない場合はシミュレーション",
+      permDenied:"カメラへのアクセスが拒否されました。シミュレーションを使ってください。",
+      notSupported:"カメラを利用できません。シミュレーションを使ってください。",
+      scanned:"✓ 撮影しました",
+      requesting:"カメラを開いています…",
+      photoEmpty:"まだ写真がありません。\nクエスト中に展示品をスキャンして、ギャラリーを作りましょう。",
+      generateReflection:"ふりかえりを作成 →",
+      backToGallery:"← ギャラリーに戻る",
+      identityHeadline:"あなたのアイデンティティのふりかえり",
+      identitySub:"博物館が教えてくれた、あなたのこと。",
+      generatingText:"あなたの旅を読んでいます…",
+      disclaimer:"このふりかえりは、見学中に選んだことや書いた言葉から作られました。決めつけではなく、会話のきっかけです。",
+      toBoothBtn:"ANUの写真を撮る →",
+      boothTitle:"ANUフォトブース",
+      boothDesc:"見学の思い出に自撮りをしよう。ANUデザイン入りで、すぐにシェアできます。",
+      boothHint:"タップしてカメラを開く",
+      captureBtn:"写真を撮る",
+      retakeBtn:"撮り直す",
+      downloadBtn:"ダウンロード",
+      shareBtn:"シェア",
+      floorsHeading:"フロア",
+      refLabel:"さがすもの",
+      boothLockedSub:"すべてのフロアを完了すると使えます。",
+      boothReadyTitle:"フォトブースの準備ができました",
+      boothReadySub:"ANUデザインの自撮りをしよう。",
+      hubSub:"フロアをえらんで展示品を見つけ、気づいたことを伝えよう。",
+      doneCount:"完了",
+      allFloors:"すべてのフロア",
+      backToQuest:"← クエストに戻る",
+      back:"戻る",
+      photoCaptured:"✓ 写真を撮りました！",
+      langTitle:"言語を選択",
+      quoteLine:"ある場所で、あなたはこんな言葉を残しました。「{q}」。短くても、多くを語る言葉です。",
+      quietWonder:"静かな好奇心",
+      hubTitle:"バーチャルクエスト",
+      openBoothCam:"カメラを開く"
+    },
+    floors:[["土台", "共通の核、普遍的なメッセージ"], ["旅", "時をこえるユダヤの物語"], ["モザイク", "現代のユダヤのアイデンティティと文化"]],
+    themes:{"memory": "記憶", "interpretation": "解釈", "heritage": "受け継ぐもの", "community": "コミュニティ", "curiosity": "好奇心", "belonging": "つながり"},
+    openers:["博物館のあちこちで、あなたの選択は何度もここに戻ってきました：{top}。", "展示室を歩くなかで、くり返しあらわれたテーマがあります：{top}。", "あなたの見学は、はっきりとした一本の線を描きました：{top}。"],
+    closers:["これは定義ではなく、はじまりです。これからも問い続けてください。", "どれもあなたを決めつけるものではありません。ある一日の散歩を、会話につなげてみてください。", "アイデンティティは、いくつかの場所だけではおさまりません。今日見つけたのは答えではなく、入り口です。"],
+    missions:[
+      {"title": "アディ・ネスの「ルツとナオミ」を見つけよう", "desc": "「世界文化のなかの聖書」にあります（展示 1.2.05.10.02）。写真を撮りましょう。", "q": "この写真では、二人の女性が残った食べ物を集めています。二人の様子から、何に気づきますか？", "chips": ["おたがいのためなら何でもしそう", "静かで、少し悲しそう", "約束のように強い", "自分の家族のだれかみたい"]},
+      {"title": "ケン・ゴールドマンの「注意、こわれもの」を見つけよう", "desc": "「ユダヤのアイデンティティの基礎」にある、文字が彫られたワイングラスです（展示 1.3.18）。写真を撮りましょう。", "q": "題名は「注意、こわれもの」。大切にあつかうべきものは何だと思いますか？", "placeholder": "こわれやすいと感じるものは？ なぜ大切ですか？"},
+      {"title": "イタマル・サギの「屋根の上でひとり」を見つけよう", "desc": "「ユダヤのアイデンティティの基礎」にある、刺しゅう入りのハッラー（パン）カバーです（展示 1.3.10）。写真を撮りましょう。", "q": "家の習慣や、家での静かなひとときを思い出しますか？", "chips": ["家族が続けている習慣", "だれかの家の食卓で過ごした祝日", "ひとりの静かな時間", "まだ知らないけれど、気になる"]},
+      {"title": "ニューヨークの街並みの前にある肖像の壁を見つけよう", "desc": "フレデリック・ブレナーによる、有名なユダヤ系アメリカ人の額入り肖像です。「大移動」にあります（展示 2.6.4.25）。写真を撮りましょう。", "q": "多くのユダヤ人家族がアメリカに移り、新しい生活を築きました。あなたの家族に勇気をくれる人の壁に、だれを飾りますか？", "placeholder": "だれを選びますか？ それはなぜ？"},
+      {"title": "イスラム世界の視点で描かれた世界地図を見つけよう", "desc": "「セファルディとアシュケナジ」にある、南が上の地図です（展示 2.3.05.01）。写真を撮りましょう。", "q": "どの地図も、だれかの視点から世界を見せています。ここで何に気づきますか？", "chips": ["世界が思っていたのとちがって見える", "知っている場所を見つけにくい", "描いた人が、何を見せるか選んだ", "だれかに聞いてみたい"]},
+      {"title": "「わたしのために聖所を造りなさい」を見つけよう", "desc": "「信仰と創造」をさがしてみましょう（展示 2.5.03）。写真を撮りましょう。", "q": "家族で神聖な場所を作るなら、中に何が必要ですか？", "placeholder": "中には何がありますか？ だれが作るのを手伝いますか？"},
+      {"title": "シャイム・スーティンの「ニシンとキャンティの瓶」を見つけよう", "desc": "「ユダヤ美術」にあります（展示 3.5.4.14）。写真を撮りましょう。", "q": "スーティンはふだんの食事を描きました。あなたの家族を表すために、どんな身近なものを描きますか？", "placeholder": "あなたの絵には何がありますか？"},
+      {"title": "ダイアン・アーバスの「踊るユダヤ人カップル、ニューヨーク」を見つけよう", "desc": "「ユダヤ美術」にあります（展示 3.5.4.20）。写真を撮りましょう。", "q": "この写真が撮られた瞬間を想像してみましょう。何が起きていますか？", "chips": ["家族や友だちとのお祝い", "二人の静かなひととき", "受け継がれていく伝統", "わからない、でもそこがおもしろい"]},
+      {"title": "エル・リシツキーの「プロウン 5 A」を見つけよう", "desc": "「ユダヤ美術」にあります（展示 3.5.4.09）。写真を撮りましょう。", "q": "この作品には人がいません。何を思いうかべますか？", "chips": ["街か機械", "解きたいパズル", "宇宙", "ただの形と色"]}
+    ]
+  },
+  ko:{
+    ui:{
+      getStarted:"시작하기",
+      chooseAdventure:"나만의 체험 찾기",
+      tapToBegin:"카드를 눌러 시작하세요.",
+      expTitle:"가상 퀘스트",
+      expDesc:"8–12세 어린이를 위한 참여형 가족 모험으로, 도전 과제와 전시품 찾기를 통해 ANU의 이야기를 발견합니다.",
+      dateRange:"7월 26일부터 계속",
+      galleryLink:"사진 갤러리",
+      galleryTitle:"나의 갤러리",
+      footerCredit:"ANU Quest — 유대 민족 박물관",
+      score:"점",
+      completedTag:"완료",
+      missionPrefix:"미션",
+      floorLabel:"층",
+      claimPoints:"점수 받기",
+      alreadyDone:"이미 완료함",
+      openCam:"카메라 열기",
+      capture:"촬영",
+      retake:"다시 스캔",
+      simulate:"카메라가 없나요? 시뮬레이션",
+      permDenied:"카메라 접근이 거부되었습니다. 시뮬레이션을 사용하세요.",
+      notSupported:"카메라를 사용할 수 없습니다. 시뮬레이션을 사용하세요.",
+      scanned:"✓ 촬영됨",
+      requesting:"카메라를 여는 중…",
+      photoEmpty:"아직 사진이 없습니다.\n퀘스트 중에 전시품을 스캔해 갤러리를 만들어 보세요.",
+      generateReflection:"나의 성찰 만들기 →",
+      backToGallery:"← 갤러리로 돌아가기",
+      identityHeadline:"나의 정체성 성찰",
+      identitySub:"박물관이 들려준 나의 이야기.",
+      generatingText:"여정을 읽는 중…",
+      disclaimer:"이 성찰은 관람 중에 고른 답과 적은 글로 만들어졌습니다. 정의가 아니라 대화의 시작점입니다.",
+      toBoothBtn:"나의 ANU 사진 찍기 →",
+      boothTitle:"ANU 포토 부스",
+      boothDesc:"관람을 기념하는 셀카를 찍어 보세요. ANU 디자인이 들어가며 바로 공유할 수 있습니다.",
+      boothHint:"눌러서 카메라 열기",
+      captureBtn:"사진 찍기",
+      retakeBtn:"다시 찍기",
+      downloadBtn:"다운로드",
+      shareBtn:"공유",
+      floorsHeading:"층",
+      refLabel:"무엇을 찾을까요",
+      boothLockedSub:"모든 층을 완료하면 열립니다.",
+      boothReadyTitle:"포토 부스가 준비되었습니다",
+      boothReadySub:"ANU 디자인 셀카를 찍어 보세요.",
+      hubSub:"층을 고르고 전시품을 찾아 느낀 점을 나눠 보세요.",
+      doneCount:"완료",
+      allFloors:"모든 층",
+      backToQuest:"← 퀘스트로 돌아가기",
+      back:"뒤로",
+      photoCaptured:"✓ 사진을 찍었습니다!",
+      langTitle:"언어 선택",
+      quoteLine:"한 곳에서 이런 말을 남겼어요: “{q}” 짧지만 많은 것을 말해 줍니다.",
+      quietWonder:"조용한 궁금증",
+      hubTitle:"가상 퀘스트",
+      openBoothCam:"카메라 열기"
+    },
+    floors:[["토대", "공통의 핵심, 보편적인 메시지"], ["여정", "시간을 가로지르는 유대인 이야기"], ["모자이크", "현대 유대인의 정체성과 문화"]],
+    themes:{"memory": "기억", "interpretation": "해석", "heritage": "유산", "community": "공동체", "curiosity": "호기심", "belonging": "소속감"},
+    openers:["박물관 곳곳에서 여러분의 선택은 계속 이곳으로 돌아왔습니다: {top}.", "전시실을 걷는 동안 한 가지 흐름이 계속 떠올랐습니다: {top}.", "여러분의 관람은 뚜렷한 선 하나를 그렸습니다: {top}."],
+    closers:["이것은 정의가 아니라 시작입니다. 계속 질문해 보세요.", "이 중 무엇도 여러분을 틀에 가두지 않습니다. 한 번의 산책, 하루의 경험을 대화로 이어 가 보세요.", "정체성은 몇 군데의 장소에 다 담기지 않습니다. 오늘 찾은 것은 답이 아니라 열린 문입니다."],
+    missions:[
+      {"title": "아디 네스의 ‘룻과 나오미’ 찾기", "desc": "‘세계 문화 속의 성경’에 있습니다(전시품 1.2.05.10.02). 사진을 찍어 보세요.", "q": "이 사진에서 두 여성이 남은 음식을 모으고 있습니다. 함께 있는 모습에서 무엇이 보이나요?", "chips": ["서로를 위해 무엇이든 할 것 같아요", "조용하고 조금 슬퍼 보여요", "약속처럼 강해 보여요", "우리 가족 중 누군가 같아요"]},
+      {"title": "켄 골드먼의 ‘취급 주의, 깨지기 쉬움’ 찾기", "desc": "‘유대인 정체성의 기초’에 있는 글씨가 새겨진 와인잔입니다(전시품 1.3.18). 사진을 찍어 보세요.", "q": "제목은 ‘취급 주의, 깨지기 쉬움’입니다. 무엇을 조심히 다뤄야 한다고 생각하나요?", "placeholder": "무엇이 깨지기 쉽게 느껴지나요? 왜 중요한가요?"},
+      {"title": "이타마르 사기의 ‘지붕 위에 홀로’ 찾기", "desc": "‘유대인 정체성의 기초’에 있는 수놓은 할라 빵 덮개입니다(전시품 1.3.10). 사진을 찍어 보세요.", "q": "어떤 전통이나 집에서의 조용한 순간이 떠오르나요?", "chips": ["우리 가족이 지키는 전통", "다른 집 식탁에서 보낸 명절", "혼자만의 조용한 순간", "아직 아는 건 없지만 궁금해요"]},
+      {"title": "뉴욕 스카이라인 앞의 초상화 벽 찾기", "desc": "프레데릭 브레너가 찍은 유명한 유대계 미국인들의 액자 초상으로, ‘대이주’에 있습니다(전시품 2.6.4.25). 사진을 찍어 보세요.", "q": "많은 유대인 가족이 미국으로 이주해 새 삶을 일궜습니다. 우리 가족에게 영감을 주는 사람들의 벽에 누구를 걸고 싶나요?", "placeholder": "누구를 고르겠어요? 그 이유는요?"},
+      {"title": "이슬람 세계의 시각으로 그린 세계 지도 찾기", "desc": "남쪽이 위에 있는 지도로, ‘세파르디와 아슈케나지’에 있습니다(전시품 2.3.05.01). 사진을 찍어 보세요.", "q": "모든 지도는 누군가의 시각으로 세상을 보여 줍니다. 여기서 무엇이 보이나요?", "chips": ["세상이 생각했던 것과 달라 보여요", "아는 곳을 찾기 어려워요", "그린 사람이 무엇을 보여 줄지 골랐어요", "누군가에게 물어보고 싶어요"]},
+      {"title": "‘나를 위하여 성소를 지으라’ 찾기", "desc": "‘신앙과 창조’에서 찾아보세요(전시품 2.5.03). 사진을 찍어 보세요.", "q": "우리 가족이 함께 신성한 장소를 짓는다면 안에 무엇이 있어야 할까요?", "placeholder": "무엇이 들어 있을까요? 누가 짓는 것을 도와줄까요?"},
+      {"title": "생 수틴의 ‘청어와 키안티 한 병’ 찾기", "desc": "‘유대인 미술’에 있습니다(전시품 3.5.4.14). 사진을 찍어 보세요.", "q": "수틴은 평범한 식사를 그렸습니다. 우리 가족을 보여 주려면 어떤 일상 물건을 그리고 싶나요?", "placeholder": "내 그림에는 무엇이 있을까요?"},
+      {"title": "다이앤 아버스의 ‘춤추는 유대인 부부, 뉴욕’ 찾기", "desc": "‘유대인 미술’에 있습니다(전시품 3.5.4.20). 사진을 찍어 보세요.", "q": "이 사진을 찍은 순간을 상상해 보세요. 무슨 일이 일어나고 있나요?", "chips": ["가족, 친구들과 함께하는 축하 자리", "두 사람 사이의 조용한 순간", "이어져 내려가는 전통", "잘 모르겠어요, 그래서 흥미로워요"]},
+      {"title": "엘 리시츠키의 ‘프로운 5 A’ 찾기", "desc": "‘유대인 미술’에 있습니다(전시품 3.5.4.09). 사진을 찍어 보세요.", "q": "이 작품에는 사람이 없습니다. 무엇이 떠오르나요?", "chips": ["도시 또는 기계", "풀어야 할 퍼즐", "우주", "그냥 모양과 색"]}
+    ]
+  }
+};
+Object.entries(EXTRA).forEach(([l,x])=>{
+  S[l]=x.ui;OPENERS[l]=x.openers;CLOSERS[l]=x.closers;
+  x.floors.forEach(([title,sub],i)=>{FLOOR_INFO[i+1].title[l]=title;FLOOR_INFO[i+1].sub[l]=sub;});
+  Object.entries(x.themes).forEach(([k,v])=>{THEME_LABELS[k][l]=v;});
+  x.missions.forEach((m,i)=>Object.entries(m).forEach(([k,v])=>{ALL_MISSIONS[i][k][l]=v;}));
+});
 
 /* ═══════════ INIT ═══════════ */
 setLang(lang);
