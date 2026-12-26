@@ -102,12 +102,19 @@ body.light .lang-toggle,body.header-image .lang-toggle{background:var(--blue-lig
 .quest-logo-ph{width:200px;height:72px;}
 
 .pill-btn{background:var(--gold);color:var(--ink);border:none;padding:16px 52px;border-radius:999px;font-size:17px;font-weight:700;letter-spacing:0.01em;transition:transform .15s,filter .15s;min-width:200px;}
-.pill-btn:hover{transform:translateY(-2px);filter:brightness(1.06);}
 body.alt-font .pill-btn{font-family:'Rubik','Poppins',system-ui,sans-serif;}
 
-.pill-btn {
-  animation: buttonGlow 2s ease-in-out infinite;
-  box-shadow: 0 0 0 rgba(255,255,255,0);
+/* Get Started: a slow, gentle float with a soft glow */
+.pill-btn{
+  padding:18px 54px;font-size:18px;
+  box-shadow:0 0 22px rgba(255,214,90,.55);
+  transition:background .2s,box-shadow .2s;
+  animation:startFloat 2.6s ease-in-out infinite;
+}
+.pill-btn:hover{background:#FFDD66;box-shadow:0 0 34px rgba(255,221,102,.85);}
+@keyframes startFloat{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-6px) scale(1.03);}
 }
 
 @keyframes buttonGlow {
@@ -304,8 +311,6 @@ textarea.q-text:focus{outline:none;border-color:var(--blue);}
 .status-ok{color:var(--done);} .status-err{color:var(--bad);}
 
 /* ── UTILS ───────────────────────────────────── */
-.footer-credit{text-align:center;font-size:10px;letter-spacing:0.08em;color:var(--muted-dark);padding:24px 0 0;opacity:.5;}
-body.alt-font .footer-credit{letter-spacing:0;}
 
 /* ── GLOBAL HEADER ───────────────────────────────── */
 .global-header{
@@ -344,6 +349,7 @@ body.no-global-header .screen{padding-top:0;}
 /* ── SHARED BLUE PAGE BAND (gallery, reflection, photo booth) ── */
 .page-band{background:var(--blue);color:var(--white);padding:24px 22px 26px;flex-shrink:0;}
 .page-band h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:46px;line-height:.95;}
+#identityTitle{white-space:nowrap;}
 body.alt-font .page-band h1{font-family:'Rubik','Poppins',system-ui,sans-serif;font-weight:700;font-size:34px;line-height:1.15;}
 .page-band p{margin-top:8px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.78);max-width:380px;}
 /* simpler reflection */
@@ -593,7 +599,6 @@ body.tall-script .hub-title,body.tall-script .page-band h1,body.tall-script .flo
   <div class="scroll-body">
     <div class="photo-grid" id="photoGrid"></div>
     <div class="cta-stack" id="galleryActions"></div>
-    <div class="footer-credit" data-i18n="footerCredit">ANU Quest — Museum of the Jewish People</div>
   </div>
 </section>
 
@@ -602,7 +607,7 @@ body.tall-script .hub-title,body.tall-script .page-band h1,body.tall-script .flo
 ════════════════════════════════════ -->
 <section class="screen" id="s-identity">
   <div class="page-band">
-    <h1 data-i18n="identityHeadline">Your Identity Reflection</h1>
+    <h1 id="identityTitle" data-i18n="identityHeadline">Identity Reflection</h1>
     <p data-i18n="identitySub">What the museum revealed about you.</p>
   </div>
   <div class="identity-body">
@@ -619,7 +624,6 @@ body.tall-script .hub-title,body.tall-script .page-band h1,body.tall-script .flo
         <button class="full-btn ghost" onclick="goTo('gallery')" data-i18n="backToGallery">← Back to gallery</button>
       </div>
     </div>
-    <div class="footer-credit" data-i18n="footerCredit">ANU Quest — Museum of the Jewish People</div>
   </div>
 </section>
 
@@ -643,7 +647,6 @@ body.tall-script .hub-title,body.tall-script .page-band h1,body.tall-script .flo
     <div class="scan-status" id="boothStatus" role="status" aria-live="polite" style="margin-bottom:12px;"></div>
     <div class="cta-stack" id="boothControls"></div>
     <button class="full-btn ghost" onclick="goTo('hub')" style="margin-top:8px;" data-i18n="backToQuest">← Back to the quest</button>
-    <div class="footer-credit" data-i18n="footerCredit">ANU Quest — Museum of the Jewish People</div>
   </div>
 </section>
 
@@ -703,7 +706,6 @@ const S = {
     dateRange:"26 July – Ongoing",
     galleryLink:"Photo gallery",
     galleryTitle:"Your Gallery",
-    footerCredit:"ANU Quest — Museum of the Jewish People",
     score:"pts",
     completedTag:"Done",
     missionPrefix:"Mission",
@@ -724,7 +726,7 @@ const S = {
     generateReflection:"Generate my reflection →",
     backToGallery:"← Back to gallery",
     identityEyebrow:"Built from your visit",
-    identityHeadline:"Your Identity Reflection",
+    identityHeadline:"Identity Reflection",
     identitySub:"What the museum revealed about you.",
     generatingText:"Reading your journey…",
     disclaimer:"This reflection was assembled from the choices and words you made during your visit — a starting point for conversation, not a definition.",
@@ -772,7 +774,6 @@ const S = {
     dateRange:"26 ביולי – בלתי מוגבל",
     galleryLink:"גלריית תמונות",
     galleryTitle:"הגלריה שלכם",
-    footerCredit:"קווסט אנו — מוזיאון העם היהודי",
     score:"נק׳",
     completedTag:"הושלם",
     missionPrefix:"משימה",
@@ -793,7 +794,7 @@ const S = {
     generateReflection:"צרו את הרפלקציה שלי ←",
     backToGallery:"חזרה לגלריה",
     identityEyebrow:"נבנה מהביקור שלכם",
-    identityHeadline:"הרפלקציה הזהותית שלכם",
+    identityHeadline:"רפלקציית זהות",
     identitySub:"מה המוזיאון גילה עליכם.",
     generatingText:"קוראים את המסע שלכם…",
     disclaimer:"הרפלקציה הזו נאספה מהבחירות והמילים שנתתם במהלך הביקור — נקודת פתיחה לשיחה, לא הגדרה.",
@@ -945,6 +946,7 @@ function setLang(l){
   if(currentScreen==='gallery')renderGallery();
   if(currentScreen==='identity'&&identityReady)renderIdentityResult();
   if(currentScreen==='booth')renderBoothControls();
+  fitIdentityTitle();
   if(document.getElementById('modalBackdrop').classList.contains('active'))renderModal();
 }
 function applyStrings(){
@@ -953,6 +955,7 @@ function applyStrings(){
 
 /* light/dark body toggle */
 const LIGHT_SCREENS=['gallery','identity','booth'];
+const HEADER2_SCREENS=['hub','gallery','identity','booth']; // these and the floors use anuheader2.jpg
 function goTo(screen,addHistory=true){
   if(addHistory && currentScreen!==screen){
     screenHistory.push(screen);
@@ -963,10 +966,10 @@ function goTo(screen,addHistory=true){
   if(target) target.classList.add('active');
   document.getElementById('scroller').scrollTop=0;window.scrollTo(0,0);
   document.body.classList.toggle('light',LIGHT_SCREENS.includes(screen));
-  document.body.classList.toggle('header-image', screen==='hub' || screen==='gallery' || screen.startsWith('floor'));
+  document.body.classList.toggle('header-image', HEADER2_SCREENS.includes(screen) || screen.startsWith('floor'));
   document.body.classList.remove('no-global-header');
   const logo=document.getElementById('globalLogoImg');
-  if(logo) logo.src=(screen==='hub' || screen==='gallery' || screen.startsWith('floor'))?'anuheader2.jpg':'anuheader.jpg';
+  if(logo) logo.src=(HEADER2_SCREENS.includes(screen) || screen.startsWith('floor'))?'anuheader2.jpg':'anuheader.jpg';
   const back=document.getElementById('globalBack');
   if(back) back.style.display=(screen==='entry')?'none':'flex';
   if(screen==='hub')renderHub();
@@ -1230,7 +1233,19 @@ const CLOSERS={
 };
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
 
+/* keeps the title on one line: shrinks the text only if it doesn't fit */
+function fitIdentityTitle(){
+  const h=document.getElementById('identityTitle');
+  h.style.fontSize='';
+  if(!h.clientWidth)return;
+  let size=parseFloat(getComputedStyle(h).fontSize);
+  while(h.scrollWidth>h.clientWidth&&size>16)h.style.fontSize=(--size)+'px';
+}
+window.addEventListener('resize',fitIdentityTitle);
+if(document.fonts)document.fonts.addEventListener('loadingdone',fitIdentityTitle);
+
 function startIdentity(){
+  fitIdentityTitle();
   identityReady=false;
   document.getElementById('identityLoading').style.display='block';
   document.getElementById('identityResult').style.display='none';
@@ -1340,7 +1355,6 @@ const EXTRA={
       dateRange:"Desde el 26 de julio, sin fecha de cierre",
       galleryLink:"Galería de fotos",
       galleryTitle:"Tu galería",
-      footerCredit:"ANU Quest — Museo del Pueblo Judío",
       score:"pts",
       completedTag:"Hecho",
       missionPrefix:"Misión",
@@ -1358,7 +1372,7 @@ const EXTRA={
       photoEmpty:"Todavía no hay fotos.\nEscanea objetos durante tu misión para crear tu galería.",
       generateReflection:"Generar mi reflexión →",
       backToGallery:"← Volver a la galería",
-      identityHeadline:"Tu reflexión sobre la identidad",
+      identityHeadline:"Reflexión de identidad",
       identitySub:"Lo que el museo reveló sobre ti.",
       generatingText:"Leyendo tu recorrido…",
       disclaimer:"Esta reflexión se creó a partir de lo que elegiste y escribiste durante tu visita: un punto de partida para conversar, no una definición.",
@@ -1413,7 +1427,6 @@ const EXTRA={
       dateRange:"Depuis le 26 juillet, sans date de fin",
       galleryLink:"Galerie photo",
       galleryTitle:"Votre galerie",
-      footerCredit:"ANU Quest — Musée du peuple juif",
       score:"pts",
       completedTag:"Terminé",
       missionPrefix:"Mission",
@@ -1431,7 +1444,7 @@ const EXTRA={
       photoEmpty:"Pas encore de photos.\nScannez des objets pendant votre quête pour créer votre galerie.",
       generateReflection:"Générer ma réflexion →",
       backToGallery:"← Retour à la galerie",
-      identityHeadline:"Votre réflexion sur l'identité",
+      identityHeadline:"Réflexion sur l'identité",
       identitySub:"Ce que le musée a révélé de vous.",
       generatingText:"Lecture de votre parcours…",
       disclaimer:"Cette réflexion a été composée à partir de vos choix et de vos mots pendant la visite : un point de départ pour discuter, pas une définition.",
@@ -1486,7 +1499,6 @@ const EXTRA={
       dateRange:"Ab 26. Juli – ohne Enddatum",
       galleryLink:"Fotogalerie",
       galleryTitle:"Eure Galerie",
-      footerCredit:"ANU Quest — Museum des jüdischen Volkes",
       score:"Pkt.",
       completedTag:"Fertig",
       missionPrefix:"Mission",
@@ -1504,7 +1516,7 @@ const EXTRA={
       photoEmpty:"Noch keine Fotos.\nScannt unterwegs Objekte, um eure Galerie zu füllen.",
       generateReflection:"Meine Reflexion erstellen →",
       backToGallery:"← Zurück zur Galerie",
-      identityHeadline:"Eure Identitätsreflexion",
+      identityHeadline:"Identitätsreflexion",
       identitySub:"Was das Museum über euch verraten hat.",
       generatingText:"Eure Reise wird gelesen…",
       disclaimer:"Diese Reflexion entstand aus euren Entscheidungen und Worten während des Besuchs – ein Anfang für ein Gespräch, keine Definition.",
@@ -1559,7 +1571,6 @@ const EXTRA={
       dateRange:"Dal 26 luglio, senza data di fine",
       galleryLink:"Galleria fotografica",
       galleryTitle:"La vostra galleria",
-      footerCredit:"ANU Quest — Museo del popolo ebraico",
       score:"pt",
       completedTag:"Fatto",
       missionPrefix:"Missione",
@@ -1577,7 +1588,7 @@ const EXTRA={
       photoEmpty:"Ancora nessuna foto.\nScansionate gli oggetti durante la missione per creare la vostra galleria.",
       generateReflection:"Genera la mia riflessione →",
       backToGallery:"← Torna alla galleria",
-      identityHeadline:"La vostra riflessione sull'identità",
+      identityHeadline:"Riflessione sull'identità",
       identitySub:"Che cosa il museo ha rivelato di voi.",
       generatingText:"Lettura del vostro percorso…",
       disclaimer:"Questa riflessione nasce dalle scelte e dalle parole della vostra visita: un punto di partenza per parlarne, non una definizione.",
@@ -1632,7 +1643,6 @@ const EXTRA={
       dateRange:"A partir de 26 de julho, sem data para terminar",
       galleryLink:"Galeria de fotos",
       galleryTitle:"Sua galeria",
-      footerCredit:"ANU Quest — Museu do Povo Judeu",
       score:"pts",
       completedTag:"Concluída",
       missionPrefix:"Missão",
@@ -1650,7 +1660,7 @@ const EXTRA={
       photoEmpty:"Ainda não há fotos.\nEscaneie objetos durante a missão para montar sua galeria.",
       generateReflection:"Gerar minha reflexão →",
       backToGallery:"← Voltar à galeria",
-      identityHeadline:"Sua reflexão sobre identidade",
+      identityHeadline:"Reflexão de identidade",
       identitySub:"O que o museu revelou sobre você.",
       generatingText:"Lendo a sua jornada…",
       disclaimer:"Esta reflexão foi montada com as escolhas e palavras da sua visita: um ponto de partida para conversar, não uma definição.",
@@ -1705,7 +1715,6 @@ const EXTRA={
       dateRange:"Vanaf 26 juli – doorlopend",
       galleryLink:"Fotogalerij",
       galleryTitle:"Jullie galerij",
-      footerCredit:"ANU Quest — Museum van het Joodse Volk",
       score:"ptn",
       completedTag:"Klaar",
       missionPrefix:"Missie",
@@ -1723,7 +1732,7 @@ const EXTRA={
       photoEmpty:"Nog geen foto's.\nScan voorwerpen tijdens de speurtocht om jullie galerij te vullen.",
       generateReflection:"Maak mijn reflectie →",
       backToGallery:"← Terug naar de galerij",
-      identityHeadline:"Jullie identiteitsreflectie",
+      identityHeadline:"Identiteitsreflectie",
       identitySub:"Wat het museum over jullie onthulde.",
       generatingText:"Jullie reis wordt gelezen…",
       disclaimer:"Deze reflectie is gemaakt van jullie keuzes en woorden tijdens het bezoek – een begin van een gesprek, geen definitie.",
@@ -1778,7 +1787,6 @@ const EXTRA={
       dateRange:"Od 26 lipca, bez daty końcowej",
       galleryLink:"Galeria zdjęć",
       galleryTitle:"Wasza galeria",
-      footerCredit:"ANU Quest — Muzeum Narodu Żydowskiego",
       score:"pkt",
       completedTag:"Gotowe",
       missionPrefix:"Misja",
@@ -1796,7 +1804,7 @@ const EXTRA={
       photoEmpty:"Nie ma jeszcze zdjęć.\nSkanujcie eksponaty podczas misji, aby stworzyć swoją galerię.",
       generateReflection:"Stwórz moją refleksję →",
       backToGallery:"← Wróć do galerii",
-      identityHeadline:"Wasza refleksja o tożsamości",
+      identityHeadline:"Refleksja o tożsamości",
       identitySub:"Co muzeum odkryło o was.",
       generatingText:"Odczytujemy waszą podróż…",
       disclaimer:"Ta refleksja powstała z waszych wyborów i słów podczas wizyty – to początek rozmowy, a nie definicja.",
@@ -1851,7 +1859,6 @@ const EXTRA={
       dateRange:"Din 26 iulie, fără dată de încheiere",
       galleryLink:"Galerie foto",
       galleryTitle:"Galeria voastră",
-      footerCredit:"ANU Quest — Muzeul Poporului Evreu",
       score:"pct",
       completedTag:"Gata",
       missionPrefix:"Misiunea",
@@ -1869,7 +1876,7 @@ const EXTRA={
       photoEmpty:"Încă nu există fotografii.\nScanați obiecte în timpul misiunii pentru a vă crea galeria.",
       generateReflection:"Generează reflecția mea →",
       backToGallery:"← Înapoi la galerie",
-      identityHeadline:"Reflecția voastră despre identitate",
+      identityHeadline:"Reflecție despre identitate",
       identitySub:"Ce a dezvăluit muzeul despre voi.",
       generatingText:"Vă citim călătoria…",
       disclaimer:"Această reflecție a fost alcătuită din alegerile și cuvintele voastre din timpul vizitei – un punct de plecare pentru o conversație, nu o definiție.",
@@ -1924,7 +1931,6 @@ const EXTRA={
       dateRange:"Július 26-tól folyamatosan",
       galleryLink:"Fotógaléria",
       galleryTitle:"A galériátok",
-      footerCredit:"ANU Quest — A Zsidó Nép Múzeuma",
       score:"pont",
       completedTag:"Kész",
       missionPrefix:"Küldetés",
@@ -1942,7 +1948,7 @@ const EXTRA={
       photoEmpty:"Még nincsenek fotók.\nOlvassatok be tárgyakat a küldetés során, hogy felépítsétek a galériátokat.",
       generateReflection:"Gondolataim összegzése →",
       backToGallery:"← Vissza a galériához",
-      identityHeadline:"Gondolatok az identitásotokról",
+      identityHeadline:"Identitásreflexió",
       identitySub:"Amit a múzeum elárult rólatok.",
       generatingText:"Olvassuk az utatokat…",
       disclaimer:"Ez az összegzés a látogatás alatti választásaitokból és szavaitokból állt össze – beszélgetésindító, nem meghatározás.",
@@ -1997,7 +2003,6 @@ const EXTRA={
       dateRange:"26 Temmuz'dan itibaren – devam ediyor",
       galleryLink:"Fotoğraf galerisi",
       galleryTitle:"Galeriniz",
-      footerCredit:"ANU Quest — Yahudi Halkı Müzesi",
       score:"puan",
       completedTag:"Bitti",
       missionPrefix:"Görev",
@@ -2015,7 +2020,7 @@ const EXTRA={
       photoEmpty:"Henüz fotoğraf yok.\nGalerinizi oluşturmak için macera sırasında eserleri tarayın.",
       generateReflection:"Yansımamı oluştur →",
       backToGallery:"← Galeriye dön",
-      identityHeadline:"Kimlik yansımanız",
+      identityHeadline:"Kimlik Yansıması",
       identitySub:"Müzenin sizin hakkınızda ortaya çıkardıkları.",
       generatingText:"Yolculuğunuz okunuyor…",
       disclaimer:"Bu yansıma, ziyaretiniz sırasındaki seçimlerinizden ve sözlerinizden oluşturuldu – bir tanım değil, sohbet için bir başlangıç noktası.",
@@ -2070,7 +2075,6 @@ const EXTRA={
       dateRange:"С 26 июля, без даты окончания",
       galleryLink:"Фотогалерея",
       galleryTitle:"Ваша галерея",
-      footerCredit:"ANU Quest — Музей еврейского народа",
       score:"баллов",
       completedTag:"Готово",
       missionPrefix:"Задание",
@@ -2088,7 +2092,7 @@ const EXTRA={
       photoEmpty:"Фотографий пока нет.\nСканируйте экспонаты во время квеста, чтобы собрать свою галерею.",
       generateReflection:"Создать моё размышление →",
       backToGallery:"← Назад в галерею",
-      identityHeadline:"Ваше размышление об идентичности",
+      identityHeadline:"Размышление об идентичности",
       identitySub:"Что музей рассказал о вас.",
       generatingText:"Читаем ваш маршрут…",
       disclaimer:"Это размышление составлено из вашего выбора и ваших слов во время визита. Это начало разговора, а не определение.",
@@ -2143,7 +2147,6 @@ const EXTRA={
       dateRange:"Від 26 липня, без дати завершення",
       galleryLink:"Фотогалерея",
       galleryTitle:"Ваша галерея",
-      footerCredit:"ANU Quest — Музей єврейського народу",
       score:"балів",
       completedTag:"Готово",
       missionPrefix:"Завдання",
@@ -2161,7 +2164,7 @@ const EXTRA={
       photoEmpty:"Фотографій поки немає.\nСкануйте експонати під час квесту, щоб зібрати свою галерею.",
       generateReflection:"Створити мій роздум →",
       backToGallery:"← Назад до галереї",
-      identityHeadline:"Ваш роздум про ідентичність",
+      identityHeadline:"Роздум про ідентичність",
       identitySub:"Що музей розповів про вас.",
       generatingText:"Читаємо ваш маршрут…",
       disclaimer:"Цей роздум складено з вашого вибору та ваших слів під час візиту. Це початок розмови, а не визначення.",
@@ -2216,7 +2219,6 @@ const EXTRA={
       dateRange:"ابتداءً من 26 يوليو – مستمرة",
       galleryLink:"معرض الصور",
       galleryTitle:"معرض صوركم",
-      footerCredit:"ANU Quest — متحف الشعب اليهودي",
       score:"نقطة",
       completedTag:"تمّت",
       missionPrefix:"المهمة",
@@ -2234,7 +2236,7 @@ const EXTRA={
       photoEmpty:"لا توجد صور بعد.\nامسحوا المعروضات خلال المغامرة لبناء معرض صوركم.",
       generateReflection:"أنشئوا تأملي ←",
       backToGallery:"العودة إلى معرض الصور",
-      identityHeadline:"تأمل في هويتكم",
+      identityHeadline:"تأمل في الهوية",
       identitySub:"ما كشفه المتحف عنكم.",
       generatingText:"نقرأ رحلتكم…",
       disclaimer:"جُمع هذا التأمل من الاختيارات والكلمات التي قدمتموها خلال زيارتكم — نقطة انطلاق للحديث، وليس تعريفًا.",
@@ -2289,7 +2291,6 @@ const EXTRA={
       dateRange:"از ۲۶ ژوئیه – ادامه دارد",
       galleryLink:"گالری عکس",
       galleryTitle:"گالری شما",
-      footerCredit:"ANU Quest — موزه قوم یهود",
       score:"امتیاز",
       completedTag:"انجام شد",
       missionPrefix:"مأموریت",
@@ -2307,7 +2308,7 @@ const EXTRA={
       photoEmpty:"هنوز عکسی نیست.\nدر طول ماجراجویی آثار را اسکن کنید تا گالری خود را بسازید.",
       generateReflection:"ساختن بازتاب من ←",
       backToGallery:"بازگشت به گالری",
-      identityHeadline:"بازتاب هویت شما",
+      identityHeadline:"بازتاب هویت",
       identitySub:"آنچه موزه درباره شما آشکار کرد.",
       generatingText:"در حال خواندن سفر شما…",
       disclaimer:"این بازتاب از انتخاب‌ها و واژه‌های شما در طول بازدید ساخته شده است — نقطه شروعی برای گفتگو، نه یک تعریف.",
@@ -2362,7 +2363,6 @@ const EXTRA={
       dateRange:"26 जुलाई से – जारी",
       galleryLink:"फ़ोटो गैलरी",
       galleryTitle:"आपकी गैलरी",
-      footerCredit:"ANU Quest — यहूदी लोगों का संग्रहालय",
       score:"अंक",
       completedTag:"पूरा",
       missionPrefix:"मिशन",
@@ -2380,7 +2380,7 @@ const EXTRA={
       photoEmpty:"अभी कोई फ़ोटो नहीं है।\nअपनी गैलरी बनाने के लिए खोज के दौरान कलाकृतियाँ स्कैन करें।",
       generateReflection:"मेरा चिंतन बनाएँ →",
       backToGallery:"← गैलरी पर वापस",
-      identityHeadline:"आपकी पहचान का चिंतन",
+      identityHeadline:"पहचान का चिंतन",
       identitySub:"संग्रहालय ने आपके बारे में क्या बताया।",
       generatingText:"आपकी यात्रा पढ़ी जा रही है…",
       disclaimer:"यह चिंतन आपकी यात्रा के दौरान चुने गए विकल्पों और शब्दों से बना है — यह बातचीत की शुरुआत है, कोई परिभाषा नहीं।",
@@ -2435,7 +2435,6 @@ const EXTRA={
       dateRange:"7月26日起，长期开放",
       galleryLink:"照片库",
       galleryTitle:"你的照片库",
-      footerCredit:"ANU Quest — 犹太民族博物馆",
       score:"分",
       completedTag:"已完成",
       missionPrefix:"任务",
@@ -2453,7 +2452,7 @@ const EXTRA={
       photoEmpty:"还没有照片。\n在探索途中扫描展品，建立你的照片库。",
       generateReflection:"生成我的感想 →",
       backToGallery:"← 返回照片库",
-      identityHeadline:"你的身份感想",
+      identityHeadline:"身份感想",
       identitySub:"博物馆揭示了你的哪些方面。",
       generatingText:"正在阅读你的旅程…",
       disclaimer:"这份感想由你在参观中的选择和文字组成。它是对话的起点，而不是定义。",
@@ -2508,7 +2507,6 @@ const EXTRA={
       dateRange:"7月26日から開催中（終了日未定）",
       galleryLink:"フォトギャラリー",
       galleryTitle:"あなたのギャラリー",
-      footerCredit:"ANU Quest — ユダヤ民族博物館",
       score:"ポイント",
       completedTag:"完了",
       missionPrefix:"ミッション",
@@ -2526,7 +2524,7 @@ const EXTRA={
       photoEmpty:"まだ写真がありません。\nクエスト中に展示品をスキャンして、ギャラリーを作りましょう。",
       generateReflection:"ふりかえりを作成 →",
       backToGallery:"← ギャラリーに戻る",
-      identityHeadline:"あなたのアイデンティティのふりかえり",
+      identityHeadline:"アイデンティティのふりかえり",
       identitySub:"博物館が教えてくれた、あなたのこと。",
       generatingText:"あなたの旅を読んでいます…",
       disclaimer:"このふりかえりは、見学中に選んだことや書いた言葉から作られました。決めつけではなく、会話のきっかけです。",
@@ -2581,7 +2579,6 @@ const EXTRA={
       dateRange:"7월 26일부터 계속",
       galleryLink:"사진 갤러리",
       galleryTitle:"나의 갤러리",
-      footerCredit:"ANU Quest — 유대 민족 박물관",
       score:"점",
       completedTag:"완료",
       missionPrefix:"미션",
@@ -2599,7 +2596,7 @@ const EXTRA={
       photoEmpty:"아직 사진이 없습니다.\n퀘스트 중에 전시품을 스캔해 갤러리를 만들어 보세요.",
       generateReflection:"나의 성찰 만들기 →",
       backToGallery:"← 갤러리로 돌아가기",
-      identityHeadline:"나의 정체성 성찰",
+      identityHeadline:"정체성 성찰",
       identitySub:"박물관이 들려준 나의 이야기.",
       generatingText:"여정을 읽는 중…",
       disclaimer:"이 성찰은 관람 중에 고른 답과 적은 글로 만들어졌습니다. 정의가 아니라 대화의 시작점입니다.",
