@@ -366,11 +366,7 @@ html[dir=rtl] .floor-card{text-align:right;padding:16px 14px 16px 16px;}
 .floor-card:hover{transform:translateY(-2px);border-color:var(--gold);}
 .floor-num{position:relative;overflow:hidden;flex-shrink:0;width:72px;height:72px;border-radius:16px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;color:var(--ink);line-height:1;}
 .floor-num img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.floor-num img::after{content:'';}
 .floor-num span{position:relative;}
-.floor-num img + span{color:var(--white);text-shadow:0 2px 8px rgba(0,0,0,.55);}
-.floor-num:has(img)::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(14,8,112,.55),rgba(14,8,112,.05));}
-.floor-num:has(img) span{z-index:1;}
 .floor-card.complete .floor-num{background:var(--done);color:var(--white);}
 .floor-card-body{flex:1;min-width:0;}
 .floor-card-title{font-size:17px;font-weight:700;line-height:1.2;}
@@ -397,7 +393,6 @@ html[dir=rtl] .finale-card{text-align:right;}
 .finale-card:disabled{cursor:default;}
 .finale-card.ready{border:2px solid var(--gold);background:var(--gold);color:var(--ink);animation:buttonGlow 2s ease-in-out infinite;}
 .finale-card.ready .finale-icon{background:rgba(11,11,26,.1);}
-.hub-wrap .footer-credit{color:var(--white);}
 
 /* ── FLOOR SCREEN (blue) ───────────────────────── */
 .floor-screen{display:none;background:var(--blue);color:var(--white);}
@@ -524,11 +519,11 @@ body.tall-script .hub-title,body.tall-script .page-band h1,body.tall-script .flo
 
     <!-- Card image -->
     <div class="card-image-ph" id="cardImagePh">
-      <img src="anuoutside.jpeg" alt="Virtual Quest">
+      <img src="anuoutside.jpeg" alt="ANU Quest">
     </div>
 
     <div class="exp-card-body">
-      <div class="exp-card-title" data-i18n="expTitle">Virtual Quest</div>
+      <div class="exp-card-title" data-i18n="expTitle">ANU Quest</div>
       <div class="exp-card-desc" data-i18n="expDesc">
         An interactive family adventure for ages 8–12, uncovering ANU's stories through challenges and artifact discoveries.
       </div>
@@ -576,17 +571,15 @@ body.tall-script .hub-title,body.tall-script .page-band h1,body.tall-script .flo
   <div class="hub-wrap">
     <div class="hub-top">
       <div>
-        <h1 class="hub-title" data-i18n="hubTitle">Virtual Quest</h1>
+        <h1 class="hub-title" data-i18n="hubTitle">ANU Quest</h1>
         <p class="hub-sub" data-i18n="hubSub">Pick a floor, find the objects, and share what you notice.</p>
       </div>
       <button class="gallery-pill" id="galleryCard" onclick="goTo('gallery')"></button>
     </div>
-    <h2 class="hub-section-title" data-i18n="floorsHeading">Floors</h2>
     <div class="floor-stack" id="floorStack"></div>
     <div class="finale-list">
       <button class="finale-card" id="boothCard" onclick="goTo('booth')"></button>
     </div>
-    <div class="footer-credit" data-i18n="footerCredit">ANU Quest — Museum of the Jewish People</div>
   </div>
 </section>
 
@@ -705,7 +698,7 @@ const S = {
     getStarted:"Get Started",
     chooseAdventure:"Find Your Experience",
     tapToBegin:"Tap a card to begin.",
-    expTitle:"Virtual Quest",
+    expTitle:"ANU Quest",
     expDesc:"An interactive family adventure for ages 8–12, uncovering ANU's stories through challenges and artifact discoveries.",
     dateRange:"26 July – Ongoing",
     galleryLink:"Photo gallery",
@@ -747,14 +740,14 @@ const S = {
     shareBtn:"Share",
     backToReflection:"← Back to your reflection",
     progressLabel:"missions complete",
-    floorsHeading:"Floors",
+    floorNames:["Floor 1", "Floor 2", "Floor 3"],
     refLabel:"What to look for",
     gallerySub:"Your photos from every floor.",
     galleryCardSub:"photos taken so far",
     boothLockedSub:"Finish every floor to unlock it.",
     boothReadyTitle:"Your photo booth is ready",
     boothReadySub:"Take your branded ANU selfie.",
-    hubTitle:"Virtual Quest",
+    hubTitle:"ANU Quest",
     hubSub:"Pick a floor, find the objects, and share what you notice.",
     doneCount:"done",
     allFloors:"All floors",
@@ -774,7 +767,7 @@ const S = {
     findExp:"מצאו את ההרפתקה שלכם",
     chooseAdventure:"בחרו את ההרפתקה",
     tapToBegin:"הקישו על כרטיס להתחלה.",
-    expTitle:"מסע וירטואלי",
+    expTitle:"קווסט אנו",
     expDesc:"הרפתקה אינטראקטיבית למשפחות בגילאי 8–12, המגלה את סיפורי אנו דרך אתגרים וגילוי חפצים.",
     dateRange:"26 ביולי – בלתי מוגבל",
     galleryLink:"גלריית תמונות",
@@ -816,14 +809,14 @@ const S = {
     shareBtn:"שתפו",
     backToReflection:"חזרה לרפלקציה",
     progressLabel:"משימות הושלמו",
-    floorsHeading:"קומות",
+    floorNames:["קומה 1", "קומה 2", "קומה 3"],
     refLabel:"מה לחפש",
     gallerySub:"התמונות שלכם מכל הקומות.",
     galleryCardSub:"תמונות עד כה",
     boothLockedSub:"סיימו את כל הקומות כדי לפתוח אותה.",
     boothReadyTitle:"עמדת הצילום מוכנה",
     boothReadySub:"צלמו את סלפי אנו שלכם.",
-    hubTitle:"מסע וירטואלי",
+    hubTitle:"קווסט אנו",
     hubSub:"בחרו קומה, מצאו את החפצים, ושתפו מה שאתם שמים לב אליו.",
     doneCount:"הושלמו",
     allFloors:"כל הקומות",
@@ -1065,14 +1058,19 @@ function renderFloor(n){
     <button class="floor-exit" onclick="goTo('hub')">${t('allFloors')}</button>
   </div>`;
 }
+/* floor1.jpg, floor2.jpg, floor3.jpg — shows the number if the image is missing */
+function floorImg(n){
+  const c=imgCandidates('floor'+n+'.jpg');
+  return `<img src="${c[0]}" alt="" data-c='${JSON.stringify(c)}' data-i="0" data-fb="${n}" onerror="imgFallback(this)">`;
+}
 function renderHub(){
   document.getElementById('floorStack').innerHTML=[1,2,3].map(i=>{
     const f=FLOORS.find(x=>x.id===i);
     const d=floorDone(i);
     return `<button class="floor-card${d===f.missions.length?' complete':''}" onclick="goToFloor(${i})">
-      <div class="floor-num"><span>${i}</span></div>
+      <div class="floor-num">${floorImg(i)}</div>
       <div class="floor-card-body">
-        <div class="floor-card-title">${FLOOR_INFO[i].title[lang]}</div>
+        <div class="floor-card-title">${t('floorNames')[i-1]}</div>
         <div class="floor-card-sub">${FLOOR_INFO[i].sub[lang]}</div>
         <div class="pips" aria-label="${d}/${f.missions.length} ${t('doneCount')}">${floorPips(i)}</div>
       </div>
@@ -1337,7 +1335,7 @@ const EXTRA={
       getStarted:"Comenzar",
       chooseAdventure:"Encuentra tu experiencia",
       tapToBegin:"Toca una tarjeta para empezar.",
-      expTitle:"Misión virtual",
+      expTitle:"ANU Quest",
       expDesc:"Una aventura familiar interactiva para niños de 8 a 12 años que descubre las historias de ANU con desafíos y objetos por encontrar.",
       dateRange:"Desde el 26 de julio, sin fecha de cierre",
       galleryLink:"Galería de fotos",
@@ -1372,7 +1370,7 @@ const EXTRA={
       retakeBtn:"Repetir",
       downloadBtn:"Descargar",
       shareBtn:"Compartir",
-      floorsHeading:"Pisos",
+      floorNames:["Piso 1", "Piso 2", "Piso 3"],
       refLabel:"Qué buscar",
       boothLockedSub:"Completa todos los pisos para desbloquearlo.",
       boothReadyTitle:"Tu fotomatón está listo",
@@ -1386,7 +1384,7 @@ const EXTRA={
       langTitle:"Elige un idioma",
       quoteLine:"En una parada dejaste estas palabras: «{q}». Una frase pequeña que dice mucho.",
       quietWonder:"un asombro silencioso",
-      hubTitle:"Misión virtual",
+      hubTitle:"ANU Quest",
       openBoothCam:"Abrir cámara"
     },
     floors:[["Los cimientos", "Una base común, un mensaje universal"], ["El viaje", "La historia judía a través del tiempo"], ["El mosaico", "Identidad y cultura judías modernas"]],
@@ -1410,7 +1408,7 @@ const EXTRA={
       getStarted:"Commencer",
       chooseAdventure:"Trouvez votre expérience",
       tapToBegin:"Touchez une carte pour commencer.",
-      expTitle:"Quête virtuelle",
+      expTitle:"ANU Quest",
       expDesc:"Une aventure familiale interactive pour les 8–12 ans, à la découverte des histoires d'ANU à travers des défis et des objets à trouver.",
       dateRange:"Depuis le 26 juillet, sans date de fin",
       galleryLink:"Galerie photo",
@@ -1445,7 +1443,7 @@ const EXTRA={
       retakeBtn:"Reprendre",
       downloadBtn:"Télécharger",
       shareBtn:"Partager",
-      floorsHeading:"Étages",
+      floorNames:["Étage 1", "Étage 2", "Étage 3"],
       refLabel:"Ce qu'il faut chercher",
       boothLockedSub:"Terminez tous les étages pour le débloquer.",
       boothReadyTitle:"Votre photomaton est prêt",
@@ -1459,7 +1457,7 @@ const EXTRA={
       langTitle:"Choisissez une langue",
       quoteLine:"À une étape, vous avez laissé ces mots : « {q} ». Une petite phrase qui en dit long.",
       quietWonder:"un émerveillement silencieux",
-      hubTitle:"Quête virtuelle",
+      hubTitle:"ANU Quest",
       openBoothCam:"Ouvrir l'appareil photo"
     },
     floors:[["Les fondations", "Un socle commun, un message universel"], ["Le voyage", "L'histoire juive à travers le temps"], ["La mosaïque", "Identité et culture juives modernes"]],
@@ -1483,7 +1481,7 @@ const EXTRA={
       getStarted:"Los geht's",
       chooseAdventure:"Findet euer Erlebnis",
       tapToBegin:"Tippt auf eine Karte, um zu beginnen.",
-      expTitle:"Virtuelle Quest",
+      expTitle:"ANU Quest",
       expDesc:"Ein interaktives Familienabenteuer für Kinder von 8 bis 12 Jahren, das mit Aufgaben und Entdeckungen die Geschichten von ANU erzählt.",
       dateRange:"Ab 26. Juli – ohne Enddatum",
       galleryLink:"Fotogalerie",
@@ -1518,7 +1516,7 @@ const EXTRA={
       retakeBtn:"Wiederholen",
       downloadBtn:"Herunterladen",
       shareBtn:"Teilen",
-      floorsHeading:"Etagen",
+      floorNames:["Etage 1", "Etage 2", "Etage 3"],
       refLabel:"Danach sucht ihr",
       boothLockedSub:"Schließt alle Etagen ab, um sie freizuschalten.",
       boothReadyTitle:"Eure Fotobox ist bereit",
@@ -1532,7 +1530,7 @@ const EXTRA={
       langTitle:"Sprache wählen",
       quoteLine:"An einer Station habt ihr diese Worte hinterlassen: „{q}“ – ein kleiner Satz, der viel sagt.",
       quietWonder:"stilles Staunen",
-      hubTitle:"Virtuelle Quest",
+      hubTitle:"ANU Quest",
       openBoothCam:"Kamera öffnen"
     },
     floors:[["Die Grundlagen", "Ein gemeinsamer Kern, eine universelle Botschaft"], ["Die Reise", "Die jüdische Geschichte durch die Zeit"], ["Das Mosaik", "Moderne jüdische Identität und Kultur"]],
@@ -1556,7 +1554,7 @@ const EXTRA={
       getStarted:"Inizia",
       chooseAdventure:"Trovate la vostra esperienza",
       tapToBegin:"Toccate una scheda per iniziare.",
-      expTitle:"Missione virtuale",
+      expTitle:"ANU Quest",
       expDesc:"Un'avventura interattiva per famiglie con bambini dagli 8 ai 12 anni, alla scoperta delle storie di ANU tra sfide e oggetti da trovare.",
       dateRange:"Dal 26 luglio, senza data di fine",
       galleryLink:"Galleria fotografica",
@@ -1591,7 +1589,7 @@ const EXTRA={
       retakeBtn:"Rifai",
       downloadBtn:"Scarica",
       shareBtn:"Condividi",
-      floorsHeading:"Piani",
+      floorNames:["Piano 1", "Piano 2", "Piano 3"],
       refLabel:"Che cosa cercare",
       boothLockedSub:"Completate tutti i piani per sbloccarla.",
       boothReadyTitle:"La vostra cabina fotografica è pronta",
@@ -1605,7 +1603,7 @@ const EXTRA={
       langTitle:"Scegliete una lingua",
       quoteLine:"In una tappa avete lasciato queste parole: «{q}». Una piccola frase che dice molto.",
       quietWonder:"uno stupore silenzioso",
-      hubTitle:"Missione virtuale",
+      hubTitle:"ANU Quest",
       openBoothCam:"Apri fotocamera"
     },
     floors:[["Le fondamenta", "Un nucleo comune, un messaggio universale"], ["Il viaggio", "La storia ebraica attraverso il tempo"], ["Il mosaico", "Identità e cultura ebraica moderna"]],
@@ -1629,7 +1627,7 @@ const EXTRA={
       getStarted:"Começar",
       chooseAdventure:"Encontre a sua experiência",
       tapToBegin:"Toque em um cartão para começar.",
-      expTitle:"Missão virtual",
+      expTitle:"ANU Quest",
       expDesc:"Uma aventura interativa em família para crianças de 8 a 12 anos, que revela as histórias do ANU com desafios e descobertas de objetos.",
       dateRange:"A partir de 26 de julho, sem data para terminar",
       galleryLink:"Galeria de fotos",
@@ -1664,7 +1662,7 @@ const EXTRA={
       retakeBtn:"Repetir",
       downloadBtn:"Baixar",
       shareBtn:"Compartilhar",
-      floorsHeading:"Andares",
+      floorNames:["Andar 1", "Andar 2", "Andar 3"],
       refLabel:"O que procurar",
       boothLockedSub:"Conclua todos os andares para desbloquear.",
       boothReadyTitle:"Sua cabine de fotos está pronta",
@@ -1678,7 +1676,7 @@ const EXTRA={
       langTitle:"Escolha um idioma",
       quoteLine:"Em uma parada, você deixou estas palavras: “{q}”. Uma frase pequena que diz muito.",
       quietWonder:"um encantamento silencioso",
-      hubTitle:"Missão virtual",
+      hubTitle:"ANU Quest",
       openBoothCam:"Abrir câmera"
     },
     floors:[["Os alicerces", "Uma base comum, uma mensagem universal"], ["A jornada", "A história judaica através do tempo"], ["O mosaico", "Identidade e cultura judaicas modernas"]],
@@ -1702,7 +1700,7 @@ const EXTRA={
       getStarted:"Aan de slag",
       chooseAdventure:"Vind jullie avontuur",
       tapToBegin:"Tik op een kaart om te beginnen.",
-      expTitle:"Virtuele speurtocht",
+      expTitle:"ANU Quest",
       expDesc:"Een interactief familieavontuur voor kinderen van 8 tot 12 jaar, dat met opdrachten en ontdekkingen de verhalen van ANU onthult.",
       dateRange:"Vanaf 26 juli – doorlopend",
       galleryLink:"Fotogalerij",
@@ -1737,7 +1735,7 @@ const EXTRA={
       retakeBtn:"Opnieuw",
       downloadBtn:"Downloaden",
       shareBtn:"Delen",
-      floorsHeading:"Verdiepingen",
+      floorNames:["Verdieping 1", "Verdieping 2", "Verdieping 3"],
       refLabel:"Waar jullie naar zoeken",
       boothLockedSub:"Voltooi alle verdiepingen om het te ontgrendelen.",
       boothReadyTitle:"Jullie fotohokje is klaar",
@@ -1751,7 +1749,7 @@ const EXTRA={
       langTitle:"Kies een taal",
       quoteLine:"Bij één stop lieten jullie deze woorden achter: ‘{q}’ – een klein zinnetje dat veel zegt.",
       quietWonder:"stille verwondering",
-      hubTitle:"Virtuele speurtocht",
+      hubTitle:"ANU Quest",
       openBoothCam:"Camera openen"
     },
     floors:[["De fundamenten", "Een gemeenschappelijke kern, een universele boodschap"], ["De reis", "Het Joodse verhaal door de tijd heen"], ["Het mozaïek", "Moderne Joodse identiteit en cultuur"]],
@@ -1775,7 +1773,7 @@ const EXTRA={
       getStarted:"Zaczynamy",
       chooseAdventure:"Znajdźcie swoją przygodę",
       tapToBegin:"Dotknijcie karty, aby zacząć.",
-      expTitle:"Wirtualna misja",
+      expTitle:"ANU Quest",
       expDesc:"Interaktywna rodzinna przygoda dla dzieci w wieku 8–12 lat, która odkrywa historie ANU dzięki wyzwaniom i poszukiwaniu eksponatów.",
       dateRange:"Od 26 lipca, bez daty końcowej",
       galleryLink:"Galeria zdjęć",
@@ -1810,7 +1808,7 @@ const EXTRA={
       retakeBtn:"Powtórz",
       downloadBtn:"Pobierz",
       shareBtn:"Udostępnij",
-      floorsHeading:"Piętra",
+      floorNames:["Piętro 1", "Piętro 2", "Piętro 3"],
       refLabel:"Czego szukać",
       boothLockedSub:"Ukończcie wszystkie piętra, aby ją odblokować.",
       boothReadyTitle:"Wasza fotobudka jest gotowa",
@@ -1824,7 +1822,7 @@ const EXTRA={
       langTitle:"Wybierzcie język",
       quoteLine:"Na jednym z przystanków zostawiliście te słowa: „{q}” – krótkie zdanie, które mówi wiele.",
       quietWonder:"ciche zdumienie",
-      hubTitle:"Wirtualna misja",
+      hubTitle:"ANU Quest",
       openBoothCam:"Otwórz aparat"
     },
     floors:[["Fundamenty", "Wspólny rdzeń, uniwersalne przesłanie"], ["Podróż", "Żydowska historia na przestrzeni czasu"], ["Mozaika", "Współczesna żydowska tożsamość i kultura"]],
@@ -1848,7 +1846,7 @@ const EXTRA={
       getStarted:"Începeți",
       chooseAdventure:"Găsiți-vă experiența",
       tapToBegin:"Atingeți un card pentru a începe.",
-      expTitle:"Misiune virtuală",
+      expTitle:"ANU Quest",
       expDesc:"O aventură interactivă de familie pentru copii între 8 și 12 ani, care descoperă poveștile ANU prin provocări și obiecte de găsit.",
       dateRange:"Din 26 iulie, fără dată de încheiere",
       galleryLink:"Galerie foto",
@@ -1883,7 +1881,7 @@ const EXTRA={
       retakeBtn:"Refă",
       downloadBtn:"Descarcă",
       shareBtn:"Distribuie",
-      floorsHeading:"Etaje",
+      floorNames:["Etajul 1", "Etajul 2", "Etajul 3"],
       refLabel:"Ce să căutați",
       boothLockedSub:"Terminați toate etajele pentru a o debloca.",
       boothReadyTitle:"Cabina voastră foto este gata",
@@ -1897,7 +1895,7 @@ const EXTRA={
       langTitle:"Alegeți o limbă",
       quoteLine:"La una dintre opriri ați lăsat aceste cuvinte: „{q}” – o frază mică ce spune multe.",
       quietWonder:"o uimire tăcută",
-      hubTitle:"Misiune virtuală",
+      hubTitle:"ANU Quest",
       openBoothCam:"Deschide camera"
     },
     floors:[["Temeliile", "Un nucleu comun, un mesaj universal"], ["Călătoria", "Povestea evreiască de-a lungul timpului"], ["Mozaicul", "Identitate și cultură evreiască modernă"]],
@@ -1921,7 +1919,7 @@ const EXTRA={
       getStarted:"Kezdjük",
       chooseAdventure:"Találjátok meg az élményeteket",
       tapToBegin:"Koppintsatok egy kártyára a kezdéshez.",
-      expTitle:"Virtuális küldetés",
+      expTitle:"ANU Quest",
       expDesc:"Interaktív családi kaland 8–12 éveseknek, amely kihívásokkal és felfedezésre váró tárgyakkal tárja fel az ANU történeteit.",
       dateRange:"Július 26-tól folyamatosan",
       galleryLink:"Fotógaléria",
@@ -1956,7 +1954,7 @@ const EXTRA={
       retakeBtn:"Újra",
       downloadBtn:"Letöltés",
       shareBtn:"Megosztás",
-      floorsHeading:"Emeletek",
+      floorNames:["1. emelet", "2. emelet", "3. emelet"],
       refLabel:"Mit keressetek",
       boothLockedSub:"A feloldáshoz teljesítsétek az összes emeletet.",
       boothReadyTitle:"A fotófülkétek készen áll",
@@ -1970,7 +1968,7 @@ const EXTRA={
       langTitle:"Válasszatok nyelvet",
       quoteLine:"Az egyik állomáson ezeket a szavakat hagytátok: „{q}” – egy rövid mondat, amely sokat elárul.",
       quietWonder:"csendes csodálkozás",
-      hubTitle:"Virtuális küldetés",
+      hubTitle:"ANU Quest",
       openBoothCam:"Kamera megnyitása"
     },
     floors:[["Az alapok", "Közös mag, egyetemes üzenet"], ["Az utazás", "A zsidó történet az időn át"], ["A mozaik", "Modern zsidó identitás és kultúra"]],
@@ -1994,7 +1992,7 @@ const EXTRA={
       getStarted:"Başla",
       chooseAdventure:"Deneyiminizi bulun",
       tapToBegin:"Başlamak için bir karta dokunun.",
-      expTitle:"Sanal Macera",
+      expTitle:"ANU Quest",
       expDesc:"8–12 yaş için, ANU'nun hikâyelerini görevler ve eser keşifleriyle ortaya çıkaran etkileşimli bir aile macerası.",
       dateRange:"26 Temmuz'dan itibaren – devam ediyor",
       galleryLink:"Fotoğraf galerisi",
@@ -2029,7 +2027,7 @@ const EXTRA={
       retakeBtn:"Yeniden çek",
       downloadBtn:"İndir",
       shareBtn:"Paylaş",
-      floorsHeading:"Katlar",
+      floorNames:["1. kat", "2. kat", "3. kat"],
       refLabel:"Ne aramalı",
       boothLockedSub:"Kilidini açmak için tüm katları tamamlayın.",
       boothReadyTitle:"Fotoğraf kabininiz hazır",
@@ -2043,7 +2041,7 @@ const EXTRA={
       langTitle:"Bir dil seçin",
       quoteLine:"Bir durakta şu sözleri bıraktınız: “{q}” – çok şey anlatan küçük bir cümle.",
       quietWonder:"sessiz bir merak",
-      hubTitle:"Sanal Macera",
+      hubTitle:"ANU Quest",
       openBoothCam:"Kamerayı aç"
     },
     floors:[["Temeller", "Ortak bir öz, evrensel bir mesaj"], ["Yolculuk", "Zaman içinde Yahudi hikâyesi"], ["Mozaik", "Modern Yahudi kimliği ve kültürü"]],
@@ -2067,7 +2065,7 @@ const EXTRA={
       getStarted:"Начать",
       chooseAdventure:"Найдите своё приключение",
       tapToBegin:"Нажмите на карточку, чтобы начать.",
-      expTitle:"Виртуальный квест",
+      expTitle:"ANU Quest",
       expDesc:"Интерактивное семейное приключение для детей 8–12 лет: истории музея АНУ в заданиях и поисках экспонатов.",
       dateRange:"С 26 июля, без даты окончания",
       galleryLink:"Фотогалерея",
@@ -2102,7 +2100,7 @@ const EXTRA={
       retakeBtn:"Переснять",
       downloadBtn:"Скачать",
       shareBtn:"Поделиться",
-      floorsHeading:"Этажи",
+      floorNames:["Этаж 1", "Этаж 2", "Этаж 3"],
       refLabel:"Что искать",
       boothLockedSub:"Пройдите все этажи, чтобы открыть её.",
       boothReadyTitle:"Ваша фотобудка готова",
@@ -2116,7 +2114,7 @@ const EXTRA={
       langTitle:"Выберите язык",
       quoteLine:"На одной из остановок вы оставили такие слова: «{q}» — короткая фраза, которая говорит о многом.",
       quietWonder:"тихое удивление",
-      hubTitle:"Виртуальный квест",
+      hubTitle:"ANU Quest",
       openBoothCam:"Открыть камеру"
     },
     floors:[["Основы", "Общая основа, универсальное послание"], ["Путешествие", "Еврейская история сквозь время"], ["Мозаика", "Современная еврейская идентичность и культура"]],
@@ -2140,7 +2138,7 @@ const EXTRA={
       getStarted:"Почати",
       chooseAdventure:"Знайдіть свою пригоду",
       tapToBegin:"Торкніться картки, щоб почати.",
-      expTitle:"Віртуальний квест",
+      expTitle:"ANU Quest",
       expDesc:"Інтерактивна сімейна пригода для дітей 8–12 років: історії музею АНУ в завданнях і пошуках експонатів.",
       dateRange:"Від 26 липня, без дати завершення",
       galleryLink:"Фотогалерея",
@@ -2175,7 +2173,7 @@ const EXTRA={
       retakeBtn:"Перезняти",
       downloadBtn:"Завантажити",
       shareBtn:"Поділитися",
-      floorsHeading:"Поверхи",
+      floorNames:["Поверх 1", "Поверх 2", "Поверх 3"],
       refLabel:"Що шукати",
       boothLockedSub:"Пройдіть усі поверхи, щоб відкрити її.",
       boothReadyTitle:"Ваша фотобудка готова",
@@ -2189,7 +2187,7 @@ const EXTRA={
       langTitle:"Виберіть мову",
       quoteLine:"На одній із зупинок ви залишили такі слова: «{q}» — коротка фраза, яка говорить багато.",
       quietWonder:"тихий подив",
-      hubTitle:"Віртуальний квест",
+      hubTitle:"ANU Quest",
       openBoothCam:"Відкрити камеру"
     },
     floors:[["Основи", "Спільна основа, універсальне послання"], ["Подорож", "Єврейська історія крізь час"], ["Мозаїка", "Сучасна єврейська ідентичність і культура"]],
@@ -2213,7 +2211,7 @@ const EXTRA={
       getStarted:"ابدأوا",
       chooseAdventure:"اعثروا على تجربتكم",
       tapToBegin:"اضغطوا على بطاقة للبدء.",
-      expTitle:"المغامرة الافتراضية",
+      expTitle:"ANU Quest",
       expDesc:"مغامرة عائلية تفاعلية للأعمار 8–12، تكشف قصص متحف أنو من خلال التحديات واكتشاف المعروضات.",
       dateRange:"ابتداءً من 26 يوليو – مستمرة",
       galleryLink:"معرض الصور",
@@ -2248,7 +2246,7 @@ const EXTRA={
       retakeBtn:"أعيدوا التصوير",
       downloadBtn:"تنزيل",
       shareBtn:"مشاركة",
-      floorsHeading:"الطوابق",
+      floorNames:["الطابق 1", "الطابق 2", "الطابق 3"],
       refLabel:"عمّا تبحثون",
       boothLockedSub:"أكملوا كل الطوابق لفتحه.",
       boothReadyTitle:"ركن التصوير جاهز",
@@ -2262,7 +2260,7 @@ const EXTRA={
       langTitle:"اختاروا لغة",
       quoteLine:"في إحدى المحطات تركتم هذه الكلمات: «{q}» — جملة صغيرة تقول الكثير.",
       quietWonder:"تساؤل هادئ",
-      hubTitle:"المغامرة الافتراضية",
+      hubTitle:"ANU Quest",
       openBoothCam:"افتحوا الكاميرا"
     },
     floors:[["الأسس", "جوهر مشترك، رسالة عالمية"], ["الرحلة", "القصة اليهودية عبر الزمن"], ["الفسيفساء", "الهوية والثقافة اليهودية الحديثة"]],
@@ -2286,7 +2284,7 @@ const EXTRA={
       getStarted:"شروع کنید",
       chooseAdventure:"تجربه خود را پیدا کنید",
       tapToBegin:"برای شروع روی یک کارت بزنید.",
-      expTitle:"ماجراجویی مجازی",
+      expTitle:"ANU Quest",
       expDesc:"یک ماجراجویی تعاملی خانوادگی برای سنین ۸ تا ۱۲ سال که داستان‌های موزه آنو را با چالش‌ها و کشف آثار آشکار می‌کند.",
       dateRange:"از ۲۶ ژوئیه – ادامه دارد",
       galleryLink:"گالری عکس",
@@ -2321,7 +2319,7 @@ const EXTRA={
       retakeBtn:"دوباره بگیرید",
       downloadBtn:"دانلود",
       shareBtn:"اشتراک‌گذاری",
-      floorsHeading:"طبقه‌ها",
+      floorNames:["طبقه 1", "طبقه 2", "طبقه 3"],
       refLabel:"دنبال چه بگردید",
       boothLockedSub:"برای باز شدن آن، همه طبقه‌ها را تمام کنید.",
       boothReadyTitle:"غرفه عکس شما آماده است",
@@ -2335,7 +2333,7 @@ const EXTRA={
       langTitle:"یک زبان انتخاب کنید",
       quoteLine:"در یکی از ایستگاه‌ها این واژه‌ها را به جا گذاشتید: «{q}» — جمله‌ای کوتاه که حرف‌های زیادی دارد.",
       quietWonder:"شگفتی آرام",
-      hubTitle:"ماجراجویی مجازی",
+      hubTitle:"ANU Quest",
       openBoothCam:"باز کردن دوربین"
     },
     floors:[["بنیان‌ها", "هسته‌ای مشترک، پیامی جهانی"], ["سفر", "داستان یهودیان در گذر زمان"], ["موزاییک", "هویت و فرهنگ مدرن یهودی"]],
@@ -2359,7 +2357,7 @@ const EXTRA={
       getStarted:"शुरू करें",
       chooseAdventure:"अपना अनुभव खोजें",
       tapToBegin:"शुरू करने के लिए किसी कार्ड पर टैप करें।",
-      expTitle:"वर्चुअल खोज",
+      expTitle:"ANU Quest",
       expDesc:"8–12 साल के बच्चों के लिए एक इंटरैक्टिव पारिवारिक रोमांच, जो चुनौतियों और कलाकृतियों की खोज से ANU की कहानियाँ सामने लाता है।",
       dateRange:"26 जुलाई से – जारी",
       galleryLink:"फ़ोटो गैलरी",
@@ -2394,7 +2392,7 @@ const EXTRA={
       retakeBtn:"दोबारा लें",
       downloadBtn:"डाउनलोड करें",
       shareBtn:"साझा करें",
-      floorsHeading:"मंज़िलें",
+      floorNames:["मंज़िल 1", "मंज़िल 2", "मंज़िल 3"],
       refLabel:"क्या खोजना है",
       boothLockedSub:"इसे खोलने के लिए सभी मंज़िलें पूरी करें।",
       boothReadyTitle:"आपका फ़ोटो बूथ तैयार है",
@@ -2408,7 +2406,7 @@ const EXTRA={
       langTitle:"भाषा चुनें",
       quoteLine:"एक पड़ाव पर आपने ये शब्द छोड़े: “{q}” — एक छोटी-सी पंक्ति जो बहुत कुछ कहती है।",
       quietWonder:"शांत विस्मय",
-      hubTitle:"वर्चुअल खोज",
+      hubTitle:"ANU Quest",
       openBoothCam:"कैमरा खोलें"
     },
     floors:[["नींव", "एक साझा मूल, एक सार्वभौमिक संदेश"], ["यात्रा", "समय के साथ यहूदी कहानी"], ["मोज़ेक", "आधुनिक यहूदी पहचान और संस्कृति"]],
@@ -2432,7 +2430,7 @@ const EXTRA={
       getStarted:"开始",
       chooseAdventure:"找到你的体验",
       tapToBegin:"点击卡片开始。",
-      expTitle:"虚拟探索",
+      expTitle:"ANU Quest",
       expDesc:"适合 8–12 岁孩子的互动家庭探险，通过挑战和寻找展品，发现 ANU 的故事。",
       dateRange:"7月26日起，长期开放",
       galleryLink:"照片库",
@@ -2467,7 +2465,7 @@ const EXTRA={
       retakeBtn:"重拍",
       downloadBtn:"下载",
       shareBtn:"分享",
-      floorsHeading:"楼层",
+      floorNames:["1楼", "2楼", "3楼"],
       refLabel:"要找什么",
       boothLockedSub:"完成所有楼层即可解锁。",
       boothReadyTitle:"你的照相亭准备好了",
@@ -2481,7 +2479,7 @@ const EXTRA={
       langTitle:"选择语言",
       quoteLine:"在其中一站，你留下了这样的话：“{q}”。短短一句，意味深长。",
       quietWonder:"静静的好奇",
-      hubTitle:"虚拟探索",
+      hubTitle:"ANU Quest",
       openBoothCam:"打开相机"
     },
     floors:[["根基", "共同的核心，普世的信息"], ["旅程", "穿越时间的犹太故事"], ["马赛克", "现代犹太身份与文化"]],
@@ -2505,7 +2503,7 @@ const EXTRA={
       getStarted:"はじめる",
       chooseAdventure:"体験をえらぼう",
       tapToBegin:"カードをタップしてスタート。",
-      expTitle:"バーチャルクエスト",
+      expTitle:"ANU Quest",
       expDesc:"8〜12歳向けの家族で楽しむ参加型アドベンチャー。チャレンジと展示品さがしを通して、ANUの物語を発見します。",
       dateRange:"7月26日から開催中（終了日未定）",
       galleryLink:"フォトギャラリー",
@@ -2540,7 +2538,7 @@ const EXTRA={
       retakeBtn:"撮り直す",
       downloadBtn:"ダウンロード",
       shareBtn:"シェア",
-      floorsHeading:"フロア",
+      floorNames:["フロア1", "フロア2", "フロア3"],
       refLabel:"さがすもの",
       boothLockedSub:"すべてのフロアを完了すると使えます。",
       boothReadyTitle:"フォトブースの準備ができました",
@@ -2554,7 +2552,7 @@ const EXTRA={
       langTitle:"言語を選択",
       quoteLine:"ある場所で、あなたはこんな言葉を残しました。「{q}」。短くても、多くを語る言葉です。",
       quietWonder:"静かな好奇心",
-      hubTitle:"バーチャルクエスト",
+      hubTitle:"ANU Quest",
       openBoothCam:"カメラを開く"
     },
     floors:[["土台", "共通の核、普遍的なメッセージ"], ["旅", "時をこえるユダヤの物語"], ["モザイク", "現代のユダヤのアイデンティティと文化"]],
@@ -2578,7 +2576,7 @@ const EXTRA={
       getStarted:"시작하기",
       chooseAdventure:"나만의 체험 찾기",
       tapToBegin:"카드를 눌러 시작하세요.",
-      expTitle:"가상 퀘스트",
+      expTitle:"ANU Quest",
       expDesc:"8–12세 어린이를 위한 참여형 가족 모험으로, 도전 과제와 전시품 찾기를 통해 ANU의 이야기를 발견합니다.",
       dateRange:"7월 26일부터 계속",
       galleryLink:"사진 갤러리",
@@ -2613,7 +2611,7 @@ const EXTRA={
       retakeBtn:"다시 찍기",
       downloadBtn:"다운로드",
       shareBtn:"공유",
-      floorsHeading:"층",
+      floorNames:["1층", "2층", "3층"],
       refLabel:"무엇을 찾을까요",
       boothLockedSub:"모든 층을 완료하면 열립니다.",
       boothReadyTitle:"포토 부스가 준비되었습니다",
@@ -2627,7 +2625,7 @@ const EXTRA={
       langTitle:"언어 선택",
       quoteLine:"한 곳에서 이런 말을 남겼어요: “{q}” 짧지만 많은 것을 말해 줍니다.",
       quietWonder:"조용한 궁금증",
-      hubTitle:"가상 퀘스트",
+      hubTitle:"ANU Quest",
       openBoothCam:"카메라 열기"
     },
     floors:[["토대", "공통의 핵심, 보편적인 메시지"], ["여정", "시간을 가로지르는 유대인 이야기"], ["모자이크", "현대 유대인의 정체성과 문화"]],
